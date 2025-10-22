@@ -18,24 +18,23 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { getBounds } from "geolib";
 import StatisticsPanel from "./StatisticsPanel";
 
-// --- Type Aliases ---
 type FillLayer = Omit<FillLayerSpecification, "source">;
 type LineLayer = Omit<LineLayerSpecification, "source">;
 
-// --- Interfaces (Definisi Tipe Data) ---
 interface Tree {
   id: string;
   local_name: string;
   scientific_name: string;
   description: string;
 }
+
 interface PopupInfo {
   longitude: number;
   latitude: number;
   trees: Tree[];
 }
 
-// --- Styling untuk Layer ---
+// Layer styles
 const provinceLayerStyle: FillLayer = {
   id: "provinces-fill",
   type: "fill",
@@ -113,7 +112,6 @@ const blueHeatmapLayerStyle: FillLayer = {
   },
 };
 
-// --- Komponen Utama ---
 const MapComponent = () => {
   const mapRef = useRef<MapRef>(null);
   const [activeLayer, setActiveLayer] = useState<"none" | "green" | "blue">(
@@ -136,7 +134,6 @@ const MapComponent = () => {
     type: "success" | "error" | "info";
   }>({ show: false, message: "", type: "info" });
 
-  // Loading & Error States
   const [isLoadingMap, setIsLoadingMap] = useState<boolean>(true);
   const [isLoadingTrees, setIsLoadingTrees] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -164,16 +161,13 @@ const MapComponent = () => {
     const features = event.features;
     if (!features || features.length === 0) return;
 
-    // Prioritaskan heatmap layer jika ada (lebih spesifik)
+    // Prioritize heatmap layer over province layer
     const heatmapFeature = features.find(
       (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
     );
 
     if (heatmapFeature) {
-      if (isLoadingTrees) {
-        // Jangan tampilkan popup jika data pohon masih loading
-        return;
-      }
+      if (isLoadingTrees) return;
 
       try {
         const treeIds = JSON.parse(heatmapFeature.properties?.trees || "[]");
@@ -191,22 +185,20 @@ const MapComponent = () => {
           setPopupInfo(null);
         }
       } catch (e) {
-        console.error("Gagal parse data pohon:", e);
+        console.error("Failed to parse tree data:", e);
         setPopupInfo(null);
       }
-      return; // Stop di sini, jangan proses klik provinsi
+      return;
     }
 
-    // Kalau bukan heatmap, baru cek provinsi
+    // Handle province click
     const provinceFeature = features.find(
       (f) => f.layer.id === "provinces-fill"
     );
 
     if (provinceFeature) {
       const provinceName = provinceFeature.properties?.PROVINSI;
-      if (!provinceName) {
-        return;
-      }
+      if (!provinceName) return;
 
       setSelectedProvince(provinceName);
 
@@ -214,14 +206,12 @@ const MapComponent = () => {
         | GeoJSON.Polygon
         | GeoJSON.MultiPolygon;
 
-      // Kumpulkan semua koordinat dari semua polygon
+      // Collect all coordinates from all polygons
       let allCoordinates: number[][] = [];
 
       if (geom.type === "Polygon") {
-        // Untuk Polygon biasa, ambil outer ring (coordinates[0])
         allCoordinates = geom.coordinates[0];
       } else if (geom.type === "MultiPolygon") {
-        // Untuk MultiPolygon, ambil semua outer rings dari semua polygon
         geom.coordinates.forEach((polygon) => {
           allCoordinates = allCoordinates.concat(polygon[0]);
         });
@@ -259,15 +249,11 @@ const MapComponent = () => {
 
     const map = mapRef.current.getMap();
 
-    // Wait for map to be idle (all tiles loaded)
+    // Wait for all map tiles to load before export
     map.once("idle", () => {
       try {
         const canvas = map.getCanvas();
-
-        // Convert canvas to data URL
         const dataURL = canvas.toDataURL("image/png");
-
-        // Create download link
         const link = document.createElement("a");
         const fileName = selectedProvince
           ? `${selectedProvince.replace(/\s+/g, "_")}_carbon_map.png`
@@ -407,7 +393,7 @@ const MapComponent = () => {
   };
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="relative w-screen h-screen overflow-hidden bg-linear-to-br from-slate-50 to-slate-100">
       {/* Export Status Toast */}
       {exportStatus.show && (
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-50 max-w-md animate-fadeIn">
@@ -423,7 +409,7 @@ const MapComponent = () => {
             <div className="flex items-start gap-3">
               {exportStatus.type === "success" && (
                 <svg
-                  className="w-6 h-6 text-green-600 flex-shrink-0"
+                  className="w-6 h-6 text-green-600 shrink-0"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -438,7 +424,7 @@ const MapComponent = () => {
               )}
               {exportStatus.type === "error" && (
                 <svg
-                  className="w-6 h-6 text-red-600 flex-shrink-0"
+                  className="w-6 h-6 text-red-600 shrink-0"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -452,7 +438,7 @@ const MapComponent = () => {
                 </svg>
               )}
               {exportStatus.type === "info" && (
-                <div className="w-6 h-6 flex-shrink-0">
+                <div className="w-6 h-6 shrink-0">
                   <div className="w-5 h-5 border-3 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
                 </div>
               )}
@@ -476,7 +462,7 @@ const MapComponent = () => {
 
       {/* Loading Overlay */}
       {isLoadingMap && (
-        <div className="absolute inset-0 z-50 bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
+        <div className="absolute inset-0 z-50 bg-linear-to-br from-slate-50 to-slate-100 flex items-center justify-center">
           <div className="text-center">
             <div className="w-16 h-16 mb-4 mx-auto">
               <div className="w-16 h-16 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
@@ -495,7 +481,7 @@ const MapComponent = () => {
           <div className="backdrop-blur-lg bg-red-50/95 border border-red-200 rounded-xl p-4 shadow-lg">
             <div className="flex items-start gap-3">
               <svg
-                className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5"
+                className="w-6 h-6 text-red-600 shrink-0 mt-0.5"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -602,7 +588,7 @@ const MapComponent = () => {
                 onClick={() => setActiveLayer("green")}
                 className={`group relative px-5 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] ${
                   activeLayer === "green"
-                    ? "bg-gradient-to-r from-green-600 to-green-500 text-white shadow-lg shadow-green-500/50"
+                    ? "bg-linear-to-r from-green-600 to-green-500 text-white shadow-lg shadow-green-500/50"
                     : "bg-gray-100 text-gray-700 hover:bg-green-50 hover:text-green-700 border-2 border-transparent hover:border-green-200"
                 }`}
               >
@@ -643,7 +629,7 @@ const MapComponent = () => {
                 onClick={() => setActiveLayer("blue")}
                 className={`group relative px-5 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] ${
                   activeLayer === "blue"
-                    ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-500/50"
+                    ? "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-500/50"
                     : "bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-blue-700 border-2 border-transparent hover:border-blue-200"
                 }`}
               >
@@ -686,7 +672,7 @@ const MapComponent = () => {
                   onClick={() => setIsStatsVisible(!isStatsVisible)}
                   className={`px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 ${
                     isStatsVisible
-                      ? "bg-gradient-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/50"
+                      ? "bg-linear-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/50"
                       : "bg-gray-100 text-gray-700 hover:bg-purple-50 hover:text-purple-700 border-2 border-transparent hover:border-purple-200"
                   }`}
                 >
@@ -710,7 +696,7 @@ const MapComponent = () => {
               {/* Reset Button */}
               <button
                 onClick={handleResetView}
-                className="mt-2 px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600 shadow-lg shadow-red-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+                className="mt-2 px-5 py-3 rounded-xl font-semibold text-sm bg-linear-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600 shadow-lg shadow-red-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 <svg
                   className="w-5 h-5"
@@ -736,7 +722,7 @@ const MapComponent = () => {
                   className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform flex items-center justify-center gap-2 ${
                     isExporting
                       ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-500/30 hover:scale-[1.02] active:scale-[0.98]"
+                      : "bg-linear-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-500/30 hover:scale-[1.02] active:scale-[0.98]"
                   }`}
                 >
                   {isExporting ? (
@@ -826,7 +812,7 @@ const MapComponent = () => {
           <div className="space-y-4">
             {/* Logo/Icon */}
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-12 h-12 bg-linear-to-br from-green-400 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
                 <svg
                   className="w-7 h-7 text-white"
                   fill="none"
@@ -852,10 +838,10 @@ const MapComponent = () => {
             </div>
 
             {/* Divider */}
-            <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+            <div className="h-px bg-linear-to-r from-transparent via-gray-300 to-transparent"></div>
 
             {/* Instructions */}
-            <div className="bg-gradient-to-br from-blue-50 to-green-50 p-4 rounded-xl border border-blue-100">
+            <div className="bg-linear-to-br from-blue-50 to-green-50 p-4 rounded-xl border border-blue-100">
               <p className="text-sm text-gray-700 leading-relaxed">
                 <span className="font-semibold text-gray-800">
                   🗺️ Mulai Eksplorasi:
@@ -1016,8 +1002,8 @@ const MapComponent = () => {
               <div
                 className={`w-8 h-4 rounded ${
                   activeLayer === "green"
-                    ? "bg-gradient-to-r from-yellow-200 to-yellow-300"
-                    : "bg-gradient-to-r from-blue-100 to-blue-200"
+                    ? "bg-linear-to-r from-yellow-200 to-yellow-300"
+                    : "bg-linear-to-r from-blue-100 to-blue-200"
                 }`}
               ></div>
               <span className="text-gray-600">Rendah (0.0 - 0.3)</span>
@@ -1026,8 +1012,8 @@ const MapComponent = () => {
               <div
                 className={`w-8 h-4 rounded ${
                   activeLayer === "green"
-                    ? "bg-gradient-to-r from-green-200 to-green-300"
-                    : "bg-gradient-to-r from-blue-300 to-blue-400"
+                    ? "bg-linear-to-r from-green-200 to-green-300"
+                    : "bg-linear-to-r from-blue-300 to-blue-400"
                 }`}
               ></div>
               <span className="text-gray-600">Sedang (0.3 - 0.7)</span>
@@ -1036,8 +1022,8 @@ const MapComponent = () => {
               <div
                 className={`w-8 h-4 rounded ${
                   activeLayer === "green"
-                    ? "bg-gradient-to-r from-green-500 to-green-600"
-                    : "bg-gradient-to-r from-blue-600 to-blue-700"
+                    ? "bg-linear-to-r from-green-500 to-green-600"
+                    : "bg-linear-to-r from-blue-600 to-blue-700"
                 }`}
               ></div>
               <span className="text-gray-600">Tinggi (0.7 - 1.0)</span>
@@ -1116,7 +1102,7 @@ const MapComponent = () => {
             <div className="p-4 max-w-sm bg-white rounded-lg shadow-xl">
               {/* Header */}
               <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200">
-                <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-linear-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
                   <svg
                     className="w-5 h-5 text-white"
                     fill="none"
@@ -1146,10 +1132,10 @@ const MapComponent = () => {
                 {popupInfo.trees.map((tree, index) => (
                   <div
                     key={tree.id}
-                    className="group p-3 bg-gradient-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300"
+                    className="group p-3 bg-linear-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300"
                   >
                     <div className="flex items-start gap-2">
-                      <div className="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs font-bold">
+                      <div className="shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs font-bold">
                         {index + 1}
                       </div>
                       <div className="flex-1">
