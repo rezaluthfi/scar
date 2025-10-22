@@ -129,28 +129,41 @@ const MapComponent = () => {
   const [isLegendVisible, setIsLegendVisible] = useState<boolean>(true);
   const [isStatsVisible, setIsStatsVisible] = useState<boolean>(false);
 
+  // Loading & Error States
+  const [isLoadingMap, setIsLoadingMap] = useState<boolean>(true);
+  const [isLoadingTrees, setIsLoadingTrees] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
   const mapStyle = `https://api.maptiler.com/maps/streets-v2/style.json?key=${process.env.NEXT_PUBLIC_MAPTILER_KEY}`;
 
   useEffect(() => {
+    setIsLoadingTrees(true);
     fetch("/data/trees.json")
-      .then((res) => res.json())
-      .then((data) => setTreeData(data));
+      .then((res) => {
+        if (!res.ok) throw new Error("Gagal memuat data pohon");
+        return res.json();
+      })
+      .then((data) => {
+        setTreeData(data);
+        setIsLoadingTrees(false);
+      })
+      .catch((err) => {
+        console.error("Error loading trees:", err);
+        setError("Gagal memuat data rekomendasi pohon");
+        setIsLoadingTrees(false);
+      });
   }, []);
 
   const onMapClick = (event: MapLayerMouseEvent) => {
     const feature = event.features && event.features[0];
     if (!feature) return;
 
-    console.log("Clicked feature:", feature.layer.id, feature.properties);
-
     if (feature.layer.id === "provinces-fill") {
       const provinceName = feature.properties?.PROVINSI;
       if (!provinceName) {
-        console.log("Province name not found in properties");
         return;
       }
 
-      console.log("Selected province:", provinceName);
       setSelectedProvince(provinceName);
 
       const geom = feature.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon;
@@ -173,6 +186,11 @@ const MapComponent = () => {
       feature.layer.id === "green-heatmap" ||
       feature.layer.id === "blue-heatmap"
     ) {
+      if (isLoadingTrees) {
+        // Jangan tampilkan popup jika data pohon masih loading
+        return;
+      }
+
       try {
         const treeIds = JSON.parse(feature.properties?.trees || "[]");
         const recommendedTrees = treeData.filter((tree) =>
@@ -221,8 +239,80 @@ const MapComponent = () => {
     setHoveredProvinceId(null);
   };
 
+  const handleMapLoad = () => {
+    setIsLoadingMap(false);
+  };
+
+  const handleMapError = (evt: any) => {
+    console.error("Map error:", evt);
+    setError("Gagal memuat peta. Periksa koneksi internet Anda.");
+    setIsLoadingMap(false);
+  };
+
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
+      {/* Loading Overlay */}
+      {isLoadingMap && (
+        <div className="absolute inset-0 z-50 bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
+          <div className="text-center">
+            <div className="w-16 h-16 mb-4 mx-auto">
+              <div className="w-16 h-16 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800 mb-2">
+              Memuat Peta...
+            </h3>
+            <p className="text-sm text-gray-600">Mohon tunggu sebentar</p>
+          </div>
+        </div>
+      )}
+
+      {/* Error Message */}
+      {error && !isLoadingMap && (
+        <div className="absolute top-20 left-1/2 transform -translate-x-1/2 z-50 max-w-md">
+          <div className="backdrop-blur-lg bg-red-50/95 border border-red-200 rounded-xl p-4 shadow-lg">
+            <div className="flex items-start gap-3">
+              <svg
+                className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <div className="flex-1">
+                <h4 className="font-semibold text-red-800 mb-1">
+                  Terjadi Kesalahan
+                </h4>
+                <p className="text-sm text-red-700">{error}</p>
+              </div>
+              <button
+                onClick={() => setError(null)}
+                className="text-red-600 hover:text-red-800 transition-colors"
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Toggle Panel Button */}
       <button
         onClick={() => setIsPanelVisible(!isPanelVisible)}
@@ -648,6 +738,8 @@ const MapComponent = () => {
         onClick={onMapClick}
         onMouseMove={onMapMouseMove}
         onMouseLeave={onMapMouseLeave}
+        onLoad={handleMapLoad}
+        onError={handleMapError}
         interactiveLayerIds={[
           "provinces-fill",
           "green-heatmap",

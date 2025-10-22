@@ -34,6 +34,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
 }) => {
   const [regencyData, setRegencyData] = useState<RegencyData[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [stats, setStats] = useState({
     totalRegencies: 0,
     avgGreenScore: 0,
@@ -44,9 +45,15 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
   });
 
   useEffect(() => {
+    setLoading(true);
+    setError(null);
+
     // Fetch dan proses data kabupaten
     fetch("/data/indonesia_regencies_enriched.geojson")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Gagal memuat data statistik");
+        return res.json();
+      })
       .then((data) => {
         // Filter data untuk provinsi yang dipilih
         const provinceFeatures = data.features.filter(
@@ -101,10 +108,6 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
           })
           .slice(0, 10); // Top 10 kabupaten
 
-        console.log("📊 Total Kabupaten Unik:", regencyMap.size);
-        console.log("📊 Semua Kabupaten:", Array.from(regencyMap.keys()));
-        console.log("📊 Top 10 Kabupaten Data:", regencies);
-
         setRegencyData(regencies);
 
         // Hitung statistik - gunakan data agregat kabupaten
@@ -152,6 +155,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
       })
       .catch((err) => {
         console.error("Error loading regency data:", err);
+        setError("Gagal memuat data statistik. Silakan coba lagi.");
         setLoading(false);
       });
   }, [provinceName, activeLayer]);
@@ -176,8 +180,86 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500"></div>
+      <div className="flex flex-col items-center justify-center h-64 space-y-4">
+        <div className="relative">
+          <div className="w-16 h-16 border-4 border-gray-200 border-t-green-600 rounded-full animate-spin"></div>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <svg
+              className="w-6 h-6 text-green-600"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+            </svg>
+          </div>
+        </div>
+        <div className="text-center">
+          <p className="text-sm font-semibold text-gray-700">
+            Memuat Data Statistik...
+          </p>
+          <p className="text-xs text-gray-500 mt-1">
+            Menganalisis {provinceName}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center h-64 space-y-4">
+        <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
+          <svg
+            className="w-8 h-8 text-red-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+        </div>
+        <div className="text-center">
+          <p className="text-sm font-semibold text-red-700 mb-1">{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="text-xs text-red-600 hover:text-red-800 underline"
+          >
+            Muat Ulang Halaman
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (regencyData.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center h-64 space-y-4">
+        <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center">
+          <svg
+            className="w-8 h-8 text-yellow-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
+            />
+          </svg>
+        </div>
+        <div className="text-center">
+          <p className="text-sm font-semibold text-gray-700">Tidak Ada Data</p>
+          <p className="text-xs text-gray-500 mt-1">
+            Data untuk provinsi {provinceName} belum tersedia
+          </p>
+        </div>
       </div>
     );
   }
