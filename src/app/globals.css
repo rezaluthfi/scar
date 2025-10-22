@@ -24,3 +24,76 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #10b981, #059669);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #059669, #047857);
+}
+
+/* Custom Popup Styling */
+.custom-popup .maplibregl-popup-content {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+.custom-popup .maplibregl-popup-close-button {
+  font-size: 24px;
+  padding: 8px 12px;
+  color: #6b7280;
+  transition: all 0.2s;
+  border-radius: 0 12px 0 0;
+}
+
+.custom-popup .maplibregl-popup-close-button:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.custom-popup .maplibregl-popup-tip {
+  border-top-color: white !important;
+}
+
+/* Map hover cursor */
+.maplibregl-canvas-container.maplibregl-interactive {
+  cursor: pointer;
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Prevent body overflow */
+html,
+body {
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mahoni",
+    "local_name": "Mahoni",
+    "scientific_name": "Swietenia macrophylla",
+    "description": "Pohon kayu keras yang cocok untuk reforestasi, mampu menyerap karbon dalam jumlah signifikan."
+  },
+  {
+    "id": "sengon",
+    "local_name": "Sengon",
+    "scientific_name": "Albizia chinensis",
+    "description": "Pohon yang tumbuh cepat, sangat baik untuk restorasi lahan kritis dan penyerapan karbon awal."
+  },
+  {
+    "id": "jati",
+    "local_name": "Jati",
+    "scientific_name": "Tectona grandis",
+    "description": "Pohon penghasil kayu berkualitas tinggi, memiliki daya tahan yang baik pada berbagai jenis tanah."
+  },
+  {
+    "id": "meranti_merah",
+    "local_name": "Meranti Merah",
+    "scientific_name": "Shorea leprosula",
+    "description": "Spesies pohon hutan hujan tropis yang penting untuk restorasi ekosistem dan penyerapan karbon skala besar."
+  },
+  {
+    "id": "bakau_rhizophora",
+    "local_name": "Bakau (Rhizophora)",
+    "scientific_name": "Rhizophora apiculata",
+    "description": "Spesies mangrove kunci untuk restorasi pesisir (karbon biru) dan melindungi dari abrasi."
+  },
+  {
+    "id": "cemara_laut",
+    "local_name": "Cemara Laut",
+    "scientific_name": "Casuarina equisetifolia",
+    "description": "Tumbuhan pionir di lahan pesisir berpasir, efektif sebagai pemecah angin dan penahan abrasi."
+  },
+  {
+    "id": "nipah",
+    "local_name": "Nipah",
+    "scientific_name": "Nypa fruticans",
+    "description": "Palma yang tumbuh di area mangrove, penting untuk stabilisasi lumpur dan ekosistem karbon biru."
+  }
+]
