@@ -16,6 +16,7 @@ import type {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { getBounds } from "geolib";
+import StatisticsPanel from "./StatisticsPanel";
 
 // --- Type Aliases ---
 type FillLayer = Omit<FillLayerSpecification, "source">;
@@ -126,6 +127,7 @@ const MapComponent = () => {
   >(null);
   const [isPanelVisible, setIsPanelVisible] = useState<boolean>(true);
   const [isLegendVisible, setIsLegendVisible] = useState<boolean>(true);
+  const [isStatsVisible, setIsStatsVisible] = useState<boolean>(false);
 
   const mapStyle = `https://api.maptiler.com/maps/streets-v2/style.json?key=${process.env.NEXT_PUBLIC_MAPTILER_KEY}`;
 
@@ -365,6 +367,33 @@ const MapComponent = () => {
                 </div>
               </button>
 
+              {/* Statistics Button */}
+              {activeLayer !== "none" && (
+                <button
+                  onClick={() => setIsStatsVisible(!isStatsVisible)}
+                  className={`px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 ${
+                    isStatsVisible
+                      ? "bg-gradient-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/50"
+                      : "bg-gray-100 text-gray-700 hover:bg-purple-50 hover:text-purple-700 border-2 border-transparent hover:border-purple-200"
+                  }`}
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                    />
+                  </svg>
+                  {isStatsVisible ? "Sembunyikan Statistik" : "Lihat Statistik"}
+                </button>
+              )}
+
               {/* Reset Button */}
               <button
                 onClick={handleResetView}
@@ -449,6 +478,45 @@ const MapComponent = () => {
           </div>
         )}
       </div>
+
+      {/* Statistics Panel - Right Side */}
+      {selectedProvince && activeLayer !== "none" && isStatsVisible && (
+        <div className="absolute top-24 right-6 z-10 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+            <div>
+              <h3 className="font-bold text-lg text-gray-800">
+                Statistik & Analisis
+              </h3>
+              <p className="text-xs text-gray-500 mt-1">
+                {selectedProvince} •{" "}
+                {activeLayer === "green" ? "Green" : "Blue"} Carbon
+              </p>
+            </div>
+            <button
+              onClick={() => setIsStatsVisible(false)}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            >
+              <svg
+                className="w-5 h-5 text-gray-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+          <StatisticsPanel
+            provinceName={selectedProvince}
+            activeLayer={activeLayer}
+          />
+        </div>
+      )}
 
       {/* Toggle Legend Button */}
       <button
