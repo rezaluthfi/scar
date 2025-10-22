@@ -17,6 +17,7 @@ import type {
 import "maplibre-gl/dist/maplibre-gl.css";
 import { getBounds } from "geolib";
 import StatisticsPanel from "./StatisticsPanel";
+import OnboardingTutorial from "./OnboardingTutorial";
 
 type FillLayer = Omit<FillLayerSpecification, "source">;
 type LineLayer = Omit<LineLayerSpecification, "source">;
@@ -137,7 +138,32 @@ const MapComponent = () => {
   const [isLoadingMap, setIsLoadingMap] = useState<boolean>(true);
   const [isLoadingTrees, setIsLoadingTrees] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Onboarding tutorial state
+  const [showTutorial, setShowTutorial] = useState<boolean>(false);
+  const [mapReady, setMapReady] = useState<boolean>(false);
+
   const mapStyle = `https://api.maptiler.com/maps/streets-v2/style.json?key=${process.env.NEXT_PUBLIC_MAPTILER_KEY}`;
+
+  // Check if user has seen the tutorial before - only show after map is ready
+  useEffect(() => {
+    if (mapReady) {
+      const hasSeenTutorial = localStorage.getItem(
+        "geoai-carbon-tutorial-seen"
+      );
+      if (!hasSeenTutorial) {
+        // Add slight delay to ensure all UI elements are rendered
+        setTimeout(() => {
+          setShowTutorial(true);
+        }, 500);
+      }
+    }
+  }, [mapReady]);
+
+  const handleTutorialComplete = () => {
+    localStorage.setItem("geoai-carbon-tutorial-seen", "true");
+    setShowTutorial(false);
+  };
 
   useEffect(() => {
     setIsLoadingTrees(true);
@@ -384,6 +410,7 @@ const MapComponent = () => {
 
   const handleMapLoad = () => {
     setIsLoadingMap(false);
+    setMapReady(true);
   };
 
   const handleMapError = (evt: any) => {
@@ -394,6 +421,11 @@ const MapComponent = () => {
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-linear-to-br from-slate-50 to-slate-100">
+      {/* Onboarding Tutorial */}
+      {showTutorial && (
+        <OnboardingTutorial onComplete={handleTutorialComplete} />
+      )}
+
       {/* Export Status Toast */}
       {exportStatus.show && (
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-50 max-w-md animate-fadeIn">
@@ -583,7 +615,7 @@ const MapComponent = () => {
             </p>
 
             {/* Layer Selection Buttons */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3" data-tour="layer-buttons">
               <button
                 onClick={() => setActiveLayer("green")}
                 className={`group relative px-5 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] ${
@@ -669,6 +701,7 @@ const MapComponent = () => {
               {/* Statistics Button */}
               {activeLayer !== "none" && (
                 <button
+                  data-tour="stats-button"
                   onClick={() => setIsStatsVisible(!isStatsVisible)}
                   className={`px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 ${
                     isStatsVisible
@@ -695,6 +728,7 @@ const MapComponent = () => {
 
               {/* Reset Button */}
               <button
+                data-tour="reset-button"
                 onClick={handleResetView}
                 className="mt-2 px-5 py-3 rounded-xl font-semibold text-sm bg-linear-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600 shadow-lg shadow-red-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
               >
@@ -715,7 +749,7 @@ const MapComponent = () => {
               </button>
 
               {/* Export Data Button */}
-              <div className="relative mt-3">
+              <div className="relative mt-3" data-tour="export-button">
                 <button
                   onClick={() => setShowExportMenu(!showExportMenu)}
                   disabled={isExporting}
@@ -850,6 +884,25 @@ const MapComponent = () => {
                 Klik sebuah provinsi di peta untuk memulai analisis mendalam
                 potensi restorasi karbon.
               </p>
+              <button
+                onClick={() => setShowTutorial(true)}
+                className="mt-3 w-full px-3 py-2 bg-white hover:bg-blue-50 text-blue-600 text-xs font-semibold rounded-lg border border-blue-200 hover:border-blue-300 transition-all duration-200 flex items-center justify-center gap-2"
+              >
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                View Tutorial
+              </button>
             </div>
 
             {/* Features */}
@@ -873,7 +926,7 @@ const MapComponent = () => {
 
       {/* Statistics Panel - Right Side */}
       {selectedProvince && activeLayer !== "none" && isStatsVisible && (
-        <div className="absolute top-24 right-6 z-10 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn">
+        <div className="statistics-panel absolute top-24 right-6 z-10 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
             <div>
               <h3 className="font-bold text-lg text-gray-800">
@@ -1032,131 +1085,134 @@ const MapComponent = () => {
         </div>
       )}
 
-      <Map
-        ref={mapRef}
-        initialViewState={{ longitude: 118, latitude: -2, zoom: 4.5 }}
-        mapStyle={mapStyle}
-        style={{ width: "100%", height: "100%" }}
-        onClick={onMapClick}
-        onMouseMove={onMapMouseMove}
-        onMouseLeave={onMapMouseLeave}
-        onLoad={handleMapLoad}
-        onError={handleMapError}
-        mapLib={import("maplibre-gl")}
-        interactiveLayerIds={[
-          "provinces-fill",
-          "green-heatmap",
-          "blue-heatmap",
-        ]}
-      >
-        <NavigationControl position="top-right" />
-
-        <Source
-          id="provinces-data"
-          type="geojson"
-          data="/data/indonesia_provinces_enriched.geojson"
-          generateId={true}
+      {/* Map Wrapper for Tour */}
+      <div className="absolute inset-0 map-container">
+        <Map
+          ref={mapRef}
+          initialViewState={{ longitude: 118, latitude: -2, zoom: 4.5 }}
+          mapStyle={mapStyle}
+          style={{ width: "100%", height: "100%" }}
+          onClick={onMapClick}
+          onMouseMove={onMapMouseMove}
+          onMouseLeave={onMapMouseLeave}
+          onLoad={handleMapLoad}
+          onError={handleMapError}
+          mapLib={import("maplibre-gl")}
+          interactiveLayerIds={[
+            "provinces-fill",
+            "green-heatmap",
+            "blue-heatmap",
+          ]}
         >
-          <Layer {...provinceLayerStyle} />
-          <Layer {...provinceOutlineLayerStyle} />
-          {hoveredProvinceId && (
-            <Layer
-              {...provinceHighlightLayerStyle}
-              filter={["==", ["id"], hoveredProvinceId]}
-            />
-          )}
-        </Source>
+          <NavigationControl position="top-right" />
 
-        {selectedProvince && (
           <Source
-            id="regencies-data"
+            id="provinces-data"
             type="geojson"
-            data="/data/indonesia_regencies_enriched.geojson"
+            data="/data/indonesia_provinces_enriched.geojson"
+            generateId={true}
           >
-            <Layer
-              {...greenHeatmapLayerStyle}
-              layout={{
-                visibility: activeLayer === "green" ? "visible" : "none",
-              }}
-              filter={["==", "WADMPR", selectedProvince]}
-            />
-            <Layer
-              {...blueHeatmapLayerStyle}
-              layout={{
-                visibility: activeLayer === "blue" ? "visible" : "none",
-              }}
-              filter={["==", "WADMPR", selectedProvince]}
-            />
+            <Layer {...provinceLayerStyle} />
+            <Layer {...provinceOutlineLayerStyle} />
+            {hoveredProvinceId && (
+              <Layer
+                {...provinceHighlightLayerStyle}
+                filter={["==", ["id"], hoveredProvinceId]}
+              />
+            )}
           </Source>
-        )}
 
-        {popupInfo && (
-          <Popup
-            longitude={popupInfo.longitude}
-            latitude={popupInfo.latitude}
-            onClose={() => setPopupInfo(null)}
-            closeOnClick={false}
-            anchor="bottom"
-            className="custom-popup"
-          >
-            <div className="p-4 max-w-sm bg-white rounded-lg shadow-xl">
-              {/* Header */}
-              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200">
-                <div className="w-8 h-8 bg-linear-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
-                  <svg
-                    className="w-5 h-5 text-white"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-bold text-base text-gray-800">
-                    Rekomendasi Spesies
-                  </h4>
-                  <p className="text-xs text-gray-500">
-                    Pohon yang cocok untuk area ini
-                  </p>
-                </div>
-              </div>
+          {selectedProvince && (
+            <Source
+              id="regencies-data"
+              type="geojson"
+              data="/data/indonesia_regencies_enriched.geojson"
+            >
+              <Layer
+                {...greenHeatmapLayerStyle}
+                layout={{
+                  visibility: activeLayer === "green" ? "visible" : "none",
+                }}
+                filter={["==", "WADMPR", selectedProvince]}
+              />
+              <Layer
+                {...blueHeatmapLayerStyle}
+                layout={{
+                  visibility: activeLayer === "blue" ? "visible" : "none",
+                }}
+                filter={["==", "WADMPR", selectedProvince]}
+              />
+            </Source>
+          )}
 
-              {/* Tree List */}
-              <div className="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
-                {popupInfo.trees.map((tree, index) => (
-                  <div
-                    key={tree.id}
-                    className="group p-3 bg-linear-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300"
-                  >
-                    <div className="flex items-start gap-2">
-                      <div className="shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs font-bold">
-                        {index + 1}
-                      </div>
-                      <div className="flex-1">
-                        <p className="font-semibold text-sm text-gray-800 group-hover:text-green-700 transition-colors">
-                          {tree.local_name}
-                        </p>
-                        <p className="text-xs italic text-gray-500 mt-0.5">
-                          {tree.scientific_name}
-                        </p>
-                        <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                          {tree.description}
-                        </p>
+          {popupInfo && (
+            <Popup
+              longitude={popupInfo.longitude}
+              latitude={popupInfo.latitude}
+              onClose={() => setPopupInfo(null)}
+              closeOnClick={false}
+              anchor="bottom"
+              className="custom-popup"
+            >
+              <div className="p-4 max-w-sm bg-white rounded-lg shadow-xl">
+                {/* Header */}
+                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200">
+                  <div className="w-8 h-8 bg-linear-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
+                    <svg
+                      className="w-5 h-5 text-white"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base text-gray-800">
+                      Rekomendasi Spesies
+                    </h4>
+                    <p className="text-xs text-gray-500">
+                      Pohon yang cocok untuk area ini
+                    </p>
+                  </div>
+                </div>
+
+                {/* Tree List */}
+                <div className="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
+                  {popupInfo.trees.map((tree, index) => (
+                    <div
+                      key={tree.id}
+                      className="group p-3 bg-linear-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300"
+                    >
+                      <div className="flex items-start gap-2">
+                        <div className="shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs font-bold">
+                          {index + 1}
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-semibold text-sm text-gray-800 group-hover:text-green-700 transition-colors">
+                            {tree.local_name}
+                          </p>
+                          <p className="text-xs italic text-gray-500 mt-0.5">
+                            {tree.scientific_name}
+                          </p>
+                          <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                            {tree.description}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          </Popup>
-        )}
-      </Map>
+            </Popup>
+          )}
+        </Map>
+      </div>
     </div>
   );
 };
