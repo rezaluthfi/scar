@@ -178,6 +178,77 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
     },
   ];
 
+  // Export Functions
+  const exportToJSON = () => {
+    const exportData = {
+      province: provinceName,
+      layer: activeLayer,
+      statistics: stats,
+      topRegencies: regencyData,
+      exportDate: new Date().toISOString(),
+    };
+
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${provinceName.replace(
+      /\s+/g,
+      "_"
+    )}_${activeLayer}_carbon_data.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const exportToCSV = () => {
+    const headers = [
+      "Kabupaten",
+      "Green Score",
+      "Blue Score",
+      "Carbon Stock (Ton/Ha)",
+    ];
+    const rows = regencyData.map((r) => [
+      r.name,
+      r.green_score.toFixed(3),
+      r.blue_score.toFixed(3),
+      r.carbon_stock?.toFixed(2) || "N/A",
+    ]);
+
+    const csvContent = [
+      `Province: ${provinceName}`,
+      `Layer: ${activeLayer}`,
+      `Export Date: ${new Date().toLocaleString()}`,
+      "",
+      headers.join(","),
+      ...rows.map((row) => row.join(",")),
+      "",
+      "Summary Statistics:",
+      `Total Regencies,${stats.totalRegencies}`,
+      `Average Green Score,${stats.avgGreenScore.toFixed(3)}`,
+      `Average Blue Score,${stats.avgBlueScore.toFixed(3)}`,
+      `High Suitability,${stats.highSuitability}`,
+      `Medium Suitability,${stats.mediumSuitability}`,
+      `Low Suitability,${stats.lowSuitability}`,
+    ].join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${provinceName.replace(
+      /\s+/g,
+      "_"
+    )}_${activeLayer}_carbon_data.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
@@ -266,6 +337,48 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
 
   return (
     <div className="space-y-5">
+      {/* Export Buttons */}
+      <div className="flex gap-2 pb-3 border-b border-gray-200">
+        <button
+          onClick={exportToJSON}
+          className="flex-1 px-3 py-2 bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-lg text-xs font-semibold hover:from-emerald-600 hover:to-green-600 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center gap-2"
+        >
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
+          JSON
+        </button>
+        <button
+          onClick={exportToCSV}
+          className="flex-1 px-3 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg text-xs font-semibold hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center gap-2"
+        >
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
+          CSV
+        </button>
+      </div>
+
       {/* Summary Cards - Clean & Modern */}
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200 hover:shadow-md transition-shadow duration-300">

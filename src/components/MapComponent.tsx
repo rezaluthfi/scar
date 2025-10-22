@@ -128,12 +128,18 @@ const MapComponent = () => {
   const [isPanelVisible, setIsPanelVisible] = useState<boolean>(true);
   const [isLegendVisible, setIsLegendVisible] = useState<boolean>(true);
   const [isStatsVisible, setIsStatsVisible] = useState<boolean>(false);
+  const [showExportMenu, setShowExportMenu] = useState<boolean>(false);
+  const [isExporting, setIsExporting] = useState<boolean>(false);
+  const [exportStatus, setExportStatus] = useState<{
+    show: boolean;
+    message: string;
+    type: "success" | "error" | "info";
+  }>({ show: false, message: "", type: "info" });
 
   // Loading & Error States
   const [isLoadingMap, setIsLoadingMap] = useState<boolean>(true);
   const [isLoadingTrees, setIsLoadingTrees] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-
   const mapStyle = `https://api.maptiler.com/maps/streets-v2/style.json?key=${process.env.NEXT_PUBLIC_MAPTILER_KEY}`;
 
   useEffect(() => {
@@ -155,44 +161,22 @@ const MapComponent = () => {
   }, []);
 
   const onMapClick = (event: MapLayerMouseEvent) => {
-    const feature = event.features && event.features[0];
-    if (!feature) return;
+    const features = event.features;
+    if (!features || features.length === 0) return;
 
-    if (feature.layer.id === "provinces-fill") {
-      const provinceName = feature.properties?.PROVINSI;
-      if (!provinceName) {
-        return;
-      }
+    // Prioritaskan heatmap layer jika ada (lebih spesifik)
+    const heatmapFeature = features.find(
+      (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
+    );
 
-      setSelectedProvince(provinceName);
-
-      const geom = feature.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon;
-      const coordinates =
-        geom.type === "Polygon" ? geom.coordinates[0] : geom.coordinates[0][0];
-      const bounds = getBounds(
-        coordinates.map((c: number[]) => ({ latitude: c[1], longitude: c[0] }))
-      );
-
-      mapRef.current?.fitBounds(
-        [
-          [bounds.minLng, bounds.minLat],
-          [bounds.maxLng, bounds.maxLat],
-        ],
-        { padding: 40, duration: 1000 }
-      );
-    }
-
-    if (
-      feature.layer.id === "green-heatmap" ||
-      feature.layer.id === "blue-heatmap"
-    ) {
+    if (heatmapFeature) {
       if (isLoadingTrees) {
         // Jangan tampilkan popup jika data pohon masih loading
         return;
       }
 
       try {
-        const treeIds = JSON.parse(feature.properties?.trees || "[]");
+        const treeIds = JSON.parse(heatmapFeature.properties?.trees || "[]");
         const recommendedTrees = treeData.filter((tree) =>
           treeIds.includes(tree.id)
         );
@@ -210,6 +194,53 @@ const MapComponent = () => {
         console.error("Gagal parse data pohon:", e);
         setPopupInfo(null);
       }
+      return; // Stop di sini, jangan proses klik provinsi
+    }
+
+    // Kalau bukan heatmap, baru cek provinsi
+    const provinceFeature = features.find(
+      (f) => f.layer.id === "provinces-fill"
+    );
+
+    if (provinceFeature) {
+      const provinceName = provinceFeature.properties?.PROVINSI;
+      if (!provinceName) {
+        return;
+      }
+
+      setSelectedProvince(provinceName);
+
+      const geom = provinceFeature.geometry as
+        | GeoJSON.Polygon
+        | GeoJSON.MultiPolygon;
+
+      // Kumpulkan semua koordinat dari semua polygon
+      let allCoordinates: number[][] = [];
+
+      if (geom.type === "Polygon") {
+        // Untuk Polygon biasa, ambil outer ring (coordinates[0])
+        allCoordinates = geom.coordinates[0];
+      } else if (geom.type === "MultiPolygon") {
+        // Untuk MultiPolygon, ambil semua outer rings dari semua polygon
+        geom.coordinates.forEach((polygon) => {
+          allCoordinates = allCoordinates.concat(polygon[0]);
+        });
+      }
+
+      const bounds = getBounds(
+        allCoordinates.map((c: number[]) => ({
+          latitude: c[1],
+          longitude: c[0],
+        }))
+      );
+
+      mapRef.current?.fitBounds(
+        [
+          [bounds.minLng, bounds.minLat],
+          [bounds.maxLng, bounds.maxLat],
+        ],
+        { padding: 40, duration: 1000 }
+      );
     }
   };
 
@@ -218,6 +249,132 @@ const MapComponent = () => {
     setPopupInfo(null);
     setActiveLayer("none");
     mapRef.current?.flyTo({ center: [118, -2], zoom: 4.5, duration: 1500 });
+  };
+
+  const handleExportMapImage = () => {
+    if (!mapRef.current) return;
+
+    setIsExporting(true);
+    setExportStatus({ show: true, message: "Memproses peta...", type: "info" });
+
+    const map = mapRef.current.getMap();
+
+    // Wait for map to be idle (all tiles loaded)
+    map.once("idle", () => {
+      try {
+        const canvas = map.getCanvas();
+
+        // Convert canvas to data URL
+        const dataURL = canvas.toDataURL("image/png");
+
+        // Create download link
+        const link = document.createElement("a");
+        const fileName = selectedProvince
+          ? `${selectedProvince.replace(/\s+/g, "_")}_carbon_map.png`
+          : "indonesia_carbon_map.png";
+
+        link.href = dataURL;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setExportStatus({
+          show: true,
+          message: `Peta berhasil diunduh sebagai ${fileName}`,
+          type: "success",
+        });
+      } catch (err) {
+        console.error("Error exporting map:", err);
+        setExportStatus({
+          show: true,
+          message: "Gagal mengunduh peta. Silakan coba lagi.",
+          type: "error",
+        });
+      } finally {
+        setIsExporting(false);
+        setTimeout(
+          () => setExportStatus({ show: false, message: "", type: "info" }),
+          3000
+        );
+      }
+    });
+
+    setShowExportMenu(false);
+  };
+
+  const handleExportProvinceData = async () => {
+    if (!selectedProvince) return;
+
+    setIsExporting(true);
+    setExportStatus({
+      show: true,
+      message: "Mengunduh data GeoJSON...",
+      type: "info",
+    });
+
+    try {
+      const response = await fetch(
+        "/data/indonesia_regencies_enriched.geojson"
+      );
+
+      if (!response.ok) throw new Error("Gagal memuat data");
+
+      const data = await response.json();
+
+      const provinceFeatures = data.features.filter(
+        (f: any) => f.properties.WADMPR === selectedProvince
+      );
+
+      const exportData = {
+        type: "FeatureCollection",
+        metadata: {
+          province: selectedProvince,
+          layer: activeLayer,
+          exportDate: new Date().toISOString(),
+          totalFeatures: provinceFeatures.length,
+        },
+        features: provinceFeatures,
+      };
+
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+        type: "application/geo+json",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const fileName = `${selectedProvince.replace(
+        /\s+/g,
+        "_"
+      )}_${activeLayer}_geojson.json`;
+
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      setExportStatus({
+        show: true,
+        message: `Data GeoJSON berhasil diunduh (${provinceFeatures.length} features)`,
+        type: "success",
+      });
+    } catch (err) {
+      console.error("Error exporting data:", err);
+      setExportStatus({
+        show: true,
+        message: "Gagal mengekspor data. Silakan coba lagi.",
+        type: "error",
+      });
+    } finally {
+      setIsExporting(false);
+      setTimeout(
+        () => setExportStatus({ show: false, message: "", type: "info" }),
+        3000
+      );
+    }
+
+    setShowExportMenu(false);
   };
 
   const onMapMouseMove = (event: MapLayerMouseEvent) => {
@@ -251,6 +408,72 @@ const MapComponent = () => {
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
+      {/* Export Status Toast */}
+      {exportStatus.show && (
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-50 max-w-md animate-fadeIn">
+          <div
+            className={`backdrop-blur-lg rounded-xl p-4 shadow-lg border ${
+              exportStatus.type === "success"
+                ? "bg-green-50/95 border-green-200"
+                : exportStatus.type === "error"
+                ? "bg-red-50/95 border-red-200"
+                : "bg-blue-50/95 border-blue-200"
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              {exportStatus.type === "success" && (
+                <svg
+                  className="w-6 h-6 text-green-600 flex-shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              )}
+              {exportStatus.type === "error" && (
+                <svg
+                  className="w-6 h-6 text-red-600 flex-shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              )}
+              {exportStatus.type === "info" && (
+                <div className="w-6 h-6 flex-shrink-0">
+                  <div className="w-5 h-5 border-3 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+                </div>
+              )}
+              <div className="flex-1">
+                <p
+                  className={`text-sm font-medium ${
+                    exportStatus.type === "success"
+                      ? "text-green-800"
+                      : exportStatus.type === "error"
+                      ? "text-red-800"
+                      : "text-blue-800"
+                  }`}
+                >
+                  {exportStatus.message}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Loading Overlay */}
       {isLoadingMap && (
         <div className="absolute inset-0 z-50 bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
@@ -504,6 +727,99 @@ const MapComponent = () => {
                 </svg>
                 Kembali ke Peta Nasional
               </button>
+
+              {/* Export Data Button */}
+              <div className="relative mt-3">
+                <button
+                  onClick={() => setShowExportMenu(!showExportMenu)}
+                  disabled={isExporting}
+                  className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform flex items-center justify-center gap-2 ${
+                    isExporting
+                      ? "bg-gray-400 cursor-not-allowed"
+                      : "bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-500/30 hover:scale-[1.02] active:scale-[0.98]"
+                  }`}
+                >
+                  {isExporting ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      Mengunduh...
+                    </>
+                  ) : (
+                    <>
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                        />
+                      </svg>
+                      Ekspor Data
+                    </>
+                  )}
+                </button>
+
+                {/* Export Menu Dropdown */}
+                {showExportMenu && !isExporting && (
+                  <div className="absolute top-full left-0 right-0 mt-2 backdrop-blur-lg bg-white/95 rounded-xl shadow-xl border border-white/20 overflow-hidden z-50 animate-fadeIn">
+                    <button
+                      onClick={handleExportMapImage}
+                      disabled={isExporting}
+                      className="w-full px-4 py-3 text-left text-sm font-medium text-gray-700 hover:bg-green-50 transition-colors flex items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <svg
+                        className="w-5 h-5 text-green-600"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
+                      </svg>
+                      <div>
+                        <div className="font-semibold">Ekspor Peta (PNG)</div>
+                        <div className="text-xs text-gray-500">
+                          Simpan tampilan peta sebagai gambar
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      onClick={handleExportProvinceData}
+                      disabled={isExporting}
+                      className="w-full px-4 py-3 text-left text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3 border-t border-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <svg
+                        className="w-5 h-5 text-blue-600"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                        />
+                      </svg>
+                      <div>
+                        <div className="font-semibold">Ekspor Data GeoJSON</div>
+                        <div className="text-xs text-gray-500">
+                          Download data provinsi lengkap
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         ) : (
@@ -740,6 +1056,7 @@ const MapComponent = () => {
         onMouseLeave={onMapMouseLeave}
         onLoad={handleMapLoad}
         onError={handleMapError}
+        mapLib={import("maplibre-gl")}
         interactiveLayerIds={[
           "provinces-fill",
           "green-heatmap",
