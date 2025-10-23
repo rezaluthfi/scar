@@ -29,7 +29,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   const steps: TourStep[] = [
     {
       target: "body",
-      title: "Selamat Datang di GeoAI Carbon! 🌍",
+      title: "Welcome to GeoAI Carbon! 🌍",
       description:
         "Mari kita mulai tur interaktif singkat untuk membantu Anda menjelajahi potensi restorasi karbon di seluruh Indonesia. Tur ini akan memandu Anda langkah demi langkah.",
       position: "bottom",
@@ -37,7 +37,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: ".map-container",
-      title: "Peta Interaktif 🗺️",
+      title: "Peta Interaktif",
       description:
         "Ini adalah area kerja utama Anda yang menampilkan semua provinsi di Indonesia. Setiap provinsi berisi data tentang potensi restorasi karbon.",
       position: "left",
@@ -48,7 +48,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: '[data-tour="layer-buttons"]',
-      title: "Pilih Layer Karbon 🌱",
+      title: "Pilih Layer Karbon",
       description:
         "Bagus! Sekarang pilih jenis layer karbon. Green Carbon mewakili hutan terestrial, sedangkan Blue Carbon mewakili ekosistem pesisir.",
       position: "right",
@@ -59,7 +59,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: '[data-tour="stats-button"]',
-      title: "Lihat Statistik 📊",
+      title: "Lihat Statistik",
       description:
         "Sempurna! Sekarang Anda bisa melihat heatmap. Klik tombol statistik untuk melihat analitik detail, grafik, dan skor kesesuaian untuk wilayah ini.",
       position: "right",
@@ -70,7 +70,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: ".statistics-panel",
-      title: "Panel Statistik 📈",
+      title: "Panel Statistik",
       description:
         "Bagus! Di sini Anda dapat melihat grafik detail yang menampilkan skor kesesuaian karbon, distribusi berdasarkan kelas, dan wilayah dengan performa terbaik. Anda juga dapat mengekspor data ini sebagai JSON atau CSV menggunakan tombol di bagian atas panel ini.",
       position: "left",
@@ -80,7 +80,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: '[data-tour="export-button"]',
-      title: "Ekspor Peta 💾",
+      title: "Ekspor Peta",
       description:
         "Anda juga dapat mengekspor seluruh tampilan peta! Klik tombol ini untuk mengunduh peta saat ini sebagai gambar PNG, atau ekspor data geografis lengkap dalam format GeoJSON untuk digunakan di aplikasi GIS.",
       position: "right",
@@ -91,7 +91,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: '[data-tour="reset-button"]',
-      title: "Reset Tampilan 🔄",
+      title: "Reset Tampilan",
       description:
         "Kapan pun Anda ingin memulai dari awal, klik tombol reset ini untuk kembali ke tampilan nasional dan menghapus semua pilihan. Anda telah menyelesaikan tur!",
       position: "right",

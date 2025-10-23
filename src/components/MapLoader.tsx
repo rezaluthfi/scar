@@ -1,12 +1,11 @@
 // components/MapLoader.tsx
-"use client"; // Ini adalah directive yang paling penting!
+"use client";
 
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
 
 export default function MapLoader() {
-  // Kita menggunakan useMemo agar import dinamis tidak dieksekusi berulang kali
-  // pada setiap render. Ini adalah praktik terbaik.
+  // Use useMemo for dynamic import
   const Map = useMemo(
     () =>
       dynamic(() => import("@/components/MapComponent"), {

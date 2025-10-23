@@ -48,19 +48,19 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
     setLoading(true);
     setError(null);
 
-    // Fetch dan proses data kabupaten
+    // Fetch and process regencies data
     fetch("/data/indonesia_regencies_enriched.geojson")
       .then((res) => {
         if (!res.ok) throw new Error("Gagal memuat data statistik");
         return res.json();
       })
       .then((data) => {
-        // Filter data untuk provinsi yang dipilih
+        // Filter data for selected province
         const provinceFeatures = data.features.filter(
           (f: any) => f.properties.WADMPR === provinceName
         );
 
-        // Agregasi data per kabupaten (group by WADMKK)
+        // Data aggregation by regency (group by WADMKK)
         const regencyMap = new Map<
           string,
           {
@@ -85,7 +85,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
           entry.carbon_stocks.push(f.properties.carbon_stock || 0);
         });
 
-        // Hitung rata-rata per kabupaten
+        // Average every regency
         const regencies = Array.from(regencyMap.entries())
           .map(([name, scores]) => ({
             name,
@@ -106,12 +106,12 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
               activeLayer === "green" ? b.green_score : b.blue_score;
             return scoreB - scoreA;
           })
-          .slice(0, 10); // Top 10 kabupaten
+          .slice(0, 10); // Top 10 regencies
 
         setRegencyData(regencies);
 
-        // Hitung statistik - gunakan data agregat kabupaten
-        const totalReg = regencyMap.size; // Jumlah kabupaten unik
+        // Statistics count - use aggregation regency data
+        const totalReg = regencyMap.size; // Sum of unique regency
 
         const allRegencies = Array.from(regencyMap.entries()).map(
           ([name, scores]) => ({
