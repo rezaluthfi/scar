@@ -987,54 +987,55 @@ const MapComponent = () => {
       </button>
 
       {/* Legend - Carbon Stock */}
-      {!selectedProvince && isLegendVisible && (
-        <div className="absolute bottom-6 left-24 z-10 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-500 animate-fadeIn">
-          <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
-            <svg
-              className="w-4 h-4 text-green-600"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fillRule="evenodd"
-                d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z"
-                clipRule="evenodd"
-              />
-            </svg>
-            Stok Karbon (Ton/Ha)
-          </h4>
-          <div className="space-y-2 text-xs">
-            <div className="flex items-center gap-2">
-              <div
-                className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#ffffcc" }}
-              ></div>
-              <span className="text-gray-600">1,000 - 5,000</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div
-                className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#a1dab4" }}
-              ></div>
-              <span className="text-gray-600">5,000 - 9,000</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div
-                className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#41b6c4" }}
-              ></div>
-              <span className="text-gray-600">9,000 - 15,000</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div
-                className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#225ea8" }}
-              ></div>
-              <span className="text-gray-600">&gt; 15,000</span>
+      {(!selectedProvince || (selectedProvince && activeLayer === "none")) &&
+        isLegendVisible && (
+          <div className="absolute bottom-6 left-24 z-10 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-500 animate-fadeIn">
+            <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
+              <svg
+                className="w-4 h-4 text-green-600"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              Stok Karbon (Ton/Ha)
+            </h4>
+            <div className="space-y-2 text-xs">
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-4 rounded"
+                  style={{ backgroundColor: "#ffffcc" }}
+                ></div>
+                <span className="text-gray-600">1,000 - 5,000</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-4 rounded"
+                  style={{ backgroundColor: "#a1dab4" }}
+                ></div>
+                <span className="text-gray-600">5,000 - 9,000</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-4 rounded"
+                  style={{ backgroundColor: "#41b6c4" }}
+                ></div>
+                <span className="text-gray-600">9,000 - 15,000</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-4 rounded"
+                  style={{ backgroundColor: "#225ea8" }}
+                ></div>
+                <span className="text-gray-600">&gt; 15,000</span>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
       {/* Legend - Suitability Score */}
       {selectedProvince && activeLayer !== "none" && isLegendVisible && (
