@@ -17,6 +17,7 @@ import type {
 import "maplibre-gl/dist/maplibre-gl.css";
 import { getBounds } from "geolib";
 import StatisticsPanel from "./StatisticsPanel";
+import TemporalDataPanel from "./TemporalDataPanel";
 import OnboardingTutorial from "./OnboardingTutorial";
 
 type FillLayer = Omit<FillLayerSpecification, "source">;
@@ -127,6 +128,11 @@ const MapComponent = () => {
   const [isPanelVisible, setIsPanelVisible] = useState<boolean>(true);
   const [isLegendVisible, setIsLegendVisible] = useState<boolean>(true);
   const [isStatsVisible, setIsStatsVisible] = useState<boolean>(false);
+  const [isNationalDataVisible, setIsNationalDataVisible] =
+    useState<boolean>(false);
+  const [activeStatsTab, setActiveStatsTab] = useState<
+    "statistics" | "temporal"
+  >("statistics");
   const [showExportMenu, setShowExportMenu] = useState<boolean>(false);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [exportStatus, setExportStatus] = useState<{
@@ -227,6 +233,7 @@ const MapComponent = () => {
       if (!provinceName) return;
 
       setSelectedProvince(provinceName);
+      setIsNationalDataVisible(false); // Close national panel when province is selected
 
       const geom = provinceFeature.geometry as
         | GeoJSON.Polygon
@@ -264,6 +271,7 @@ const MapComponent = () => {
     setSelectedProvince(null);
     setPopupInfo(null);
     setActiveLayer("none");
+    setIsNationalDataVisible(false);
     mapRef.current?.flyTo({ center: [118, -2], zoom: 4.5, duration: 1500 });
   };
 
@@ -884,25 +892,50 @@ const MapComponent = () => {
                 Klik sebuah provinsi di peta untuk memulai analisis mendalam
                 potensi restorasi karbon.
               </p>
-              <button
-                onClick={() => setShowTutorial(true)}
-                className="mt-3 w-full px-3 py-2 bg-white hover:bg-blue-50 text-blue-600 text-xs font-semibold rounded-lg border border-blue-200 hover:border-blue-300 transition-all duration-200 flex items-center justify-center gap-2"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
+              <div className="mt-3 space-y-2">
+                <button
+                  onClick={() => setShowTutorial(true)}
+                  className="w-full px-3 py-2 bg-white hover:bg-blue-50 text-blue-600 text-xs font-semibold rounded-lg border border-blue-200 hover:border-blue-300 transition-all duration-200 flex items-center justify-center gap-2"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                View Tutorial
-              </button>
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  View Tutorial
+                </button>
+                <button
+                  onClick={() => {
+                    setIsNationalDataVisible(!isNationalDataVisible);
+                    setActiveStatsTab("temporal");
+                  }}
+                  className="w-full px-3 py-2 bg-linear-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white text-xs font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                    />
+                  </svg>
+                  {isNationalDataVisible ? "Sembunyikan" : "Lihat"} Data
+                  Indonesia
+                </button>
+              </div>
             </div>
 
             {/* Features */}
@@ -930,7 +963,9 @@ const MapComponent = () => {
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
             <div>
               <h3 className="font-bold text-lg text-gray-800">
-                Statistik & Analisis
+                {activeStatsTab === "statistics"
+                  ? "Statistik & Analisis"
+                  : "Data Temporal & Restorasi"}
               </h3>
               <p className="text-xs text-gray-500 mt-1">
                 {selectedProvince} •{" "}
@@ -956,10 +991,77 @@ const MapComponent = () => {
               </svg>
             </button>
           </div>
-          <StatisticsPanel
-            provinceName={selectedProvince}
-            activeLayer={activeLayer}
-          />
+
+          {/* Tab Navigation */}
+          <div className="flex gap-2 mb-4 bg-gray-100 p-1 rounded-lg">
+            <button
+              onClick={() => setActiveStatsTab("statistics")}
+              className={`flex-1 px-3 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${
+                activeStatsTab === "statistics"
+                  ? "bg-white text-emerald-700 shadow-sm"
+                  : "text-gray-600 hover:text-gray-800"
+              }`}
+            >
+              📊 Statistik
+            </button>
+            <button
+              onClick={() => setActiveStatsTab("temporal")}
+              className={`flex-1 px-3 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${
+                activeStatsTab === "temporal"
+                  ? "bg-white text-emerald-700 shadow-sm"
+                  : "text-gray-600 hover:text-gray-800"
+              }`}
+            >
+              📈 Temporal
+            </button>
+          </div>
+
+          {/* Content */}
+          {activeStatsTab === "statistics" ? (
+            <StatisticsPanel
+              provinceName={selectedProvince}
+              activeLayer={activeLayer}
+            />
+          ) : (
+            <TemporalDataPanel provinceName={selectedProvince} />
+          )}
+        </div>
+      )}
+
+      {/* National Data Panel - Can be shown without selecting province */}
+      {isNationalDataVisible && !selectedProvince && (
+        <div className="statistics-panel absolute top-24 right-6 z-10 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+            <div>
+              <h3 className="font-bold text-lg text-gray-800">
+                Data Temporal & Restorasi
+              </h3>
+              <p className="text-xs text-gray-500 mt-1">
+                🇮🇩 Indonesia • Nasional
+              </p>
+            </div>
+            <button
+              onClick={() => setIsNationalDataVisible(false)}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            >
+              <svg
+                className="w-5 h-5 text-gray-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          {/* Content */}
+          <TemporalDataPanel provinceName="Indonesia" />
         </div>
       )}
 
