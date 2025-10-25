@@ -19,26 +19,36 @@ A web-based platform for analyzing carbon restoration potential across Indonesia
   - Explore all Indonesian provinces with rich carbon restoration data
   - Dynamic province selection with automatic zoom to bounds
   - Smooth animations and transitions for better UX
+  - National-level data view without province selection
 - **Dual Carbon Layer System**:
   - **Green Carbon**: Terrestrial forest restoration suitability analysis
   - **Blue Carbon**: Coastal and marine ecosystem restoration potential
   - Real-time layer switching with animated heatmap visualization
-- **Comprehensive Statistics Dashboard**:
-  - Interactive charts showing suitability score distributions
-  - Top-performing regions ranking by carbon potential
-  - Detailed analytics with visual data representation
-  - Export statistics to JSON or CSV formats
+- **Comprehensive Analytics Dashboard**:
+  - **Statistics Tab**: Interactive charts showing suitability score distributions, top-performing regions, and detailed analytics
+  - **Temporal Data Tab**: 5-year carbon trend analysis (2021-2025) with historical data visualization
+  - **Restoration Tab**: Current year (2025) restoration projects by ecosystem type
+  - Export statistics, temporal data, and restoration metrics to JSON or CSV formats
+- **Temporal Carbon Data Analysis**:
+  - Track carbon stock trends over 5 years (2021-2025)
+  - Visualize annual CO₂ sequestration rates
+  - Monitor deforestation patterns and forest area changes
+  - Interactive area, bar, and line charts for trend analysis
+- **Restoration Project Insights**:
+  - Distribution of restoration areas by ecosystem category (Mangrove, Peatland, Tropical Forest, Agroforestry)
+  - Carbon potential estimation for each restoration type
+  - Pie chart visualization for area distribution
+  - Horizontal bar chart for carbon potential comparison
 - **Interactive Onboarding Tutorial**:
   - 7-step guided tour for first-time users
   - Smart detection of user actions with auto-advance
-  - Spotlight highlighting with four-panel overlay system
+  - Spotlight highlighting with adaptive overlay system
   - Fully localized in Indonesian language
   - localStorage-based persistence (shows only once)
   - Manual tutorial access for returning users
 - **Data Export Capabilities**:
   - Export map view as high-quality PNG images
   - Download GeoJSON data for GIS applications
-  - Export statistical analysis as JSON/CSV
   - Real-time export status with toast notifications
 - **Advanced Map Features**:
   - Province-level and regency-level data visualization
@@ -79,11 +89,14 @@ geoai-carbon/
 │   ├── app/                   # Next.js App Router
 │   │   ├── globals.css       # Global styles and Tailwind directives
 │   │   ├── layout.tsx        # Root layout component
-│   │   └── page.tsx          # Main page (renders MapComponent)
+│   │   ├── page.tsx          # Main page (renders MapComponent)
+│   │   ├── icon.tsx          # Dynamic favicon generation
+│   │   └── apple-icon.tsx    # Apple touch icon generation
 │   │
 │   └── components/            # React components
 │       ├── MapComponent.tsx           # 🗺️ Main interactive map component
 │       ├── StatisticsPanel.tsx        # 📊 Statistics dashboard and charts
+│       ├── TemporalDataPanel.tsx      # 📈 Temporal data & restoration analytics
 │       └── OnboardingTutorial.tsx     # 🎓 Interactive tutorial system
 │
 ├── eslint.config.mjs          # ESLint configuration
@@ -98,7 +111,8 @@ geoai-carbon/
 ### 📱 Component Breakdown
 
 - **🗺️ MapComponent**: Core interactive map with province selection, layer switching, and data visualization
-- **📊 StatisticsPanel**: Comprehensive analytics dashboard with charts and export functionality
+- **📊 StatisticsPanel**: Comprehensive analytics dashboard with suitability charts and export functionality
+- **📈 TemporalDataPanel**: Temporal carbon data analysis (5-year trends) and restoration project insights (2025)
 - **🎓 OnboardingTutorial**: Intelligent tutorial system with step-by-step user guidance
 
 ## 🛠️ Technologies & Libraries
@@ -113,7 +127,9 @@ geoai-carbon/
 - **Geospatial Utilities**:
   - `geolib` (Geographic calculations and bounds)
   - GeoJSON format for spatial data
-- **Charting**: Custom chart components with interactive visualization
+- **Data Visualization**:
+  - `recharts` (Interactive charts and graphs)
+  - Custom chart components for temporal and restoration data
 - **Icons**: Heroicons via inline SVG
 - **Utilities**:
   - `clsx` for conditional class names
@@ -198,18 +214,21 @@ pnpm start
 3. **Province Selection** → Click any province to view details
 4. **Layer Selection** → Choose Green Carbon or Blue Carbon layer
 5. **View Heatmap** → Visualize restoration suitability scores
-6. **Statistics Panel** → Analyze detailed charts and rankings
-7. **Export Data** → Download maps (PNG) or data (JSON/GeoJSON/CSV)
-8. **Reset View** → Return to national overview
+6. **Statistics Panel** → Analyze detailed charts and rankings with 2 tabs:
+   - **Restorasi 2025**: Current year restoration projects by ecosystem type
+   - **Data Temporal**: 5-year carbon trends and historical analysis
+7. **National Data View** → View Indonesia-wide aggregated data without selecting province
+8. **Export Data** → Download maps (PNG) or data (GeoJSON)
+9. **Reset View** → Return to national overview
 
 ### Tutorial Steps:
 
 1. **🌍 Welcome**: Introduction to GeoAI System platform
 2. **🗺️ Interactive Map**: Learn to select provinces
 3. **🌱 Carbon Layers**: Understand Green vs Blue Carbon
-4. **📊 View Statistics**: Access detailed analytics
-5. **📈 Statistics Panel**: Explore charts and export options
-6. **💾 Export Map**: Download map images and GeoJSON data
+4. **📊 View Statistics**: Access detailed analytics with temporal and restoration data
+5. **📈 Statistics Panel**: Explore charts, temporal trends, restoration insights, and export options
+6. **💾 Export Map**: Download map images (PNG) and province data (GeoJSON)
 7. **🔄 Reset View**: Return to initial state
 
 ### Data Layers:
@@ -218,6 +237,19 @@ pnpm start
 - **Regency Layer**: District-level granular analysis
 - **Heatmap Layer**: Color-coded suitability scores
 - **Tree Species**: Location-specific planting recommendations
+
+### Analytics Tabs:
+
+- **Statistics Tab**: Suitability scores, class distribution, and top-performing regions
+- **Restorasi 2025 Tab**:
+  - Area distribution by ecosystem type (Mangrove, Peatland, Tropical Forest, Agroforestry)
+  - Carbon potential estimation per category
+  - Interactive pie and bar charts
+- **Data Temporal Tab**:
+  - 5-year carbon stock trends (2021-2025)
+  - Annual CO₂ sequestration rates
+  - Deforestation monitoring
+  - Interactive area, bar, and line charts
 
 ## 📊 Data Structure
 
