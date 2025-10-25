@@ -794,7 +794,10 @@ const MapComponent = () => {
 
                 {/* Export Menu Dropdown */}
                 {showExportMenu && !isExporting && (
-                  <div className="absolute top-full left-0 right-0 mt-2 backdrop-blur-lg bg-white/95 rounded-xl shadow-xl border border-white/20 overflow-hidden z-50 animate-fadeIn">
+                  <div
+                    className="absolute top-full left-0 right-0 mt-2 backdrop-blur-lg bg-white/95 rounded-xl shadow-xl border border-white/20 overflow-hidden animate-fadeIn"
+                    style={{ zIndex: 10003 }}
+                  >
                     <button
                       onClick={handleExportMapImage}
                       disabled={isExporting}
@@ -913,9 +916,9 @@ const MapComponent = () => {
                   View Tutorial
                 </button>
                 <button
+                  data-tour="national-button"
                   onClick={() => {
                     setIsNationalDataVisible(!isNationalDataVisible);
-                    setActiveStatsTab("temporal");
                   }}
                   className="w-full px-3 py-2 bg-linear-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white text-xs font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
                 >
@@ -959,7 +962,10 @@ const MapComponent = () => {
 
       {/* Statistics Panel - Right Side */}
       {selectedProvince && activeLayer !== "none" && isStatsVisible && (
-        <div className="statistics-panel absolute top-24 right-6 z-10 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn">
+        <div
+          className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn"
+          style={{ zIndex: 10001 }}
+        >
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
             <div>
               <h3 className="font-bold text-lg text-gray-800">
@@ -1030,7 +1036,10 @@ const MapComponent = () => {
 
       {/* National Data Panel - Can be shown without selecting province */}
       {isNationalDataVisible && !selectedProvince && (
-        <div className="statistics-panel absolute top-24 right-6 z-10 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn">
+        <div
+          className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn"
+          style={{ zIndex: 10001 }}
+        >
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
             <div>
               <h3 className="font-bold text-lg text-gray-800">
@@ -1091,7 +1100,10 @@ const MapComponent = () => {
       {/* Legend - Carbon Stock */}
       {(!selectedProvince || (selectedProvince && activeLayer === "none")) &&
         isLegendVisible && (
-          <div className="absolute bottom-6 left-24 z-10 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-500 animate-fadeIn">
+          <div
+            className="absolute bottom-6 left-24 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-500 animate-fadeIn"
+            style={{ zIndex: 9 }}
+          >
             <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
               <svg
                 className="w-4 h-4 text-green-600"
@@ -1141,7 +1153,10 @@ const MapComponent = () => {
 
       {/* Legend - Suitability Score */}
       {selectedProvince && activeLayer !== "none" && isLegendVisible && (
-        <div className="absolute bottom-6 left-24 z-10 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-500 animate-fadeIn">
+        <div
+          className="absolute bottom-6 left-24 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-500 animate-fadeIn"
+          style={{ zIndex: 9 }}
+        >
           <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path

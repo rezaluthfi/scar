@@ -27,6 +27,13 @@ export const metadata: Metadata = {
     "forest restoration",
   ],
   authors: [{ name: "GeoAI Carbon Team" }],
+  icons: {
+    icon: [
+      { url: "/icon", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+  },
   openGraph: {
     title: "GeoAI Carbon - Peta Restorasi Karbon Indonesia",
     description:

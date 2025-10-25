@@ -59,9 +59,9 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: '[data-tour="stats-button"]',
-      title: "Lihat Statistik",
+      title: "Lihat Statistik & Data Temporal",
       description:
-        "Sempurna! Sekarang Anda bisa melihat heatmap. Klik tombol statistik untuk melihat analitik detail, grafik, dan skor kesesuaian untuk wilayah ini.",
+        "Sempurna! Sekarang Anda bisa melihat heatmap. Klik tombol statistik untuk melihat analitik detail, grafik, data temporal 5 tahun terakhir, dan informasi restorasi terkini.",
       position: "right",
       action: "👆 Klik 'Lihat Statistik' untuk membuka panel data",
       highlightPulse: true,
@@ -70,24 +70,23 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: ".statistics-panel",
-      title: "Panel Statistik",
+      title: "Panel Data Lengkap",
       description:
-        "Bagus! Di sini Anda dapat melihat grafik detail yang menampilkan skor kesesuaian karbon, distribusi berdasarkan kelas, dan wilayah dengan performa terbaik. Anda juga dapat mengekspor data ini sebagai JSON atau CSV menggunakan tombol di bagian atas panel ini.",
+        "Bagus! Ini panel statistik yang menampilkan skor kesesuaian karbon, distribusi berdasarkan kelas, dan wilayah dengan performa terbaik. Panel ini juga memiliki tab 'Data Temporal & Restorasi' yang menunjukkan data proyek restorasi terkini dan tren karbon 5 tahun terakhir (2021-2025). Gunakan tombol ekspor di atas untuk mengunduh data dalam format JSON atau CSV.",
       position: "left",
       action:
-        "Jelajahi data dan opsi ekspor, lalu klik 'Lanjut' untuk melanjutkan",
+        "Jelajahi grafik, coba ekspor data, atau klik tab lain, lalu klik 'Lanjut'",
       highlightPulse: false,
     },
     {
       target: '[data-tour="export-button"]',
-      title: "Ekspor Peta",
+      title: "Ekspor Data & Peta",
       description:
-        "Anda juga dapat mengekspor seluruh tampilan peta! Klik tombol ini untuk mengunduh peta saat ini sebagai gambar PNG, atau ekspor data geografis lengkap dalam format GeoJSON untuk digunakan di aplikasi GIS.",
+        "Anda dapat mengekspor tampilan peta sebagai gambar PNG atau data provinsi lengkap dalam format GeoJSON. Klik tombol ini untuk membuka menu ekspor dan pilih format yang Anda inginkan untuk analisis lebih lanjut.",
       position: "right",
-      action: "👆 Klik tombol ekspor untuk melihat semua opsi ekspor",
+      action:
+        "Coba klik tombol ekspor untuk melihat 2 opsi download, lalu klik 'Lanjut'",
       highlightPulse: true,
-      waitForAction: true,
-      actionSelector: '[data-tour="export-button"] button',
     },
     {
       target: '[data-tour="reset-button"]',
@@ -237,6 +236,16 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       };
     }
 
+    // For export button, extend highlight area downward to include dropdown menu
+    if (currentStepData.target === '[data-tour="export-button"]') {
+      return {
+        top: rect.top - 8,
+        left: rect.left - 8,
+        width: rect.width + 16,
+        height: rect.height + 200, // Extended to accommodate dropdown menu
+      };
+    }
+
     return {
       top: rect.top - 8,
       left: rect.left - 8,
@@ -246,7 +255,8 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   };
 
   const getTooltipClass = () => {
-    const baseClass = "absolute z-10001 transform transition-all duration-300";
+    const baseClass =
+      "absolute z-[10002] transform transition-all duration-300";
 
     // For welcome screen, center it
     if (currentStepData.target === "body") {
