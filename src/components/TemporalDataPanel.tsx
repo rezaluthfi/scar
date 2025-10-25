@@ -284,7 +284,7 @@ const TemporalDataPanel: React.FC<TemporalDataPanelProps> = ({
                 Stock Karbon Saat Ini
               </div>
             </div>
-            <div className="text-3xl font-bold text-blue-900 break-words">
+            <div className="text-3xl font-bold text-blue-900 wrap-break-word">
               {carbonData.length > 0
                 ? formatNumber(carbonData[carbonData.length - 1].carbonStock)
                 : "0"}
@@ -607,7 +607,7 @@ const TemporalDataPanel: React.FC<TemporalDataPanelProps> = ({
                 {restorationData.map((item, index) => (
                   <div key={index} className="flex items-center gap-2">
                     <div
-                      className="w-4 h-4 rounded flex-shrink-0"
+                      className="w-4 h-4 rounded shrink-0"
                       style={{ backgroundColor: COLORS[index % COLORS.length] }}
                     ></div>
                     <div className="flex-1 min-w-0">
