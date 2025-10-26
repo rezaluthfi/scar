@@ -37,17 +37,59 @@ interface RestorationData {
 
 interface TemporalDataPanelProps {
   provinceName: string;
+  selectedYear?: number;
+  onYearChange?: (year: number) => void;
+  activeLayer?: "none" | "green" | "blue";
+  onTemporalTabChange?: (tab: "green" | "blue") => void;
+  onActiveTabChange?: (tab: "temporal" | "restoration") => void;
+  initialActiveTab?: "temporal" | "restoration";
 }
 
 const TemporalDataPanel: React.FC<TemporalDataPanelProps> = ({
   provinceName,
+  selectedYear = 2025,
+  onYearChange,
+  activeLayer = "none",
+  onTemporalTabChange,
+  onActiveTabChange,
+  initialActiveTab = "restoration",
 }) => {
   const [activeTab, setActiveTab] = useState<"temporal" | "restoration">(
-    "restoration"
+    initialActiveTab
+  );
+  const [activeTemporalTab, setActiveTemporalTab] = useState<"green" | "blue">(
+    activeLayer === "blue" ? "blue" : "green"
   );
   const [carbonData, setCarbonData] = useState<CarbonTemporalData[]>([]);
   const [restorationData, setRestorationData] = useState<RestorationData[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // Sync activeTab with parent's activePanelTab
+  useEffect(() => {
+    setActiveTab(initialActiveTab);
+  }, [initialActiveTab]);
+
+  // Update activeTemporalTab when activeLayer changes from parent
+  useEffect(() => {
+    if (activeLayer === "green" || activeLayer === "blue") {
+      setActiveTemporalTab(activeLayer);
+    }
+  }, [activeLayer]);
+
+  // Handle temporal tab change and notify parent
+  const handleTemporalTabChange = (tab: "green" | "blue") => {
+    setActiveTemporalTab(tab);
+    if (onTemporalTabChange) {
+      onTemporalTabChange(tab);
+    }
+  };
+
+  // Notify parent when activeTab changes
+  useEffect(() => {
+    if (onActiveTabChange) {
+      onActiveTabChange(activeTab);
+    }
+  }, [activeTab, onActiveTabChange]);
 
   useEffect(() => {
     setLoading(true);
@@ -215,6 +257,125 @@ const TemporalDataPanel: React.FC<TemporalDataPanelProps> = ({
       {/* Temporal Data Tab */}
       {activeTab === "temporal" && (
         <div className="space-y-5 animate-fadeIn">
+          {/* Carbon Type Selector (Green vs Blue) */}
+          <div className="flex gap-2 bg-linear-to-r from-green-50 to-blue-50 p-1 rounded-xl border border-gray-200">
+            <button
+              onClick={() => handleTemporalTabChange("green")}
+              className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
+                activeTemporalTab === "green"
+                  ? "bg-linear-to-r from-green-600 to-green-500 text-white shadow-lg"
+                  : "text-gray-700 hover:bg-green-100"
+              }`}
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                />
+              </svg>
+              Green Carbon
+            </button>
+            <button
+              onClick={() => handleTemporalTabChange("blue")}
+              className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
+                activeTemporalTab === "blue"
+                  ? "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-lg"
+                  : "text-gray-700 hover:bg-blue-100"
+              }`}
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
+                />
+              </svg>
+              Blue Carbon
+            </button>
+          </div>
+
+          {/* Year Selector */}
+          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <svg
+                  className="w-5 h-5 text-emerald-600"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+                <h4 className="text-sm font-bold text-gray-800">Pilih Tahun</h4>
+              </div>
+              <span className="text-xs text-gray-500">2021 - 2025</span>
+            </div>
+            <div className="grid grid-cols-5 gap-2">
+              {[2021, 2022, 2023, 2024, 2025].map((year) => (
+                <button
+                  key={year}
+                  onClick={() => onYearChange && onYearChange(year)}
+                  className={`px-3 py-2 rounded-lg text-sm font-bold transition-all duration-300 ${
+                    selectedYear === year
+                      ? activeTemporalTab === "green"
+                        ? "bg-linear-to-br from-green-600 to-emerald-600 text-white shadow-lg scale-110"
+                        : "bg-linear-to-br from-blue-600 to-cyan-600 text-white shadow-lg scale-110"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200 hover:scale-105"
+                  }`}
+                >
+                  {year}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-start justify-center gap-1.5 mt-3">
+              <svg
+                className="w-4 h-4 text-gray-500 shrink-0 mt-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <p className="text-xs text-gray-500">
+                Pilih tahun untuk melihat perubahan{" "}
+                {activeTemporalTab === "green" ? "Green Carbon" : "Blue Carbon"}{" "}
+                pada peta
+              </p>
+            </div>
+            {selectedYear && (
+              <div className="mt-2 px-3 py-2 bg-linear-to-r from-emerald-50 to-cyan-50 rounded-lg border border-emerald-200">
+                <p className="text-xs font-semibold text-center text-emerald-700">
+                  📍 Peta menampilkan data tahun:{" "}
+                  <span className="font-bold text-emerald-900">
+                    {selectedYear}
+                  </span>
+                </p>
+              </div>
+            )}
+          </div>
           {/* Summary Cards */}
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-linear-to-br from-emerald-50 to-emerald-100 p-4 rounded-xl border border-emerald-200 hover:shadow-lg transition-all duration-300">

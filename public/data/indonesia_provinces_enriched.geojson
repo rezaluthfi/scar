@@ -1286,7 +1286,8 @@
       "properties": {
         "KODE_PROV": "72",
         "PROVINSI": "Sulawesi Tengah",
-        "carbon_stock": 12539
+        "carbon_stock": 12539,
+        "restoration_potential": 31061
       },
       "id": "72"
     },
@@ -1547,7 +1548,8 @@
       "properties": {
         "KODE_PROV": "76",
         "PROVINSI": "Sulawesi Barat",
-        "carbon_stock": 3623
+        "carbon_stock": 3623,
+        "restoration_potential": 10002
       },
       "id": "76"
     },
@@ -2200,7 +2202,8 @@
       "properties": {
         "KODE_PROV": "73",
         "PROVINSI": "Sulawesi Selatan",
-        "carbon_stock": 4952
+        "carbon_stock": 4952,
+        "restoration_potential": 7573
       },
       "id": "73"
     },
@@ -2746,7 +2749,8 @@
       "properties": {
         "KODE_PROV": "91",
         "PROVINSI": "Papua Tengah",
-        "carbon_stock": 5909
+        "carbon_stock": 5909,
+        "restoration_potential": 20362
       },
       "id": "91-D"
     },
@@ -4040,7 +4044,8 @@
       "properties": {
         "KODE_PROV": "92",
         "PROVINSI": "Papua Barat",
-        "carbon_stock": 7825
+        "carbon_stock": 7825,
+        "restoration_potential": 10922
       },
       "id": "92-A"
     },
@@ -4259,7 +4264,8 @@
       "properties": {
         "KODE_PROV": "75",
         "PROVINSI": "Gorontalo",
-        "carbon_stock": 1112
+        "carbon_stock": 1112,
+        "restoration_potential": 25374
       },
       "id": "75"
     },
@@ -5022,7 +5028,8 @@
       "properties": {
         "KODE_PROV": "14",
         "PROVINSI": "Riau",
-        "carbon_stock": 13476
+        "carbon_stock": 13476,
+        "restoration_potential": 27649
       },
       "id": "14"
     },
@@ -5647,7 +5654,8 @@
       "properties": {
         "KODE_PROV": "91",
         "PROVINSI": "Papua Selatan",
-        "carbon_stock": 9127
+        "carbon_stock": 9127,
+        "restoration_potential": 26923
       },
       "id": "91-C"
     },
@@ -5724,7 +5732,8 @@
       "properties": {
         "KODE_PROV": "34",
         "PROVINSI": "Daerah Istimewa Yogyakarta",
-        "carbon_stock": 4197
+        "carbon_stock": 4197,
+        "restoration_potential": 17741
       },
       "id": "34"
     },
@@ -6324,7 +6333,8 @@
       "properties": {
         "KODE_PROV": "13",
         "PROVINSI": "Sumatera Barat",
-        "carbon_stock": 9057
+        "carbon_stock": 9057,
+        "restoration_potential": 7880
       },
       "id": "13"
     },
@@ -6372,7 +6382,8 @@
       "properties": {
         "KODE_PROV": "31",
         "PROVINSI": "DKI Jakarta",
-        "carbon_stock": 10827
+        "carbon_stock": 10827,
+        "restoration_potential": 33901
       },
       "id": "31"
     },
@@ -8541,7 +8552,8 @@
       "properties": {
         "KODE_PROV": "81",
         "PROVINSI": "Maluku",
-        "carbon_stock": 9815
+        "carbon_stock": 9815,
+        "restoration_potential": 25465
       },
       "id": "81"
     },
@@ -8843,7 +8855,8 @@
       "properties": {
         "KODE_PROV": "17",
         "PROVINSI": "Bengkulu",
-        "carbon_stock": 6125
+        "carbon_stock": 6125,
+        "restoration_potential": 11188
       },
       "id": "17"
     },
@@ -9225,7 +9238,8 @@
       "properties": {
         "KODE_PROV": "18",
         "PROVINSI": "Lampung",
-        "carbon_stock": 6736
+        "carbon_stock": 6736,
+        "restoration_potential": 30613
       },
       "id": "18"
     },
@@ -10126,7 +10140,8 @@
       "properties": {
         "KODE_PROV": "91",
         "PROVINSI": "Papua",
-        "carbon_stock": 6317
+        "carbon_stock": 6317,
+        "restoration_potential": 7868
       },
       "id": "91-A"
     },
@@ -11227,7 +11242,8 @@
       "properties": {
         "KODE_PROV": "21",
         "PROVINSI": "Kepulauan Riau",
-        "carbon_stock": 1125
+        "carbon_stock": 1125,
+        "restoration_potential": 12121
       },
       "id": "21"
     },
@@ -11778,7 +11794,8 @@
       "properties": {
         "KODE_PROV": "52",
         "PROVINSI": "Nusa Tenggara Barat",
-        "carbon_stock": 14097
+        "carbon_stock": 14097,
+        "restoration_potential": 7260
       },
       "id": "52"
     },
@@ -12095,7 +12112,8 @@
       "properties": {
         "KODE_PROV": "15",
         "PROVINSI": "Jambi",
-        "carbon_stock": 11194
+        "carbon_stock": 11194,
+        "restoration_potential": 32874
       },
       "id": "15"
     },
@@ -12240,7 +12258,8 @@
       "properties": {
         "KODE_PROV": "51",
         "PROVINSI": "Bali",
-        "carbon_stock": 7947
+        "carbon_stock": 7947,
+        "restoration_potential": 11248
       },
       "id": "51"
     },
@@ -12942,7 +12961,8 @@
       "properties": {
         "KODE_PROV": "35",
         "PROVINSI": "Jawa Timur",
-        "carbon_stock": 10850
+        "carbon_stock": 10850,
+        "restoration_potential": 7579
       },
       "id": "35"
     },
@@ -13765,7 +13785,8 @@
       "properties": {
         "KODE_PROV": "92",
         "PROVINSI": "Papua Barat Daya",
-        "carbon_stock": 13486
+        "carbon_stock": 13486,
+        "restoration_potential": 30829
       },
       "id": "92-B"
     },
@@ -14423,7 +14444,8 @@
       "properties": {
         "KODE_PROV": "12",
         "PROVINSI": "Sumatera Utara",
-        "carbon_stock": 13711
+        "carbon_stock": 13711,
+        "restoration_potential": 31184
       },
       "id": "12"
     },
@@ -15246,7 +15268,8 @@
       "properties": {
         "KODE_PROV": "74",
         "PROVINSI": "Sulawesi Tenggara",
-        "carbon_stock": 11884
+        "carbon_stock": 11884,
+        "restoration_potential": 11127
       },
       "id": "74"
     },
@@ -16510,7 +16533,8 @@
       "properties": {
         "KODE_PROV": "53",
         "PROVINSI": "Nusa Tenggara Timur",
-        "carbon_stock": 9306
+        "carbon_stock": 9306,
+        "restoration_potential": 5278
       },
       "id": "53"
     },
@@ -16926,7 +16950,8 @@
       "properties": {
         "KODE_PROV": "63",
         "PROVINSI": "Kalimantan Selatan",
-        "carbon_stock": 8232
+        "carbon_stock": 8232,
+        "restoration_potential": 32341
       },
       "id": "63"
     },
@@ -17471,7 +17496,8 @@
       "properties": {
         "KODE_PROV": "11",
         "PROVINSI": "Aceh",
-        "carbon_stock": 5070
+        "carbon_stock": 5070,
+        "restoration_potential": 19061
       },
       "id": "11"
     },
@@ -18092,7 +18118,8 @@
       "properties": {
         "KODE_PROV": "62",
         "PROVINSI": "Kalimantan Tengah",
-        "carbon_stock": 1083
+        "carbon_stock": 1083,
+        "restoration_potential": 24519
       },
       "id": "62"
     },
@@ -18566,7 +18593,8 @@
       "properties": {
         "KODE_PROV": "91",
         "PROVINSI": "Papua Pegunungan",
-        "carbon_stock": 2704
+        "carbon_stock": 2704,
+        "restoration_potential": 18425
       },
       "id": "91-B"
     },
@@ -18957,7 +18985,8 @@
       "properties": {
         "KODE_PROV": "19",
         "PROVINSI": "Kepulauan Bangka Belitung",
-        "carbon_stock": 10638
+        "carbon_stock": 10638,
+        "restoration_potential": 24348
       },
       "id": "19"
     },
@@ -19477,7 +19506,8 @@
       "properties": {
         "KODE_PROV": "16",
         "PROVINSI": "Sumatera Selatan",
-        "carbon_stock": 2643
+        "carbon_stock": 2643,
+        "restoration_potential": 8921
       },
       "id": "16"
     },
@@ -19704,7 +19734,8 @@
       "properties": {
         "KODE_PROV": "36",
         "PROVINSI": "Banten",
-        "carbon_stock": 2741
+        "carbon_stock": 2741,
+        "restoration_potential": 8104
       },
       "id": "36"
     },
@@ -20194,7 +20225,8 @@
       "properties": {
         "KODE_PROV": "71",
         "PROVINSI": "Sulawesi Utara",
-        "carbon_stock": 9070
+        "carbon_stock": 9070,
+        "restoration_potential": 14759
       },
       "id": "71"
     },
@@ -21026,7 +21058,8 @@
       "properties": {
         "KODE_PROV": "65",
         "PROVINSI": "Kalimantan Utara",
-        "carbon_stock": 7829
+        "carbon_stock": 7829,
+        "restoration_potential": 30471
       },
       "id": "65"
     },
@@ -22323,7 +22356,8 @@
       "properties": {
         "KODE_PROV": "64",
         "PROVINSI": "Kalimantan Timur",
-        "carbon_stock": 4776
+        "carbon_stock": 4776,
+        "restoration_potential": 14142
       },
       "id": "64"
     },
@@ -22677,7 +22711,8 @@
       "properties": {
         "KODE_PROV": "33",
         "PROVINSI": "Jawa Tengah",
-        "carbon_stock": 14589
+        "carbon_stock": 14589,
+        "restoration_potential": 31073
       },
       "id": "33"
     },
@@ -23906,7 +23941,8 @@
       "properties": {
         "KODE_PROV": "82",
         "PROVINSI": "Maluku Utara",
-        "carbon_stock": 5752
+        "carbon_stock": 5752,
+        "restoration_potential": 22857
       },
       "id": "82"
     },
@@ -24963,7 +24999,8 @@
       "properties": {
         "KODE_PROV": "61",
         "PROVINSI": "Kalimantan Barat",
-        "carbon_stock": 11768
+        "carbon_stock": 11768,
+        "restoration_potential": 19784
       },
       "id": "61"
     },
@@ -25210,7 +25247,8 @@
       "properties": {
         "KODE_PROV": "32",
         "PROVINSI": "Jawa Barat",
-        "carbon_stock": 13204
+        "carbon_stock": 13204,
+        "restoration_potential": 30293
       },
       "id": "32"
     }

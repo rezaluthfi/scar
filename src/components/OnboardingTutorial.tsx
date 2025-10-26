@@ -41,7 +41,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       description:
         "Ini adalah area kerja utama Anda yang menampilkan semua provinsi di Indonesia. Setiap provinsi berisi data tentang potensi restorasi karbon.",
       position: "left",
-      action: "👆 Coba klik salah satu provinsi di peta untuk memilihnya",
+      action: "Coba klik salah satu provinsi di peta untuk memilihnya",
       highlightPulse: true,
       waitForAction: true,
       actionSelector: "canvas.maplibregl-canvas",
@@ -52,7 +52,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       description:
         "Bagus! Sekarang pilih jenis layer karbon. Green Carbon mewakili hutan terestrial, sedangkan Blue Carbon mewakili ekosistem pesisir.",
       position: "right",
-      action: "👆 Klik tombol 'Green Carbon' atau 'Blue Carbon'",
+      action: "Klik tombol 'Green Carbon' atau 'Blue Carbon'",
       highlightPulse: true,
       waitForAction: true,
       actionSelector: '[data-tour="layer-buttons"] button',
@@ -63,7 +63,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       description:
         "Sempurna! Sekarang Anda bisa melihat heatmap. Klik tombol statistik untuk melihat analitik detail, grafik, data temporal 5 tahun terakhir, dan informasi restorasi terkini.",
       position: "right",
-      action: "👆 Klik 'Lihat Statistik' untuk membuka panel data",
+      action: "Klik 'Lihat Statistik' untuk membuka panel data",
       highlightPulse: true,
       waitForAction: true,
       actionSelector: '[data-tour="stats-button"]',
@@ -479,9 +479,24 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                       />
                     </svg>
                   )}
-                  {actionCompleted
-                    ? "✅ Aksi selesai!"
-                    : currentStepData.action}
+                  {actionCompleted ? (
+                    <span className="flex items-center gap-1.5">
+                      <svg
+                        className="w-4 h-4 text-green-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                      Aksi selesai!
+                    </span>
+                  ) : (
+                    currentStepData.action
+                  )}
                 </p>
               </div>
             )}
