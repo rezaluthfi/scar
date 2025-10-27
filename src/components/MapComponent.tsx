@@ -1153,9 +1153,9 @@ const MapComponent = () => {
 
                 {/* Province Analysis Hint */}
                 <div className="mt-3 p-2 bg-gray-50 rounded-lg border border-gray-200">
-                  <div className="flex items-center justify-center gap-1.5">
+                  <div className="flex items-start justify-center gap-1.5">
                     <svg
-                      className="w-4 h-4 text-gray-600 shrink-0"
+                      className="w-4 h-4 text-gray-600 shrink-0 mt-0.5"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"

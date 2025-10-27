@@ -257,56 +257,6 @@ const TemporalDataPanel: React.FC<TemporalDataPanelProps> = ({
       {/* Temporal Data Tab */}
       {activeTab === "temporal" && (
         <div className="space-y-5 animate-fadeIn">
-          {/* Carbon Type Selector (Green vs Blue) */}
-          <div className="flex gap-2 bg-linear-to-r from-green-50 to-blue-50 p-1 rounded-xl border border-gray-200">
-            <button
-              onClick={() => handleTemporalTabChange("green")}
-              className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
-                activeTemporalTab === "green"
-                  ? "bg-linear-to-r from-green-600 to-green-500 text-white shadow-lg"
-                  : "text-gray-700 hover:bg-green-100"
-              }`}
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                />
-              </svg>
-              Green Carbon
-            </button>
-            <button
-              onClick={() => handleTemporalTabChange("blue")}
-              className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
-                activeTemporalTab === "blue"
-                  ? "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-lg"
-                  : "text-gray-700 hover:bg-blue-100"
-              }`}
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
-                />
-              </svg>
-              Blue Carbon
-            </button>
-          </div>
-
           {/* Year Selector */}
           <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
             <div className="flex items-center justify-between mb-3">
