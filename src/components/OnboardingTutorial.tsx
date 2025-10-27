@@ -29,28 +29,28 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   const steps: TourStep[] = [
     {
       target: "body",
-      title: "Welcome to GeoAI Carbon! 🌍",
+      title: "Selamat Datang di GeoAI Carbon!",
       description:
-        "Mari kita mulai tur interaktif singkat untuk membantu Anda menjelajahi potensi restorasi karbon di seluruh Indonesia. Tur ini akan memandu Anda langkah demi langkah.",
+        "Platform analisis restorasi karbon Indonesia yang menampilkan data temporal 2021-2025 untuk 518 kabupaten. Mari kita mulai tur interaktif singkat untuk membantu Anda menjelajahi fitur-fitur yang tersedia.",
       position: "bottom",
       action: "Klik 'Lanjut' untuk memulai tur interaktif",
     },
     {
       target: ".map-container",
-      title: "Peta Interaktif",
+      title: "Peta Interaktif Indonesia",
       description:
-        "Ini adalah area kerja utama Anda yang menampilkan semua provinsi di Indonesia. Setiap provinsi berisi data tentang potensi restorasi karbon.",
+        "Ini adalah peta Indonesia dengan 38 provinsi. Mari kita mulai dengan analisis tingkat provinsi - klik salah satu provinsi di peta untuk melihat data kabupaten di provinsi tersebut.",
       position: "left",
-      action: "Coba klik salah satu provinsi di peta untuk memilihnya",
+      action: "Klik salah satu provinsi di peta",
       highlightPulse: true,
       waitForAction: true,
       actionSelector: "canvas.maplibregl-canvas",
     },
     {
       target: '[data-tour="layer-buttons"]',
-      title: "Pilih Layer Karbon",
+      title: "Pilih Jenis Karbon",
       description:
-        "Bagus! Sekarang pilih jenis layer karbon. Green Carbon mewakili hutan terestrial, sedangkan Blue Carbon mewakili ekosistem pesisir.",
+        "Bagus! Sekarang pilih jenis layer karbon. Green Carbon untuk hutan dan vegetasi terestrial, Blue Carbon untuk ekosistem pesisir seperti mangrove dan lamun.",
       position: "right",
       action: "Klik tombol 'Green Carbon' atau 'Blue Carbon'",
       highlightPulse: true,
@@ -59,11 +59,11 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: '[data-tour="stats-button"]',
-      title: "Lihat Statistik & Data Temporal",
+      title: "Panel Statistik & Temporal",
       description:
-        "Sempurna! Sekarang Anda bisa melihat heatmap. Klik tombol statistik untuk melihat analitik detail, grafik, data temporal 5 tahun terakhir, dan informasi restorasi terkini.",
+        "Sempurna! Sekarang buka panel statistik untuk melihat grafik distribusi, top 10 kabupaten, dan data temporal 2021-2025. Anda juga bisa ekspor data ke JSON/CSV.",
       position: "right",
-      action: "Klik 'Lihat Statistik' untuk membuka panel data",
+      action: "Klik 'Lihat Statistik' untuk membuka panel",
       highlightPulse: true,
       waitForAction: true,
       actionSelector: '[data-tour="stats-button"]',
@@ -72,29 +72,41 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       target: ".statistics-panel",
       title: "Panel Data Lengkap",
       description:
-        "Bagus! Ini panel statistik yang menampilkan skor kesesuaian karbon, distribusi berdasarkan kelas, dan wilayah dengan performa terbaik. Panel ini juga memiliki tab 'Data Temporal & Restorasi' yang menunjukkan data proyek restorasi terkini dan tren karbon 5 tahun terakhir (2021-2025). Gunakan tombol ekspor di atas untuk mengunduh data dalam format JSON atau CSV.",
+        "Panel ini memiliki 2 tab: (1) Statistik - grafik distribusi dan top kabupaten, (2) Temporal - data 5 tahun terakhir dengan pemilih tahun. Gunakan tombol ekspor untuk download data.",
       position: "left",
-      action:
-        "Jelajahi grafik, coba ekspor data, atau klik tab lain, lalu klik 'Lanjut'",
+      action: "Jelajahi tab dan grafik, lalu klik 'Lanjut'",
       highlightPulse: false,
-    },
-    {
-      target: '[data-tour="export-button"]',
-      title: "Ekspor Data & Peta",
-      description:
-        "Anda dapat mengekspor tampilan peta sebagai gambar PNG atau data provinsi lengkap dalam format GeoJSON. Klik tombol ini untuk membuka menu ekspor dan pilih format yang Anda inginkan untuk analisis lebih lanjut.",
-      position: "right",
-      action:
-        "Coba klik tombol ekspor untuk melihat 2 opsi download, lalu klik 'Lanjut'",
-      highlightPulse: true,
     },
     {
       target: '[data-tour="reset-button"]',
       title: "Reset Tampilan",
       description:
-        "Kapan pun Anda ingin memulai dari awal, klik tombol reset ini untuk kembali ke tampilan nasional dan menghapus semua pilihan. Anda telah menyelesaikan tur!",
+        "Tombol Reset untuk kembali ke tampilan awal dan menghapus pilihan provinsi. Ini berguna ketika Anda ingin menganalisis provinsi lain atau melihat data nasional.",
       position: "right",
-      action: "Klik 'Selesai' untuk mulai menjelajah sendiri 🎉",
+      action: "Klik 'Reset' untuk kembali ke tampilan awal",
+      highlightPulse: true,
+      waitForAction: true,
+      actionSelector: '[data-tour="reset-button"]',
+    },
+    {
+      target: '[data-tour="national-button"]',
+      title: "Data Temporal Nasional",
+      description:
+        "Lihat data temporal 5 tahun (2021-2025) untuk seluruh Indonesia. Pilih tahun dan jenis karbon (Green/Blue), lalu lihat perubahan langsung di peta untuk 518 kabupaten.",
+      position: "right",
+      action: "Klik tombol 'Data Temporal' untuk mencoba fitur ini",
+      highlightPulse: true,
+      waitForAction: true,
+      actionSelector: '[data-tour="national-button"]',
+    },
+    {
+      target: ".map-container",
+      title: "Tutorial Selesai! 🎉",
+      description:
+        "Anda sudah menguasai semua fitur utama GeoAI Carbon! Sekarang Anda bisa: (1) Pilih provinsi untuk analisis detail, (2) Lihat data temporal nasional, (3) Ekspor data & peta, (4) Coba fitur Potensi Restorasi 2025. Selamat menganalisis!",
+      position: "left",
+      action: "Klik 'Selesai' untuk mulai menggunakan aplikasi",
+      highlightPulse: false,
     },
   ];
 
@@ -226,8 +238,8 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
 
     // For map-container, highlight a center portion instead of full screen
     if (currentStepData.target === ".map-container") {
-      const highlightWidth = Math.min(600, rect.width * 0.5);
-      const highlightHeight = Math.min(400, rect.height * 0.5);
+      const highlightWidth = Math.min(800, rect.width * 0.7);
+      const highlightHeight = Math.min(600, rect.height * 0.7);
       return {
         top: rect.top + (rect.height - highlightHeight) / 2,
         left: rect.left + (rect.width - highlightWidth) / 2,
@@ -236,16 +248,42 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       };
     }
 
-    // For export button, extend highlight area downward to include dropdown menu
-    if (currentStepData.target === '[data-tour="export-button"]') {
+    // For statistics panel, highlight the whole panel
+    if (currentStepData.target === ".statistics-panel") {
       return {
         top: rect.top - 8,
         left: rect.left - 8,
         width: rect.width + 16,
-        height: rect.height + 200, // Extended to accommodate dropdown menu
+        height: rect.height + 16,
       };
     }
 
+    // For buttons (national, stats, reset, export), extend highlight area
+    if (
+      currentStepData.target === '[data-tour="national-button"]' ||
+      currentStepData.target === '[data-tour="stats-button"]' ||
+      currentStepData.target === '[data-tour="reset-button"]' ||
+      currentStepData.target === '[data-tour="export-button"]'
+    ) {
+      return {
+        top: rect.top - 12,
+        left: rect.left - 12,
+        width: rect.width + 24,
+        height: rect.height + 24,
+      };
+    }
+
+    // For layer buttons container
+    if (currentStepData.target === '[data-tour="layer-buttons"]') {
+      return {
+        top: rect.top - 12,
+        left: rect.left - 12,
+        width: rect.width + 24,
+        height: rect.height + 24,
+      };
+    }
+
+    // Default highlight
     return {
       top: rect.top - 8,
       left: rect.left - 8,
@@ -288,7 +326,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       <div className="fixed inset-0 z-10000 animate-fadeIn pointer-events-none">
         {currentStepData.target === "body" ? (
           // Full overlay for welcome screen
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm pointer-events-none"></div>
         ) : (
           // Four-panel overlay creating a hole for the highlighted element
           <>
@@ -298,7 +336,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                 <>
                   {/* Top panel */}
                   <div
-                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm"
+                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
                     style={{
                       top: 0,
                       height: `${style.top}px`,
@@ -306,7 +344,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                   />
                   {/* Bottom panel */}
                   <div
-                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm"
+                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
                     style={{
                       top: `${(style.top || 0) + (style.height || 0)}px`,
                       bottom: 0,
@@ -314,7 +352,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                   />
                   {/* Left panel */}
                   <div
-                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm"
+                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
                     style={{
                       left: 0,
                       width: `${style.left}px`,
@@ -322,7 +360,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                   />
                   {/* Right panel */}
                   <div
-                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm"
+                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
                     style={{
                       left: `${(style.left || 0) + (style.width || 0)}px`,
                       right: 0,
@@ -346,10 +384,11 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
             }`}
             style={getHighlightStyle()}
           >
-            {/* Click hint for map step */}
+            {/* Click hint for map step - only show when waiting for action */}
             {currentStepData.target === ".map-container" &&
+              currentStepData.waitForAction &&
               !actionCompleted && (
-                <div className="absolute inset-0 flex items-center justify-center">
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="bg-blue-500 text-white px-6 py-3 rounded-full shadow-lg animate-bounce flex items-center gap-2">
                     <svg
                       className="w-6 h-6"
