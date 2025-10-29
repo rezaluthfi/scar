@@ -1466,7 +1466,7 @@ const MapComponent = () => {
         onClick={() => setIsLegendVisible(!isLegendVisible)}
         className={`absolute z-20 backdrop-blur-lg bg-white/90 w-12 h-12 flex items-center justify-center rounded-xl border border-white/20 transition-all duration-300 ${
           showRestorationLayer || isNationalDataVisible
-            ? "bottom-6 right-6"
+            ? "bottom-24 right-6"
             : "bottom-6 left-6"
         }`}
         title={isLegendVisible ? "Sembunyikan Legenda" : "Tampilkan Legenda"}
