@@ -35,7 +35,7 @@ interface PopupInfo {
   trees: Tree[];
 }
 
-// Layer styles
+// Layer styles - Carbon Stock dengan warna merah-kuning-hijau (traffic light)
 const provinceLayerStyle: FillLayer = {
   id: "provinces-fill",
   type: "fill",
@@ -45,15 +45,15 @@ const provinceLayerStyle: FillLayer = {
       ["linear"],
       ["get", "carbon_stock"],
       1000,
-      "#ffffcc",
+      "#B91C1C", // Red - Stok karbon rendah (solid red-700)
       5000,
-      "#a1dab4",
+      "#EA580C", // Orange - Stok karbon sedang-rendah (solid orange-600)
       9000,
-      "#41b6c4",
+      "#CA8A04", // Yellow - Stok karbon sedang-tinggi (solid yellow-600)
       15000,
-      "#225ea8",
+      "#16A34A", // Green - Stok karbon tinggi (solid green-600)
     ],
-    "fill-opacity": 0.7,
+    "fill-opacity": 0.6, // Reduced opacity so labels can show through
   },
 };
 
@@ -153,6 +153,7 @@ const MapComponent = () => {
   );
   const [showRestorationLayer, setShowRestorationLayer] =
     useState<boolean>(false);
+  const [showCarbonStock, setShowCarbonStock] = useState<boolean>(false); // Default: tidak tampil
   const [activePanelTab, setActivePanelTab] =
     useState<"restoration">("restoration");
   const [popupInfo, setPopupInfo] = useState<PopupInfo | null>(null);
@@ -182,7 +183,17 @@ const MapComponent = () => {
   const [showTutorial, setShowTutorial] = useState<boolean>(false);
   const [mapReady, setMapReady] = useState<boolean>(false);
 
-  const mapStyle = `https://api.maptiler.com/maps/streets-v2/style.json?key=${process.env.NEXT_PUBLIC_MAPTILER_KEY}`;
+  // Basemap state
+  const [basemapStyle, setBasemapStyle] = useState<"streets" | "satellite">(
+    "streets"
+  );
+
+  const mapStyles = {
+    streets: `https://api.maptiler.com/maps/streets-v2/style.json?key=${process.env.NEXT_PUBLIC_MAPTILER_KEY}`,
+    satellite: `https://api.maptiler.com/maps/hybrid/style.json?key=${process.env.NEXT_PUBLIC_MAPTILER_KEY}`,
+  };
+
+  const mapStyle = mapStyles[basemapStyle];
 
   // Check if user has seen the tutorial before - only show after map is ready
   useEffect(() => {
@@ -973,6 +984,46 @@ const MapComponent = () => {
 
               {/* Action Buttons - Clear primary actions */}
               <div className="space-y-2">
+                {/* Carbon Stock Toggle Button */}
+                <button
+                  onClick={() => {
+                    setShowCarbonStock(!showCarbonStock);
+                  }}
+                  className={`w-full px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 ${
+                    showCarbonStock
+                      ? "bg-linear-to-r from-amber-600 to-yellow-600 text-white shadow-lg"
+                      : "bg-white text-amber-700 border border-amber-200 hover:bg-amber-50"
+                  }`}
+                >
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"
+                    />
+                  </svg>
+                  {showCarbonStock && (
+                    <svg
+                      className="w-4 h-4"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  )}
+                  {showCarbonStock ? "Aktif:" : ""} Stok Karbon Provinsi
+                </button>
+
                 {/* Restoration Button */}
                 <button
                   onClick={() => {
@@ -1081,6 +1132,35 @@ const MapComponent = () => {
               </div>
             </div>
 
+            {/* Carbon Stock Info */}
+            {showCarbonStock && (
+              <div className="bg-linear-to-br from-amber-50 to-yellow-50 p-3 rounded-xl border border-amber-200 animate-fadeIn">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-6 bg-amber-600 rounded-full flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <h4 className="font-bold text-sm text-amber-800">
+                    Stok Karbon Aktif
+                  </h4>
+                </div>
+                <p className="text-xs text-amber-700 leading-relaxed">
+                  Menampilkan distribusi stok karbon di seluruh provinsi
+                  Indonesia (38 provinsi). Warna coklat menunjukkan tingkat stok
+                  karbon per hektar.
+                </p>
+              </div>
+            )}
+
             {/* Restoration Info */}
             {showRestorationLayer && (
               <div className="bg-linear-to-br from-orange-50 to-amber-50 p-3 rounded-xl border border-orange-200 animate-fadeIn">
@@ -1181,10 +1261,11 @@ const MapComponent = () => {
         </svg>
       </button>
 
-      {/* Legend - Carbon Stock (only show when no other layers active) */}
+      {/* Legend - Carbon Stock (only show when carbon stock is enabled) */}
       {!selectedProvince &&
         !showRestorationLayer &&
         activeLayer === "none" &&
+        showCarbonStock &&
         isLegendVisible && (
           <div
             className="absolute bottom-6 left-24 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-300 ease-out"
@@ -1210,30 +1291,30 @@ const MapComponent = () => {
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#ffffcc" }}
+                  style={{ backgroundColor: "#B91C1C" }}
                 ></div>
-                <span className="text-gray-600">1,000 - 5,000</span>
+                <span className="text-gray-600">1,000 - 5,000 (Rendah)</span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#a1dab4" }}
+                  style={{ backgroundColor: "#EA580C" }}
                 ></div>
-                <span className="text-gray-600">5,000 - 9,000</span>
+                <span className="text-gray-600">5,000 - 9,000 (Sedang)</span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#41b6c4" }}
+                  style={{ backgroundColor: "#CA8A04" }}
                 ></div>
-                <span className="text-gray-600">9,000 - 15,000</span>
+                <span className="text-gray-600">9,000 - 15,000 (Baik)</span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#225ea8" }}
+                  style={{ backgroundColor: "#16A34A" }}
                 ></div>
-                <span className="text-gray-600">&gt; 15,000</span>
+                <span className="text-gray-600">&gt; 15,000 (Tinggi)</span>
               </div>
             </div>
           </div>
@@ -1364,6 +1445,61 @@ const MapComponent = () => {
         >
           <NavigationControl position="top-right" />
 
+          {/* Basemap Toggle Button */}
+          <div className="absolute top-4 right-16 z-10">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+              <button
+                onClick={() =>
+                  setBasemapStyle(
+                    basemapStyle === "streets" ? "satellite" : "streets"
+                  )
+                }
+                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                title={
+                  basemapStyle === "streets"
+                    ? "Tampilkan Citra Satelit"
+                    : "Tampilkan Peta Jalan"
+                }
+              >
+                {basemapStyle === "streets" ? (
+                  <>
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    <span className="hidden sm:inline">Satelit</span>
+                  </>
+                ) : (
+                  <>
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
+                      />
+                    </svg>
+                    <span className="hidden sm:inline">Peta</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
           {/* Restoration Layer - Rendered FIRST so provinces carbon layer shows on top */}
           {showRestorationLayer && !selectedProvince && (
             <Source
@@ -1392,7 +1528,12 @@ const MapComponent = () => {
             data="/data/indonesia_provinces_enriched.geojson"
             generateId={true}
           >
-            <Layer {...provinceLayerStyle} />
+            <Layer
+              {...provinceLayerStyle}
+              layout={{
+                visibility: showCarbonStock ? "visible" : "none",
+              }}
+            />
             <Layer {...provinceOutlineLayerStyle} />
             {hoveredProvinceId && (
               <Layer
