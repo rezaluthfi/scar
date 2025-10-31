@@ -17,7 +17,6 @@ import type {
 import "maplibre-gl/dist/maplibre-gl.css";
 import { getBounds } from "geolib";
 import StatisticsPanel from "./StatisticsPanel";
-import TemporalDataPanel from "./TemporalDataPanel";
 import OnboardingTutorial from "./OnboardingTutorial";
 
 type FillLayer = Omit<FillLayerSpecification, "source">;
@@ -76,15 +75,15 @@ const provinceHighlightLayerStyle: LineLayer = {
   },
 };
 
-// Dynamic heatmap layer styles based on selected year
-const getGreenHeatmapLayerStyle = (year: number): FillLayer => ({
+// Dynamic heatmap layer styles
+const greenHeatmapLayerStyle: FillLayer = {
   id: "green-heatmap",
   type: "fill",
   paint: {
     "fill-color": [
       "interpolate",
       ["linear"],
-      ["get", `green_score_${year}`],
+      ["get", "green_score"],
       0,
       "rgba(255, 255, 0, 0)",
       0.5,
@@ -94,16 +93,16 @@ const getGreenHeatmapLayerStyle = (year: number): FillLayer => ({
     ],
     "fill-opacity": 0.8,
   },
-});
+};
 
-const getBlueHeatmapLayerStyle = (year: number): FillLayer => ({
+const blueHeatmapLayerStyle: FillLayer = {
   id: "blue-heatmap",
   type: "fill",
   paint: {
     "fill-color": [
       "interpolate",
       ["linear"],
-      ["get", `blue_score_${year}`],
+      ["get", "blue_score"],
       0,
       "rgba(0, 0, 255, 0)",
       0.5,
@@ -113,7 +112,7 @@ const getBlueHeatmapLayerStyle = (year: number): FillLayer => ({
     ],
     "fill-opacity": 0.8,
   },
-});
+};
 
 // Restoration layer style for 2025
 const restorationLayerStyle: FillLayer = {
@@ -154,13 +153,8 @@ const MapComponent = () => {
   );
   const [showRestorationLayer, setShowRestorationLayer] =
     useState<boolean>(false);
-  const [selectedYear, setSelectedYear] = useState<number>(2025);
-  const [activeTemporalTab, setActiveTemporalTab] = useState<"green" | "blue">(
-    "green"
-  );
-  const [activePanelTab, setActivePanelTab] = useState<
-    "temporal" | "restoration"
-  >("restoration");
+  const [activePanelTab, setActivePanelTab] =
+    useState<"restoration">("restoration");
   const [popupInfo, setPopupInfo] = useState<PopupInfo | null>(null);
   const [treeData, setTreeData] = useState<Tree[]>([]);
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
@@ -170,11 +164,8 @@ const MapComponent = () => {
   const [isPanelVisible, setIsPanelVisible] = useState<boolean>(true);
   const [isLegendVisible, setIsLegendVisible] = useState<boolean>(true);
   const [isStatsVisible, setIsStatsVisible] = useState<boolean>(false);
-  const [isNationalDataVisible, setIsNationalDataVisible] =
-    useState<boolean>(false);
-  const [activeStatsTab, setActiveStatsTab] = useState<
-    "statistics" | "temporal"
-  >("statistics");
+  const [activeStatsTab, setActiveStatsTab] =
+    useState<"statistics">("statistics");
   const [showExportMenu, setShowExportMenu] = useState<boolean>(false);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [exportStatus, setExportStatus] = useState<{
@@ -231,88 +222,6 @@ const MapComponent = () => {
       });
   }, []);
 
-  // Force map layer update when year changes
-  useEffect(() => {
-    if (mapRef.current) {
-      const map = mapRef.current.getMap();
-
-      // Update province-level layers (when a province is selected)
-      if (selectedProvince && activeLayer !== "none") {
-        if (map.getLayer("green-heatmap")) {
-          map.setPaintProperty("green-heatmap", "fill-color", [
-            "interpolate",
-            ["linear"],
-            ["get", `green_score_${selectedYear}`],
-            0,
-            "rgba(255, 255, 0, 0)",
-            0.5,
-            "rgba(168, 222, 125, 0.6)",
-            1,
-            "rgba(0, 100, 0, 0.8)",
-          ]);
-        }
-
-        if (map.getLayer("blue-heatmap")) {
-          map.setPaintProperty("blue-heatmap", "fill-color", [
-            "interpolate",
-            ["linear"],
-            ["get", `blue_score_${selectedYear}`],
-            0,
-            "rgba(0, 0, 255, 0)",
-            0.5,
-            "rgba(115, 178, 255, 0.6)",
-            1,
-            "rgba(0, 0, 139, 0.8)",
-          ]);
-        }
-
-        console.log(`✅ Updated province heatmap to year ${selectedYear}`);
-      }
-
-      // Update national-level layers (when viewing Indonesia data)
-      if (!selectedProvince && isNationalDataVisible) {
-        if (map.getLayer("national-green-heatmap")) {
-          map.setPaintProperty("national-green-heatmap", "fill-color", [
-            "interpolate",
-            ["linear"],
-            ["get", `green_score_${selectedYear}`],
-            0,
-            "rgba(255, 255, 0, 0)",
-            0.5,
-            "rgba(168, 222, 125, 0.6)",
-            1,
-            "rgba(0, 100, 0, 0.8)",
-          ]);
-        }
-
-        if (map.getLayer("national-blue-heatmap")) {
-          map.setPaintProperty("national-blue-heatmap", "fill-color", [
-            "interpolate",
-            ["linear"],
-            ["get", `blue_score_${selectedYear}`],
-            0,
-            "rgba(0, 0, 255, 0)",
-            0.5,
-            "rgba(115, 178, 255, 0.6)",
-            1,
-            "rgba(0, 0, 139, 0.8)",
-          ]);
-        }
-
-        console.log(`✅ Updated national heatmap to year ${selectedYear}`);
-      }
-
-      // Trigger repaint
-      map.triggerRepaint();
-    }
-  }, [
-    selectedYear,
-    selectedProvince,
-    activeLayer,
-    isNationalDataVisible,
-    activeTemporalTab,
-  ]);
-
   const onMapClick = (event: MapLayerMouseEvent) => {
     const features = event.features;
     if (!features || features.length === 0) return;
@@ -357,7 +266,6 @@ const MapComponent = () => {
       if (!provinceName) return;
 
       setSelectedProvince(provinceName);
-      setIsNationalDataVisible(false); // Close national panel when province is selected
       setShowRestorationLayer(false); // Hide restoration layer when zooming to province
 
       const geom = provinceFeature.geometry as
@@ -396,7 +304,6 @@ const MapComponent = () => {
     setSelectedProvince(null);
     setPopupInfo(null);
     setActiveLayer("none");
-    setIsNationalDataVisible(false);
     // Keep restoration layer state as is - let user control it
     mapRef.current?.flyTo({ center: [118, -2], zoom: 4.5, duration: 1500 });
   };
@@ -723,7 +630,7 @@ const MapComponent = () => {
       {/* Main Control Panel */}
       <div
         className={`absolute top-6 left-24 z-10 backdrop-blur-lg bg-white/90 p-6 rounded-2xl shadow-2xl border border-white/20 max-w-sm overflow-y-auto custom-scrollbar transition-all duration-500 ease-in-out ${
-          showRestorationLayer || isNationalDataVisible
+          showRestorationLayer
             ? "max-h-[calc(100vh-3rem)]"
             : selectedProvince
             ? "max-h-[calc(100vh-8rem)]"
@@ -1070,7 +977,6 @@ const MapComponent = () => {
                 <button
                   onClick={() => {
                     setShowRestorationLayer(!showRestorationLayer);
-                    setIsNationalDataVisible(false); // Hide temporal when showing restoration
                   }}
                   className={`w-full px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 ${
                     showRestorationLayer
@@ -1106,49 +1012,6 @@ const MapComponent = () => {
                   )}
                   {showRestorationLayer ? "Sedang Aktif:" : ""} Potensi
                   Restorasi 2025
-                </button>
-
-                {/* Temporal Data Button */}
-                <button
-                  data-tour="national-button"
-                  onClick={() => {
-                    setIsNationalDataVisible(!isNationalDataVisible);
-                    setShowRestorationLayer(false); // Hide restoration when showing temporal
-                  }}
-                  className={`w-full px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 ${
-                    isNationalDataVisible
-                      ? "bg-linear-to-r from-blue-500 to-cyan-500 text-white"
-                      : "bg-white text-blue-600 border border-blue-200 hover:bg-blue-50"
-                  }`}
-                >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                    />
-                  </svg>
-                  {isNationalDataVisible && (
-                    <svg
-                      className="w-4 h-4"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  )}
-                  {isNationalDataVisible ? "Sedang Aktif:" : ""} Data Temporal
-                  (2021-2025)
                 </button>
 
                 {/* Province Analysis Hint */}
@@ -1245,110 +1108,6 @@ const MapComponent = () => {
                 </p>
               </div>
             )}
-
-            {/* Temporal Data Controls - Inline when active */}
-            {isNationalDataVisible && (
-              <div className="bg-linear-to-br from-blue-50 to-cyan-50 p-3 rounded-xl border border-blue-200 animate-fadeIn space-y-2.5">
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center shrink-0">
-                    <svg
-                      className="w-3.5 h-3.5 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-xs text-blue-800">
-                      Data Temporal Aktif
-                    </h4>
-                    <p className="text-xs text-blue-600">518 kabupaten</p>
-                  </div>
-                </div>
-
-                {/* Carbon Type Selector */}
-                <div>
-                  <label className="text-xs font-semibold text-gray-700 mb-1.5 block">
-                    Jenis Carbon:
-                  </label>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => setActiveTemporalTab("green")}
-                      className={`flex-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 ${
-                        activeTemporalTab === "green"
-                          ? "bg-green-500 text-white shadow"
-                          : "bg-white text-green-600 border border-green-200"
-                      }`}
-                    >
-                      <svg
-                        className="w-3.5 h-3.5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                        />
-                      </svg>
-                      Green
-                    </button>
-                    <button
-                      onClick={() => setActiveTemporalTab("blue")}
-                      className={`flex-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 ${
-                        activeTemporalTab === "blue"
-                          ? "bg-blue-500 text-white shadow"
-                          : "bg-white text-blue-600 border border-blue-200"
-                      }`}
-                    >
-                      <svg
-                        className="w-3.5 h-3.5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
-                        />
-                      </svg>
-                      Blue
-                    </button>
-                  </div>
-                </div>
-
-                {/* Year Selector */}
-                <div>
-                  <label className="text-xs font-semibold text-gray-700 mb-1.5 block">
-                    Pilih Tahun:
-                  </label>
-                  <div className="grid grid-cols-5 gap-1.5">
-                    {[2021, 2022, 2023, 2024, 2025].map((year) => (
-                      <button
-                        key={year}
-                        onClick={() => setSelectedYear(year)}
-                        className={`px-2 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                          selectedYear === year
-                            ? "bg-linear-to-r from-blue-500 to-cyan-500 text-white shadow-md"
-                            : "bg-white text-gray-600 border border-gray-200 hover:border-blue-300"
-                        }`}
-                      >
-                        {year}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>
@@ -1362,9 +1121,7 @@ const MapComponent = () => {
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
             <div>
               <h3 className="font-bold text-lg text-gray-800">
-                {activeStatsTab === "statistics"
-                  ? "Statistik & Analisis"
-                  : "Data Temporal & Restorasi"}
+                Statistik & Analisis
               </h3>
               <p className="text-xs text-gray-500 mt-1">
                 {selectedProvince} •{" "}
@@ -1391,73 +1148,11 @@ const MapComponent = () => {
             </button>
           </div>
 
-          {/* Tab Navigation */}
-          <div className="flex gap-2 mb-4 bg-gray-100 p-1 rounded-lg">
-            <button
-              onClick={() => setActiveStatsTab("statistics")}
-              className={`flex-1 px-3 py-2 rounded-md text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 ${
-                activeStatsTab === "statistics"
-                  ? "bg-white text-emerald-700 shadow-sm"
-                  : "text-gray-600 hover:text-gray-800"
-              }`}
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                />
-              </svg>
-              Statistik
-            </button>
-            <button
-              onClick={() => setActiveStatsTab("temporal")}
-              className={`flex-1 px-3 py-2 rounded-md text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 ${
-                activeStatsTab === "temporal"
-                  ? "bg-white text-emerald-700 shadow-sm"
-                  : "text-gray-600 hover:text-gray-800"
-              }`}
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
-                />
-              </svg>
-              Temporal
-            </button>
-          </div>
-
           {/* Content */}
-          {activeStatsTab === "statistics" ? (
-            <StatisticsPanel
-              provinceName={selectedProvince}
-              activeLayer={activeLayer}
-            />
-          ) : (
-            <TemporalDataPanel
-              provinceName={selectedProvince}
-              selectedYear={selectedYear}
-              activeLayer={activeLayer}
-              onYearChange={(year) => {
-                setSelectedYear(year);
-                setActiveStatsTab("temporal");
-              }}
-            />
-          )}
+          <StatisticsPanel
+            provinceName={selectedProvince}
+            activeLayer={activeLayer}
+          />
         </div>
       )}
 
@@ -1465,9 +1160,7 @@ const MapComponent = () => {
       <button
         onClick={() => setIsLegendVisible(!isLegendVisible)}
         className={`absolute z-20 backdrop-blur-lg bg-white/90 w-12 h-12 flex items-center justify-center rounded-xl border border-white/20 transition-all duration-300 ${
-          showRestorationLayer || isNationalDataVisible
-            ? "bottom-24 right-6"
-            : "bottom-6 left-6"
+          showRestorationLayer ? "bottom-24 right-6" : "bottom-6 left-6"
         }`}
         title={isLegendVisible ? "Sembunyikan Legenda" : "Tampilkan Legenda"}
       >
@@ -1491,7 +1184,6 @@ const MapComponent = () => {
       {/* Legend - Carbon Stock (only show when no other layers active) */}
       {!selectedProvince &&
         !showRestorationLayer &&
-        !isNationalDataVisible &&
         activeLayer === "none" &&
         isLegendVisible && (
           <div
@@ -1547,56 +1239,53 @@ const MapComponent = () => {
           </div>
         )}
 
-      {/* Legend - Restoration Potential (when restoration layer is visible, but national data is NOT) */}
-      {showRestorationLayer &&
-        !selectedProvince &&
-        !isNationalDataVisible &&
-        isLegendVisible && (
-          <div
-            className="absolute bottom-6 right-20 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-300 ease-out"
-            style={{
-              zIndex: 9,
-            }}
-          >
-            <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
-              <svg
-                className="w-4 h-4 text-orange-600"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              Potensi Restorasi 2025
-            </h4>
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "rgba(255, 193, 7, 0.4)" }}
-                ></div>
-                <span className="text-gray-600">5,000 - 15,000 Ton CO₂</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "rgba(255, 152, 0, 0.6)" }}
-                ></div>
-                <span className="text-gray-600">15,000 - 30,000 Ton CO₂</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "rgba(255, 87, 34, 0.8)" }}
-                ></div>
-                <span className="text-gray-600">&gt; 30,000 Ton CO₂</span>
-              </div>
+      {/* Legend - Restoration Potential */}
+      {showRestorationLayer && !selectedProvince && isLegendVisible && (
+        <div
+          className="absolute bottom-6 right-20 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-300 ease-out"
+          style={{
+            zIndex: 9,
+          }}
+        >
+          <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
+            <svg
+              className="w-4 h-4 text-orange-600"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fillRule="evenodd"
+                d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z"
+                clipRule="evenodd"
+              />
+            </svg>
+            Potensi Restorasi 2025
+          </h4>
+          <div className="space-y-2 text-xs">
+            <div className="flex items-center gap-2">
+              <div
+                className="w-8 h-4 rounded"
+                style={{ backgroundColor: "rgba(255, 193, 7, 0.4)" }}
+              ></div>
+              <span className="text-gray-600">5,000 - 15,000 Ton CO₂</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div
+                className="w-8 h-4 rounded"
+                style={{ backgroundColor: "rgba(255, 152, 0, 0.6)" }}
+              ></div>
+              <span className="text-gray-600">15,000 - 30,000 Ton CO₂</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div
+                className="w-8 h-4 rounded"
+                style={{ backgroundColor: "rgba(255, 87, 34, 0.8)" }}
+              ></div>
+              <span className="text-gray-600">&gt; 30,000 Ton CO₂</span>
             </div>
           </div>
-        )}
+        </div>
+      )}
 
       {/* Legend - Suitability Score */}
       {selectedProvince && activeLayer !== "none" && isLegendVisible && (
@@ -1642,60 +1331,6 @@ const MapComponent = () => {
               <div
                 className={`w-8 h-4 rounded ${
                   activeLayer === "green"
-                    ? "bg-linear-to-r from-green-500 to-green-600"
-                    : "bg-linear-to-r from-blue-600 to-blue-700"
-                }`}
-              ></div>
-              <span className="text-gray-600">Tinggi (0.7 - 1.0)</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Legend - National Heatmap (when national temporal data is visible) */}
-      {!selectedProvince && isNationalDataVisible && isLegendVisible && (
-        <div
-          className="absolute bottom-6 right-20 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-300 ease-out"
-          style={{
-            zIndex: 9,
-          }}
-        >
-          <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
-                clipRule="evenodd"
-              />
-            </svg>
-            {activeTemporalTab === "green" ? "Green Carbon" : "Blue Carbon"}{" "}
-            Suitability - Nasional
-          </h4>
-          <div className="space-y-2 text-xs">
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-8 h-4 rounded ${
-                  activeTemporalTab === "green"
-                    ? "bg-linear-to-r from-yellow-200 to-yellow-300"
-                    : "bg-linear-to-r from-blue-100 to-blue-200"
-                }`}
-              ></div>
-              <span className="text-gray-600">Rendah (0.0 - 0.3)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-8 h-4 rounded ${
-                  activeTemporalTab === "green"
-                    ? "bg-linear-to-r from-green-200 to-green-300"
-                    : "bg-linear-to-r from-blue-300 to-blue-400"
-                }`}
-              ></div>
-              <span className="text-gray-600">Sedang (0.3 - 0.7)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-8 h-4 rounded ${
-                  activeTemporalTab === "green"
                     ? "bg-linear-to-r from-green-500 to-green-600"
                     : "bg-linear-to-r from-blue-600 to-blue-700"
                 }`}
@@ -1767,31 +1402,6 @@ const MapComponent = () => {
             )}
           </Source>
 
-          {/* National-level Heatmap - Show all regencies when viewing national data */}
-          {!selectedProvince && isNationalDataVisible && (
-            <Source
-              id="national-heatmap-data"
-              type="geojson"
-              data="/data/indonesia_regencies_enriched.geojson"
-            >
-              <Layer
-                {...getGreenHeatmapLayerStyle(selectedYear)}
-                id="national-green-heatmap"
-                layout={{
-                  visibility:
-                    activeTemporalTab === "green" ? "visible" : "none",
-                }}
-              />
-              <Layer
-                {...getBlueHeatmapLayerStyle(selectedYear)}
-                id="national-blue-heatmap"
-                layout={{
-                  visibility: activeTemporalTab === "blue" ? "visible" : "none",
-                }}
-              />
-            </Source>
-          )}
-
           {/* Province-level Heatmap - Show only selected province regencies */}
           {selectedProvince && (
             <Source
@@ -1800,14 +1410,14 @@ const MapComponent = () => {
               data="/data/indonesia_regencies_enriched.geojson"
             >
               <Layer
-                {...getGreenHeatmapLayerStyle(selectedYear)}
+                {...greenHeatmapLayerStyle}
                 layout={{
                   visibility: activeLayer === "green" ? "visible" : "none",
                 }}
                 filter={["==", "WADMPR", selectedProvince]}
               />
               <Layer
-                {...getBlueHeatmapLayerStyle(selectedYear)}
+                {...blueHeatmapLayerStyle}
                 layout={{
                   visibility: activeLayer === "blue" ? "visible" : "none",
                 }}
