@@ -155,24 +155,24 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
       })
       .catch((err) => {
         console.error("Error loading regency data:", err);
-        setError("Gagal memuat data statistik. Silakan coba lagi.");
+        setError("Gagal memuat data statistik");
         setLoading(false);
       });
   }, [provinceName, activeLayer]);
 
   const pieData = [
     {
-      name: "Tinggi",
+      name: "Kesesuaian Tinggi",
       value: stats.highSuitability,
       color: activeLayer === "green" ? "#10b981" : "#3b82f6",
     },
     {
-      name: "Sedang",
+      name: "Kesesuaian Sedang",
       value: stats.mediumSuitability,
       color: activeLayer === "green" ? "#84cc16" : "#60a5fa",
     },
     {
-      name: "Rendah",
+      name: "Kesesuaian Rendah",
       value: stats.lowSuitability,
       color: activeLayer === "green" ? "#fbbf24" : "#93c5fd",
     },

@@ -11,7 +11,7 @@ export default function MapLoader() {
       dynamic(() => import("@/components/MapComponent"), {
         loading: () => (
           <p className="flex justify-center items-center h-screen">
-            A map is loading...
+            Memuat peta...
           </p>
         ),
         ssr: false,
@@ -19,5 +19,9 @@ export default function MapLoader() {
     []
   );
 
-  return <Map />;
+  return (
+    <>
+      <Map />
+    </>
+  );
 }
