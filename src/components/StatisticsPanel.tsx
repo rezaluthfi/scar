@@ -337,48 +337,6 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* Export Buttons */}
-      <div className="flex gap-2 pb-3 border-b border-gray-200">
-        <button
-          onClick={exportToJSON}
-          className="flex-1 px-3 py-2 bg-linear-to-r from-emerald-500 to-green-500 text-white rounded-lg text-xs font-semibold hover:from-emerald-600 hover:to-green-600 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center gap-2"
-        >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            />
-          </svg>
-          JSON
-        </button>
-        <button
-          onClick={exportToCSV}
-          className="flex-1 px-3 py-2 bg-linear-to-r from-blue-500 to-cyan-500 text-white rounded-lg text-xs font-semibold hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center gap-2"
-        >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            />
-          </svg>
-          CSV
-        </button>
-      </div>
-
       {/* Summary Cards - Clean & Modern */}
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-linear-to-br from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200 hover:shadow-md transition-shadow duration-300">
@@ -500,6 +458,12 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
               height={36}
               iconType="circle"
               iconSize={8}
+              layout="horizontal"
+              align="center"
+              wrapperStyle={{
+                paddingTop: "10px",
+                fontSize: "12px",
+              }}
             />
           </PieChart>
         </ResponsiveContainer>
@@ -643,122 +607,6 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
               <span className="font-medium">Tip:</span> Hover pada bar untuk
               melihat detail lengkap
             </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Stats Summary - Clean with Progress Bars */}
-      <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300">
-        <h4 className="font-bold text-sm text-gray-800 mb-4 flex items-center gap-2">
-          <svg
-            className="w-4 h-4 text-purple-600"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-          >
-            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
-            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
-          </svg>
-          Ringkasan Distribusi
-        </h4>
-        <div className="space-y-3">
-          {/* High Suitability */}
-          <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                <span className="text-xs font-semibold text-gray-700">
-                  Kesesuaian Tinggi
-                </span>
-              </div>
-              <span className="text-xs font-bold text-green-700">
-                {((stats.highSuitability / stats.totalRegencies) * 100).toFixed(
-                  0
-                )}
-                %
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-green-500 rounded-full transition-all duration-500"
-                  style={{
-                    width: `${
-                      (stats.highSuitability / stats.totalRegencies) * 100
-                    }%`,
-                  }}
-                ></div>
-              </div>
-              <span className="text-xs font-semibold text-gray-600 min-w-12 text-right">
-                {stats.highSuitability} kab.
-              </span>
-            </div>
-          </div>
-
-          {/* Medium Suitability */}
-          <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
-                <span className="text-xs font-semibold text-gray-700">
-                  Kesesuaian Sedang
-                </span>
-              </div>
-              <span className="text-xs font-bold text-yellow-700">
-                {(
-                  (stats.mediumSuitability / stats.totalRegencies) *
-                  100
-                ).toFixed(0)}
-                %
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-yellow-500 rounded-full transition-all duration-500"
-                  style={{
-                    width: `${
-                      (stats.mediumSuitability / stats.totalRegencies) * 100
-                    }%`,
-                  }}
-                ></div>
-              </div>
-              <span className="text-xs font-semibold text-gray-600 min-w-12 text-right">
-                {stats.mediumSuitability} kab.
-              </span>
-            </div>
-          </div>
-
-          {/* Low Suitability */}
-          <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-orange-500"></div>
-                <span className="text-xs font-semibold text-gray-700">
-                  Kesesuaian Rendah
-                </span>
-              </div>
-              <span className="text-xs font-bold text-orange-700">
-                {((stats.lowSuitability / stats.totalRegencies) * 100).toFixed(
-                  0
-                )}
-                %
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-orange-500 rounded-full transition-all duration-500"
-                  style={{
-                    width: `${
-                      (stats.lowSuitability / stats.totalRegencies) * 100
-                    }%`,
-                  }}
-                ></div>
-              </div>
-              <span className="text-xs font-semibold text-gray-600 min-w-12 text-right">
-                {stats.lowSuitability} kab.
-              </span>
-            </div>
           </div>
         </div>
       </div>
