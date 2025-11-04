@@ -1,0 +1,132 @@
+{
+  "Aceh": {
+    "blue_carbon": "267.4",
+    "green_carbon": "1,235.8",
+    "total_carbon": "1,503.2",
+    "restoration_potential": "22.8",
+    "regencies": 23,
+    "avg_carbon_stock": "65.4",
+    "tiles": {
+      "blue": 180,
+      "green": 180,
+      "total": 180
+    }
+  },
+  "Kepulauan Bangka Belitung": {
+    "blue_carbon": "124.5",
+    "green_carbon": "385.2",
+    "total_carbon": "509.7",
+    "restoration_potential": "8.3",
+    "regencies": 7,
+    "avg_carbon_stock": "72.8",
+    "tiles": {
+      "blue": 112,
+      "green": 112,
+      "total": 112
+    }
+  },
+  "Bengkulu": {
+    "blue_carbon": "156.2",
+    "green_carbon": "637.1",
+    "total_carbon": "793.3",
+    "restoration_potential": "13.1",
+    "regencies": 10,
+    "avg_carbon_stock": "79.3",
+    "tiles": {
+      "blue": 120,
+      "green": 120,
+      "total": 120
+    }
+  },
+  "Jambi": {
+    "blue_carbon": "178.3",
+    "green_carbon": "892.5",
+    "total_carbon": "1,070.8",
+    "restoration_potential": "17.5",
+    "regencies": 11,
+    "avg_carbon_stock": "97.3",
+    "tiles": {
+      "blue": 104,
+      "green": 104,
+      "total": 104
+    }
+  },
+  "Kepulauan Riau": {
+    "blue_carbon": "98.7",
+    "green_carbon": "312.4",
+    "total_carbon": "411.1",
+    "restoration_potential": "6.8",
+    "regencies": 7,
+    "avg_carbon_stock": "58.7",
+    "tiles": {
+      "blue": 462,
+      "green": 462,
+      "total": 462
+    }
+  },
+  "Lampung": {
+    "blue_carbon": "189.6",
+    "green_carbon": "743.2",
+    "total_carbon": "932.8",
+    "restoration_potential": "15.3",
+    "regencies": 15,
+    "avg_carbon_stock": "62.2",
+    "tiles": {
+      "blue": 81,
+      "green": 81,
+      "total": 81
+    }
+  },
+  "Riau": {
+    "blue_carbon": "312.8",
+    "green_carbon": "1,654.7",
+    "total_carbon": "1,967.5",
+    "restoration_potential": "31.2",
+    "regencies": 12,
+    "avg_carbon_stock": "164.0",
+    "tiles": {
+      "blue": 196,
+      "green": 196,
+      "total": 196
+    }
+  },
+  "Sumatera Barat": {
+    "blue_carbon": "145.2",
+    "green_carbon": "687.3",
+    "total_carbon": "832.5",
+    "restoration_potential": "13.8",
+    "regencies": 19,
+    "avg_carbon_stock": "43.8",
+    "tiles": {
+      "blue": 192,
+      "green": 192,
+      "total": 192
+    }
+  },
+  "Sumatera Selatan": {
+    "blue_carbon": "223.4",
+    "green_carbon": "1,123.6",
+    "total_carbon": "1,347.0",
+    "restoration_potential": "22.1",
+    "regencies": 17,
+    "avg_carbon_stock": "79.2",
+    "tiles": {
+      "blue": 208,
+      "green": 208,
+      "total": 208
+    }
+  },
+  "Sumatera Utara": {
+    "blue_carbon": "298.7",
+    "green_carbon": "1,487.2",
+    "total_carbon": "1,785.9",
+    "restoration_potential": "29.3",
+    "regencies": 33,
+    "avg_carbon_stock": "54.1",
+    "tiles": {
+      "blue": 234,
+      "green": 234,
+      "total": 234
+    }
+  }
+}

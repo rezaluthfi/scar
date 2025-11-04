@@ -1,0 +1,54 @@
+{
+  "Sumatera Barat": {
+    "Agam": {
+      "districts": 16,
+      "area_km2": 2232.3,
+      "avg_carbon_stock": 52.4,
+      "blue_carbon": 45.3,
+      "green_carbon": 123.8,
+      "total_carbon": 169.1,
+      "restoration_potential": 3.2,
+      "has_real_data": true
+    },
+    "Pasaman": {
+      "districts": 12,
+      "area_km2": 3947.63,
+      "avg_carbon_stock": 48.7,
+      "blue_carbon": 38.2,
+      "green_carbon": 156.4,
+      "total_carbon": 194.6,
+      "restoration_potential": 2.8,
+      "has_real_data": false
+    },
+    "Pasaman Barat": {
+      "districts": 11,
+      "area_km2": 3887.77,
+      "avg_carbon_stock": 45.3,
+      "blue_carbon": 35.7,
+      "green_carbon": 148.2,
+      "total_carbon": 183.9,
+      "restoration_potential": 2.5,
+      "has_real_data": false
+    },
+    "Sijunjung": {
+      "districts": 8,
+      "area_km2": 2745.73,
+      "avg_carbon_stock": 42.1,
+      "blue_carbon": 28.4,
+      "green_carbon": 97.3,
+      "total_carbon": 125.7,
+      "restoration_potential": 2.1,
+      "has_real_data": false
+    },
+    "Tanah Datar": {
+      "districts": 14,
+      "area_km2": 1336.6,
+      "avg_carbon_stock": 38.6,
+      "blue_carbon": 22.5,
+      "green_carbon": 72.8,
+      "total_carbon": 95.3,
+      "restoration_potential": 1.6,
+      "has_real_data": false
+    }
+  }
+}

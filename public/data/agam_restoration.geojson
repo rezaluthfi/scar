@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              99.77061731400005,
+              -0.030813471999960013
+            ],
+            [
+              100.544617314,
+              -0.030813471999959985
+            ],
+            [
+              100.544617314,
+              -0.4790134719999605
+            ],
+            [
+              99.77061731400005,
+              -0.47901347199996064
+            ],
+            [
+              99.77061731400005,
+              -0.030813471999960013
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "@geometry-type": "groundoverlay",
+        "name": "Hasil.tif",
+        "icon": "Layer0.png"
+      },
+      "bbox": [
+        99.77061731400005,
+        -0.4790134719999605,
+        100.544617314,
+        -0.03081347199995998
+      ],
+      "id": "ID_0"
+    }
+  ],
+  "metadata": {
+    "name": "Kabupaten Agam - Potensi Restorasi",
+    "source": "Agam.tif_LayerToKML.kmz",
+    "converted": "2025-11-03T14:59:14.138Z",
+    "description": "Data riil potensi restorasi untuk Kabupaten Agam"
+  }
+}
