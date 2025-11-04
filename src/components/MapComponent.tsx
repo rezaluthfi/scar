@@ -17,7 +17,6 @@ import type {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { getBounds } from "geolib";
-import StatisticsPanel from "./StatisticsPanel";
 import OnboardingTutorial from "./OnboardingTutorial";
 
 // Interface untuk settings
@@ -226,6 +225,7 @@ const MapComponent = () => {
   const [popupInfo, setPopupInfo] = useState<PopupInfo | null>(null);
   const [treeData, setTreeData] = useState<Tree[]>([]);
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
+  const [selectedRegency, setSelectedRegency] = useState<string | null>(null); // New: for regency selection
   const [hoveredProvinceId, setHoveredProvinceId] = useState<
     string | number | null
   >(null);
@@ -268,6 +268,34 @@ const MapComponent = () => {
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [showSearchResults, setShowSearchResults] = useState<boolean>(false);
   const [regenciesData, setRegenciesData] = useState<any>(null);
+
+  // Agam restoration data state
+  const [showAgamRestoration, setShowAgamRestoration] =
+    useState<boolean>(false);
+  const [agamBoundaryData, setAgamBoundaryData] = useState<any>(null);
+
+  // Regency stats data
+  const [regencyStats, setRegencyStats] = useState<any>(null);
+
+  // Province carbon stats - Real data
+  const [provinceCarbonStats, setProvinceCarbonStats] = useState<any>(null);
+
+  // Pie chart hover state
+  const [hoveredLandCover, setHoveredLandCover] = useState<string | null>(null);
+
+  // Province overlay data (Aceh & Babel)
+  const [provinceOverlayData, setProvinceOverlayData] = useState<{
+    [key: string]: {
+      blue: any;
+      green: any;
+      total: any;
+    };
+  }>({});
+  const [showProvinceOverlay, setShowProvinceOverlay] = useState<{
+    blue: boolean;
+    green: boolean;
+    total: boolean;
+  }>({ blue: false, green: false, total: false });
 
   // Basemap state
   const [basemapStyle, setBasemapStyle] = useState<"streets" | "satellite">(
@@ -358,41 +386,193 @@ const MapComponent = () => {
       });
   }, []);
 
+  // Load Agam boundary data (image overlay loaded directly by Source)
+  useEffect(() => {
+    fetch("/data/agam_boundary.geojson")
+      .then((res) => res.json())
+      .then((boundaryData) => {
+        setAgamBoundaryData(boundaryData);
+        console.log("✅ Agam boundary data loaded successfully");
+      })
+      .catch((err) => {
+        console.error("Error loading Agam boundary data:", err);
+      });
+  }, []);
+
+  // Load regency statistics
+  useEffect(() => {
+    fetch("/data/regencies/regency_stats.json")
+      .then((res) => res.json())
+      .then((stats) => {
+        setRegencyStats(stats);
+        console.log("✅ Regency stats loaded successfully");
+      })
+      .catch((err) => {
+        console.error("Error loading regency stats:", err);
+      });
+  }, []);
+
+  // Load province carbon statistics - Real data
+  useEffect(() => {
+    fetch("/data/provinces/carbon_stats.json")
+      .then((res) => res.json())
+      .then((stats) => {
+        setProvinceCarbonStats(stats);
+        console.log("✅ Province carbon stats loaded successfully");
+      })
+      .catch((err) => {
+        console.error("Error loading province carbon stats:", err);
+      });
+  }, []);
+
+  // Load province overlay data when province is selected (Aceh or Babel only)
+  useEffect(() => {
+    if (!selectedProvince) {
+      setProvinceOverlayData({});
+      setShowProvinceOverlay({ blue: false, green: false, total: false });
+      return;
+    } // Only load for provinces with real data
+    const provinceFolderMap: { [key: string]: string } = {
+      Aceh: "aceh",
+      "Kepulauan Bangka Belitung": "babel",
+      Bengkulu: "bengkulu",
+      Jambi: "jambi",
+      "Kepulauan Riau": "kepri",
+      Lampung: "lampung",
+      Riau: "riau",
+      "Sumatera Barat": "sumbar",
+      "Sumatera Selatan": "sumsel",
+      "Sumatera Utara": "sumut",
+    };
+
+    const provinceFolder = provinceFolderMap[selectedProvince];
+
+    if (!provinceFolder) return;
+
+    console.log(`📊 Loading overlay data for ${selectedProvince}...`);
+
+    // Auto-show green carbon overlay by default
+    setShowProvinceOverlay({ blue: false, green: true, total: false });
+
+    Promise.all([
+      fetch(`/data/provinces/${provinceFolder}/blue_carbon.geojson`).then(
+        (res) => res.json()
+      ),
+      fetch(`/data/provinces/${provinceFolder}/green_carbon.geojson`).then(
+        (res) => res.json()
+      ),
+      fetch(`/data/provinces/${provinceFolder}/total_carbon.geojson`).then(
+        (res) => res.json()
+      ),
+    ])
+      .then(([blue, green, total]) => {
+        setProvinceOverlayData({
+          [selectedProvince]: { blue, green, total },
+        });
+        console.log(`✅ Overlay data loaded for ${selectedProvince}`);
+        console.log(
+          `   Blue: ${blue.features.length} tiles, Green: ${green.features.length} tiles, Total: ${total.features.length} tiles`
+        );
+      })
+      .catch((err) => {
+        console.error(
+          `Error loading overlay data for ${selectedProvince}:`,
+          err
+        );
+      });
+  }, [selectedProvince]);
+
   const onMapClick = (event: MapLayerMouseEvent) => {
     const features = event.features;
+
+    // Debug: Log all features and current state
+    console.log("=== Map Click Debug ===");
+    console.log("Features:", features);
+    console.log("Selected Province:", selectedProvince);
+    console.log("Selected Regency:", selectedRegency);
+    if (features && features.length > 0) {
+      console.log(
+        "Feature layers:",
+        features.map((f) => f.layer.id)
+      );
+      console.log(
+        "Feature properties:",
+        features.map((f) => f.properties)
+      );
+    }
+    console.log("======================");
+
     if (!features || features.length === 0) return;
 
-    // Prioritize heatmap layer over province layer
-    const heatmapFeature = features.find(
-      (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
+    // Priority 1: Check if clicked on another regency (allow switching between regencies)
+    const regencyFeature = features.find(
+      (f) =>
+        f.layer.id === "regency-fill-clickable" ||
+        f.layer.id === "regency-boundaries-line" ||
+        f.layer.id === "green-heatmap" ||
+        f.layer.id === "blue-heatmap"
     );
 
-    if (heatmapFeature) {
-      if (isLoadingTrees) return;
+    if (regencyFeature && selectedProvince) {
+      const regencyName = regencyFeature.properties?.WADMKK;
+      const regencyProvince = regencyFeature.properties?.WADMPR;
 
-      try {
-        const treeIds = JSON.parse(heatmapFeature.properties?.trees || "[]");
-        const recommendedTrees = treeData.filter((tree) =>
-          treeIds.includes(tree.id)
-        );
-
-        if (recommendedTrees.length > 0) {
-          setPopupInfo({
-            longitude: event.lngLat.lng,
-            latitude: event.lngLat.lat,
-            trees: recommendedTrees,
-          });
-        } else {
-          setPopupInfo(null);
+      if (regencyName) {
+        // If clicking regency from different province, switch to that province first
+        if (regencyProvince && regencyProvince !== selectedProvince) {
+          console.log(
+            `🔄 Switching from ${selectedProvince} to ${regencyProvince}`
+          );
+          setSelectedProvince(regencyProvince);
         }
-      } catch (e) {
-        console.error("Failed to parse tree data:", e);
-        setPopupInfo(null);
+
+        setSelectedRegency(regencyName);
+        setPopupInfo(null); // Close any open popup
+
+        // Special handling for Agam - show restoration overlay
+        if (regencyName === "Agam") {
+          setShowAgamRestoration(true);
+        } else {
+          setShowAgamRestoration(false);
+        }
+
+        return;
       }
-      return;
     }
 
-    // Handle province click
+    // Priority 2: If regency is already selected, allow clicking heatmap for tree recommendations
+    if (selectedRegency && regencyFeature) {
+      const heatmapFeature = features.find(
+        (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
+      );
+
+      if (heatmapFeature) {
+        if (isLoadingTrees) return;
+
+        try {
+          const treeIds = JSON.parse(heatmapFeature.properties?.trees || "[]");
+          const recommendedTrees = treeData.filter((tree) =>
+            treeIds.includes(tree.id)
+          );
+
+          if (recommendedTrees.length > 0) {
+            setPopupInfo({
+              longitude: event.lngLat.lng,
+              latitude: event.lngLat.lat,
+              trees: recommendedTrees,
+            });
+          } else {
+            setPopupInfo(null);
+          }
+        } catch (e) {
+          console.error("Failed to parse tree data:", e);
+          setPopupInfo(null);
+        }
+        return;
+      }
+    }
+
+    // Priority 3: Handle province click (allow switching between provinces directly)
     const provinceFeature = features.find(
       (f) => f.layer.id === "provinces-fill"
     );
@@ -401,7 +581,11 @@ const MapComponent = () => {
       const provinceName = provinceFeature.properties?.PROVINSI;
       if (!provinceName) return;
 
+      console.log(`🗺️ Switching to province: ${provinceName}`);
+
       setSelectedProvince(provinceName);
+      setSelectedRegency(null); // Reset regency selection
+      setShowAgamRestoration(false); // Hide Agam overlay when selecting province
       setShowRestorationLayer(false); // Hide restoration layer when zooming to province
 
       const geom = provinceFeature.geometry as
@@ -436,8 +620,138 @@ const MapComponent = () => {
     }
   };
 
+  // Helper function to get province carbon data (real or dummy)
+  const getProvinceCarbonData = (provinceName: string) => {
+    // Return real data if available
+    if (provinceCarbonStats && provinceCarbonStats[provinceName]) {
+      return provinceCarbonStats[provinceName];
+    }
+
+    // Return dummy data for other provinces
+    const dummyData: Record<string, any> = {
+      "Sumatera Barat": {
+        blue_carbon: "183.2",
+        green_carbon: "842.5",
+        total_carbon: "1,025.7",
+        restoration_potential: "15.3",
+        regencies: 19,
+        avg_carbon_stock: "52.3",
+      },
+      "Sumatera Utara": {
+        blue_carbon: "245.3",
+        green_carbon: "915.8",
+        total_carbon: "1,161.1",
+        restoration_potential: "18.5",
+        regencies: 33,
+        avg_carbon_stock: "46.2",
+      },
+      Riau: {
+        blue_carbon: "198.7",
+        green_carbon: "756.2",
+        total_carbon: "954.9",
+        restoration_potential: "14.2",
+        regencies: 12,
+        avg_carbon_stock: "44.5",
+      },
+      Jambi: {
+        blue_carbon: "165.4",
+        green_carbon: "692.3",
+        total_carbon: "857.7",
+        restoration_potential: "12.8",
+        regencies: 11,
+        avg_carbon_stock: "45.8",
+      },
+      "Sumatera Selatan": {
+        blue_carbon: "142.8",
+        green_carbon: "518.6",
+        total_carbon: "661.4",
+        restoration_potential: "10.5",
+        regencies: 17,
+        avg_carbon_stock: "38.9",
+      },
+      Bengkulu: {
+        blue_carbon: "156.2",
+        green_carbon: "637.1",
+        total_carbon: "793.3",
+        restoration_potential: "13.1",
+        regencies: 10,
+        avg_carbon_stock: "49.3",
+      },
+      Lampung: {
+        blue_carbon: "98.5",
+        green_carbon: "383.7",
+        total_carbon: "482.2",
+        restoration_potential: "7.8",
+        regencies: 15,
+        avg_carbon_stock: "32.1",
+      },
+      "Kepulauan Riau": {
+        blue_carbon: "112.3",
+        green_carbon: "428.9",
+        total_carbon: "541.2",
+        restoration_potential: "8.9",
+        regencies: 7,
+        avg_carbon_stock: "40.2",
+      },
+    };
+
+    return (
+      dummyData[provinceName] || {
+        blue_carbon: "150.0",
+        green_carbon: "600.0",
+        total_carbon: "750.0",
+        restoration_potential: "10.0",
+        regencies: 15,
+        avg_carbon_stock: "42.5",
+      }
+    );
+  };
+
+  // Helper function to get regency data
+  const getRegencyData = (
+    provinceName: string | null,
+    regencyName: string | null
+  ) => {
+    // Return dummy data if either parameter is null
+    if (!provinceName || !regencyName) {
+      return {
+        districts: 12,
+        area_km2: 2500.0,
+        avg_carbon_stock: 45.2,
+        blue_carbon: 35.8,
+        green_carbon: 128.4,
+        total_carbon: 164.2,
+        restoration_potential: 2.5,
+        has_real_data: false,
+      };
+    }
+
+    // Return real data if available
+    if (
+      regencyStats &&
+      regencyStats[provinceName] &&
+      regencyStats[provinceName][regencyName]
+    ) {
+      return regencyStats[provinceName][regencyName];
+    }
+
+    // Return dummy data
+    return {
+      districts: 12,
+      area_km2: 2500.0,
+      avg_carbon_stock: 45.2,
+      blue_carbon: 35.8,
+      green_carbon: 128.4,
+      total_carbon: 164.2,
+      restoration_potential: 2.5,
+      has_real_data: false,
+    };
+  };
+
   const handleResetView = () => {
     setSelectedProvince(null);
+    setSelectedRegency(null);
+    setShowAgamRestoration(false);
     setPopupInfo(null);
     setActiveLayer("none");
     // Keep restoration layer state as is - let user control it
@@ -567,22 +881,66 @@ const MapComponent = () => {
   };
 
   const onMapMouseMove = (event: MapLayerMouseEvent) => {
+    const map = mapRef.current?.getMap();
+    if (!map) return;
+
     if (event.features && event.features.length > 0) {
-      const feature = event.features.find(
+      // Debug: Log features on hover
+      console.log(
+        "Hover features:",
+        event.features.map((f) => f.layer.id)
+      );
+
+      // Check for province hover
+      const provinceFeature = event.features.find(
         (f) => f.layer.id === "provinces-fill"
       );
-      if (feature) {
-        setHoveredProvinceId(feature.id || null);
-      } else {
-        setHoveredProvinceId(null);
+      if (provinceFeature && !selectedProvince) {
+        setHoveredProvinceId(provinceFeature.id || null);
+        map.getCanvas().style.cursor = "pointer";
+        return;
       }
+
+      // Check for regency hover when province is selected
+      const regencyFeature = event.features.find(
+        (f) =>
+          f.layer.id === "regency-fill-clickable" ||
+          f.layer.id === "regency-boundaries-line"
+      );
+      if (regencyFeature && selectedProvince && !selectedRegency) {
+        console.log(
+          "REGENCY HOVER DETECTED:",
+          regencyFeature.properties?.WADMKK
+        );
+        map.getCanvas().style.cursor = "pointer";
+        // Optionally highlight the regency boundary
+        setHoveredProvinceId(null);
+        return;
+      }
+
+      // Check for heatmap hover
+      const heatmapFeature = event.features.find(
+        (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
+      );
+      if (heatmapFeature && selectedRegency) {
+        map.getCanvas().style.cursor = "pointer";
+        return;
+      }
+
+      setHoveredProvinceId(null);
+      map.getCanvas().style.cursor = "";
     } else {
       setHoveredProvinceId(null);
+      map.getCanvas().style.cursor = "";
     }
   };
 
   const onMapMouseLeave = () => {
     setHoveredProvinceId(null);
+    const map = mapRef.current?.getMap();
+    if (map) {
+      map.getCanvas().style.cursor = "";
+    }
   };
 
   const handleMapLoad = () => {
@@ -680,8 +1038,16 @@ const MapComponent = () => {
     // Set search field to show selected regency
     setSearchQuery(regencyName);
 
-    // Set province as selected
+    // Set province and regency as selected
     setSelectedProvince(provinceName);
+    setSelectedRegency(regencyName);
+
+    // Show Agam restoration layer if applicable
+    if (regencyName === "Agam") {
+      setShowAgamRestoration(true);
+    } else {
+      setShowAgamRestoration(false);
+    }
 
     const geom = feature.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon;
     let allCoordinates: number[][] = [];
@@ -1267,7 +1633,271 @@ const MapComponent = () => {
         }`}
         style={{ pointerEvents: isPanelVisible ? "auto" : "none" }}
       >
-        {selectedProvince ? (
+        {selectedRegency ? (
+          // Panel for Regency (Kabupaten) Level
+          <div className="space-y-4">
+            {/* Header */}
+            <div className="border-b border-gray-200 pb-3">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  Analisis Kabupaten
+                </span>
+              </div>
+              <h3 className="font-bold text-2xl text-gray-800 leading-tight">
+                {selectedRegency}
+              </h3>
+              <p className="text-xs text-gray-500 mt-1">{selectedProvince}</p>
+            </div>
+
+            {/* Statistics Summary */}
+            <div className="bg-linear-to-br from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200">
+              <h4 className="font-semibold text-sm text-gray-800 mb-3 flex items-center gap-2">
+                <svg
+                  className="w-4 h-4 text-blue-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
+                </svg>
+                Statistik Wilayah
+                {getRegencyData(selectedProvince, selectedRegency)
+                  .has_real_data && (
+                  <span className="ml-auto px-2 py-0.5 bg-blue-600 text-white text-[9px] font-bold rounded">
+                    DATA RIIL
+                  </span>
+                )}
+              </h4>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-white p-3 rounded-lg">
+                  <div className="text-2xl font-bold text-blue-600">
+                    {
+                      getRegencyData(selectedProvince, selectedRegency)
+                        .districts
+                    }
+                  </div>
+                  <div className="text-xs text-gray-600 mt-1">Kecamatan</div>
+                </div>
+                <div className="bg-white p-3 rounded-lg">
+                  <div className="text-2xl font-bold text-green-600">
+                    {getRegencyData(
+                      selectedProvince,
+                      selectedRegency
+                    ).avg_carbon_stock.toFixed(1)}
+                  </div>
+                  <div className="text-xs text-gray-600 mt-1">
+                    Ton C/Ha (Rata-rata)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Carbon Stock Cards */}
+            <div className="grid grid-cols-2 gap-3">
+              {/* Green Carbon */}
+              <div className="bg-linear-to-br from-green-50 to-green-100 p-3 rounded-xl border border-green-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg
+                    className="w-3 h-3 text-green-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                    />
+                  </svg>
+                  <h4 className="font-semibold text-xs text-green-800">
+                    Green Carbon
+                  </h4>
+                </div>
+                <div className="text-xl font-bold text-green-700">
+                  {getRegencyData(
+                    selectedProvince,
+                    selectedRegency
+                  ).green_carbon.toFixed(1)}
+                </div>
+                <div className="text-[10px] text-green-600 mt-1">
+                  Ribu Ton C
+                </div>
+              </div>
+
+              {/* Blue Carbon */}
+              <div className="bg-linear-to-br from-blue-50 to-blue-100 p-3 rounded-xl border border-blue-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg
+                    className="w-3 h-3 text-blue-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
+                    />
+                  </svg>
+                  <h4 className="font-semibold text-xs text-blue-800">
+                    Blue Carbon
+                  </h4>
+                </div>
+                <div className="text-xl font-bold text-blue-700">
+                  {getRegencyData(
+                    selectedProvince,
+                    selectedRegency
+                  ).blue_carbon.toFixed(1)}
+                </div>
+                <div className="text-[10px] text-blue-600 mt-1">Ribu Ton C</div>
+              </div>
+            </div>
+
+            {/* Restoration Potential */}
+            {selectedRegency === "Agam" && showAgamRestoration && (
+              <div className="bg-linear-to-br from-green-50 to-green-100 p-4 rounded-xl border border-green-200">
+                <h4 className="font-semibold text-sm text-gray-800 mb-2 flex items-center gap-2">
+                  <svg
+                    className="w-4 h-4 text-green-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                    />
+                  </svg>
+                  Potensi Restorasi
+                </h4>
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  Data raster overlay menampilkan area dengan potensi restorasi
+                  tinggi berdasarkan analisis spasial GIS.
+                </p>
+                <div className="mt-3 p-2 bg-white rounded-lg">
+                  <div className="text-xs text-gray-500">
+                    <span className="font-semibold text-green-700">
+                      Sumber:
+                    </span>{" "}
+                    Agam.tif_LayerToKML.kmz
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Data Layers Info */}
+            <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
+              <h4 className="font-semibold text-sm text-gray-800 mb-3">
+                Layer Tersedia
+              </h4>
+              <div className="space-y-2 text-xs">
+                <div className="flex items-center gap-2 text-gray-600">
+                  <div className="w-3 h-3 rounded bg-green-500"></div>
+                  <span>Green Carbon Suitability</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <div className="w-3 h-3 rounded bg-blue-500"></div>
+                  <span>Blue Carbon Suitability</span>
+                </div>
+                {selectedRegency === "Agam" && (
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <div className="w-3 h-3 rounded bg-red-500"></div>
+                    <span>Potensi Restorasi (Data Riil)</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Lihat Statistik Button */}
+            <button
+              onClick={() => setIsStatsVisible(!isStatsVisible)}
+              className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 ${
+                isStatsVisible
+                  ? "bg-linear-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/50"
+                  : "bg-gray-100 text-gray-700 hover:bg-purple-50 hover:text-purple-700 border-2 border-transparent hover:border-purple-200"
+              }`}
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                />
+              </svg>
+              {isStatsVisible ? "Sembunyikan Statistik" : "Lihat Statistik"}
+            </button>
+
+            {/* Back to Province Button */}
+            <button
+              onClick={() => {
+                setSelectedRegency(null);
+                setShowAgamRestoration(false);
+              }}
+              className="w-full px-5 py-3 rounded-xl font-semibold text-sm bg-linear-to-r from-gray-600 to-gray-500 text-white hover:from-gray-700 hover:to-gray-600 shadow-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M11 17l-5-5m0 0l5-5m-5 5h12"
+                />
+              </svg>
+              Kembali ke {selectedProvince}
+            </button>
+
+            {/* Export Button */}
+            <button
+              onClick={handleExportMapImage}
+              disabled={isExporting}
+              className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform flex items-center justify-center gap-2 ${
+                isExporting
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-linear-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+              }`}
+            >
+              {isExporting ? (
+                <>
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  Mengunduh...
+                </>
+              ) : (
+                <>
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  Ekspor PNG
+                </>
+              )}
+            </button>
+          </div>
+        ) : selectedProvince ? (
+          // Panel for Province Level
           <div className="space-y-4">
             {/* Header */}
             <div className="border-b border-gray-200 pb-3">
@@ -1280,108 +1910,329 @@ const MapComponent = () => {
               <h3 className="font-bold text-2xl text-gray-800 leading-tight">
                 {selectedProvince}
               </h3>
+              {/* Badge Data Riil - All 10 provinces */}
+              {[
+                "Aceh",
+                "Kepulauan Bangka Belitung",
+                "Bengkulu",
+                "Jambi",
+                "Kepulauan Riau",
+                "Lampung",
+                "Riau",
+                "Sumatera Barat",
+                "Sumatera Selatan",
+                "Sumatera Utara",
+              ].includes(selectedProvince) && (
+                <div className="mt-2 inline-flex items-center gap-1 px-2 py-1 bg-blue-100 text-blue-700 rounded-full">
+                  <svg
+                    className="w-3 h-3"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span className="text-[10px] font-semibold">
+                    Data Riil 2024
+                  </span>
+                </div>
+              )}
             </div>
 
-            {/* Description */}
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Pilih layer untuk melihat potensi restorasi karbon di wilayah ini.
-            </p>
+            {/* Stok Karbon Cards */}
+            <div className="grid grid-cols-2 gap-3">
+              {/* Green Carbon */}
+              <div className="bg-linear-to-br from-green-50 to-green-100 p-4 rounded-xl border border-green-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg
+                    className="w-4 h-4 text-green-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                    />
+                  </svg>
+                  <h4 className="font-semibold text-xs text-green-800">
+                    Green Carbon
+                  </h4>
+                </div>
+                <div className="text-2xl font-bold text-green-700">
+                  {getProvinceCarbonData(selectedProvince).green_carbon}
+                </div>
+                <div className="text-[10px] text-green-600 mt-1">
+                  Ribu Ton C
+                </div>
+              </div>
 
-            {/* Layer Selection Buttons */}
-            <div className="flex flex-col gap-3" data-tour="layer-buttons">
-              <button
-                onClick={() => setActiveLayer("green")}
-                className={`group relative px-5 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] ${
-                  activeLayer === "green"
-                    ? "bg-linear-to-r from-green-600 to-green-500 text-white shadow-lg shadow-green-500/50"
-                    : "bg-gray-100 text-gray-700 hover:bg-green-50 hover:text-green-700 border-2 border-transparent hover:border-green-200"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2">
+              {/* Blue Carbon */}
+              <div className="bg-linear-to-br from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg
+                    className="w-4 h-4 text-blue-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
+                    />
+                  </svg>
+                  <h4 className="font-semibold text-xs text-blue-800">
+                    Blue Carbon
+                  </h4>
+                </div>
+                <div className="text-2xl font-bold text-blue-700">
+                  {getProvinceCarbonData(selectedProvince).blue_carbon}
+                </div>
+                <div className="text-[10px] text-blue-600 mt-1">Ribu Ton C</div>
+              </div>
+
+              {/* Total Stok Karbon */}
+              <div className="bg-linear-to-br from-purple-50 to-purple-100 p-4 rounded-xl border border-purple-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg
+                    className="w-4 h-4 text-purple-600"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
+                  </svg>
+                  <h4 className="font-semibold text-xs text-purple-800">
+                    Total Stok Karbon
+                  </h4>
+                </div>
+                <div className="text-2xl font-bold text-purple-700">
+                  {getProvinceCarbonData(selectedProvince).total_carbon}
+                </div>
+                <div className="text-[10px] text-purple-600 mt-1">
+                  Ribu Ton C
+                </div>
+              </div>
+
+              {/* Potensi Restorasi */}
+              <div className="bg-linear-to-br from-amber-50 to-amber-100 p-4 rounded-xl border border-amber-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <svg
+                    className="w-4 h-4 text-amber-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                    />
+                  </svg>
+                  <h4 className="font-semibold text-xs text-amber-800">
+                    Potensi Restorasi
+                  </h4>
+                </div>
+                <div className="text-2xl font-bold text-amber-700">
+                  {
+                    getProvinceCarbonData(selectedProvince)
+                      .restoration_potential
+                  }
+                </div>
+                <div className="text-[10px] text-amber-600 mt-1">Ribu Ha</div>
+              </div>
+            </div>
+
+            {/* Carbon Overlay Controls - All 10 Provinces with Real Data */}
+            {[
+              "Aceh",
+              "Kepulauan Bangka Belitung",
+              "Bengkulu",
+              "Jambi",
+              "Kepulauan Riau",
+              "Lampung",
+              "Riau",
+              "Sumatera Barat",
+              "Sumatera Selatan",
+              "Sumatera Utara",
+            ].includes(selectedProvince) &&
+              provinceOverlayData[selectedProvince] && (
+                <div className="bg-linear-to-br from-indigo-50 to-indigo-100 p-4 rounded-xl border border-indigo-200">
+                  <div className="flex items-center gap-2 mb-3">
                     <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                      />
-                    </svg>
-                    Green Carbon Suitability
-                  </span>
-                  {activeLayer === "green" && (
-                    <svg
-                      className="w-5 h-5"
+                      className="w-4 h-4 text-indigo-600"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
+                      <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
+                      <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
+                      <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
                     </svg>
-                  )}
-                </div>
-              </button>
+                    <h4 className="font-semibold text-sm text-indigo-800">
+                      Visualisasi Data Riil
+                    </h4>
+                  </div>
+                  <p className="text-xs text-indigo-700 mb-3">
+                    Tampilkan overlay peta carbon stock 2024
+                  </p>
+                  <div className="space-y-2">
+                    {/* Blue Carbon Toggle */}
+                    <button
+                      onClick={() =>
+                        setShowProvinceOverlay((prev) => ({
+                          ...prev,
+                          blue: !prev.blue,
+                          green: false,
+                          total: false,
+                        }))
+                      }
+                      className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
+                        showProvinceOverlay.blue
+                          ? "bg-blue-600 text-white shadow-md"
+                          : "bg-white text-blue-700 hover:bg-blue-50 border border-blue-200"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span>🌊 Blue Carbon</span>
+                        {showProvinceOverlay.blue && <span>✓</span>}
+                      </div>
+                    </button>
 
-              <button
-                onClick={() => setActiveLayer("blue")}
-                className={`group relative px-5 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] ${
-                  activeLayer === "blue"
-                    ? "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-500/50"
-                    : "bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-blue-700 border-2 border-transparent hover:border-blue-200"
-                }`}
+                    {/* Green Carbon Toggle */}
+                    <button
+                      onClick={() =>
+                        setShowProvinceOverlay((prev) => ({
+                          ...prev,
+                          green: !prev.green,
+                          blue: false,
+                          total: false,
+                        }))
+                      }
+                      className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
+                        showProvinceOverlay.green
+                          ? "bg-green-600 text-white shadow-md"
+                          : "bg-white text-green-700 hover:bg-green-50 border border-green-200"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span>🌳 Green Carbon</span>
+                        {showProvinceOverlay.green && <span>✓</span>}
+                      </div>
+                    </button>
+
+                    {/* Total Carbon Toggle */}
+                    <button
+                      onClick={() =>
+                        setShowProvinceOverlay((prev) => ({
+                          ...prev,
+                          total: !prev.total,
+                          blue: false,
+                          green: false,
+                        }))
+                      }
+                      className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
+                        showProvinceOverlay.total
+                          ? "bg-purple-600 text-white shadow-md"
+                          : "bg-white text-purple-700 hover:bg-purple-50 border border-purple-200"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span>📊 Total Carbon</span>
+                        {showProvinceOverlay.total && <span>✓</span>}
+                      </div>
+                    </button>
+                  </div>
+                  <div className="mt-3 pt-3 border-t border-indigo-200">
+                    <p className="text-[10px] text-indigo-600 italic">
+                      {provinceCarbonStats?.[selectedProvince]?.tiles?.total ||
+                        0}{" "}
+                      tiles • Data GIS 2024
+                    </p>
+                  </div>
+                </div>
+              )}
+
+            {/* Lihat Statistik Button */}
+            <button
+              data-tour="stats-button"
+              onClick={() => setIsStatsVisible(!isStatsVisible)}
+              className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 ${
+                isStatsVisible
+                  ? "bg-linear-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/50"
+                  : "bg-gray-100 text-gray-700 hover:bg-purple-50 hover:text-purple-700 border-2 border-transparent hover:border-purple-200"
+              }`}
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2">
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
-                      />
-                    </svg>
-                    Blue Carbon Suitability
-                  </span>
-                  {activeLayer === "blue" && (
-                    <svg
-                      className="w-5 h-5"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  )}
-                </div>
-              </button>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                />
+              </svg>
+              {isStatsVisible ? "Sembunyikan Statistik" : "Lihat Statistik"}
+            </button>
 
-              {/* Statistics Button */}
-              {activeLayer !== "none" && (
-                <button
-                  data-tour="stats-button"
-                  onClick={() => setIsStatsVisible(!isStatsVisible)}
-                  className={`px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 ${
-                    isStatsVisible
-                      ? "bg-linear-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/50"
-                      : "bg-gray-100 text-gray-700 hover:bg-purple-50 hover:text-purple-700 border-2 border-transparent hover:border-purple-200"
-                  }`}
-                >
+            {/* Instruction */}
+            <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+              <p className="text-xs text-blue-800 leading-relaxed">
+                💡 <span className="font-semibold">Tips:</span> Klik pada
+                kabupaten/kota di peta untuk melihat detail wilayah dan potensi
+                restorasi.
+              </p>
+            </div>
+
+            {/* Reset Button */}
+            <button
+              data-tour="reset-button"
+              onClick={handleResetView}
+              className="w-full px-5 py-3 rounded-xl font-semibold text-sm bg-linear-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600 shadow-lg shadow-red-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M11 17l-5-5m0 0l5-5m-5 5h12"
+                />
+              </svg>
+              Kembali ke Peta Sumatera
+            </button>
+
+            {/* Export Button */}
+            <button
+              onClick={handleExportMapImage}
+              disabled={isExporting}
+              className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform flex items-center justify-center gap-2 ${
+                isExporting
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-linear-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-500/30 hover:scale-[1.02] active:scale-[0.98]"
+              }`}
+            >
+              {isExporting ? (
+                <>
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  Mengunduh...
+                </>
+              ) : (
+                <>
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -1392,72 +2243,13 @@ const MapComponent = () => {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2}
-                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
-                  {isStatsVisible ? "Sembunyikan Statistik" : "Lihat Statistik"}
-                </button>
+                  Ekspor PNG
+                </>
               )}
-
-              {/* Reset Button */}
-              <button
-                data-tour="reset-button"
-                onClick={handleResetView}
-                className="mt-2 px-5 py-3 rounded-xl font-semibold text-sm bg-linear-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600 shadow-lg shadow-red-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M11 17l-5-5m0 0l5-5m-5 5h12"
-                  />
-                </svg>
-                Kembali ke Peta Sumatera
-              </button>
-
-              {/* Export Data Button */}
-              <div className="relative mt-3" data-tour="export-button">
-                <button
-                  onClick={handleExportMapImage}
-                  disabled={isExporting}
-                  className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform flex items-center justify-center gap-2 ${
-                    isExporting
-                      ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-linear-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-500/30 hover:scale-[1.02] active:scale-[0.98]"
-                  }`}
-                >
-                  {isExporting ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                      Mengunduh...
-                    </>
-                  ) : (
-                    <>
-                      <svg
-                        className="w-5 h-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        />
-                      </svg>
-                      Ekspor PNG
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
+            </button>
           </div>
         ) : (
           <div className="space-y-4">
@@ -1698,6 +2490,7 @@ const MapComponent = () => {
                       setShowCarbonStock(false);
                       setShowProvinceGreenCarbon(false);
                       setShowProvinceBlueCarbon(false);
+                      setShowAgamRestoration(false);
                     } else {
                       setShowRestorationLayer(false);
                     }
@@ -1866,7 +2659,7 @@ const MapComponent = () => {
       </div>
 
       {/* Statistics Panel - Right Side */}
-      {selectedProvince && activeLayer !== "none" && isStatsVisible && (
+      {selectedProvince && isStatsVisible && (
         <div
           className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn"
           style={{ zIndex: 10001 }}
@@ -1876,10 +2669,7 @@ const MapComponent = () => {
               <h3 className="font-bold text-lg text-gray-800">
                 Statistik & Analisis
               </h3>
-              <p className="text-xs text-gray-500 mt-1">
-                {selectedProvince} •{" "}
-                {activeLayer === "green" ? "Green" : "Blue"} Carbon
-              </p>
+              <p className="text-xs text-gray-500 mt-1">{selectedProvince}</p>
             </div>
             <button
               onClick={() => setIsStatsVisible(false)}
@@ -1901,11 +2691,476 @@ const MapComponent = () => {
             </button>
           </div>
 
-          {/* Content */}
-          <StatisticsPanel
-            provinceName={selectedProvince}
-            activeLayer={activeLayer}
-          />
+          {/* Statistics Summary Cards - Horizontal Layout */}
+          <div className="grid grid-cols-2 gap-3 mb-6">
+            {/* Total Kabupaten/Kota */}
+            <div className="bg-linear-to-br from-blue-50 to-blue-100 p-3 rounded-xl border border-blue-200">
+              <div className="flex items-center gap-1.5 mb-2">
+                <svg
+                  className="w-4 h-4 text-blue-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                </svg>
+                <h4 className="font-semibold text-xs text-blue-800">
+                  Kabupaten/Kota
+                </h4>
+              </div>
+              <div className="text-2xl font-bold text-blue-700">
+                {getProvinceCarbonData(selectedProvince).regencies}
+              </div>
+              <div className="text-[10px] text-blue-600 mt-1">
+                Wilayah administratif
+              </div>
+            </div>
+
+            {/* Rata-rata Stok Karbon */}
+            <div className="bg-linear-to-br from-green-50 to-green-100 p-3 rounded-xl border border-green-200">
+              <div className="flex items-center gap-1.5 mb-2">
+                <svg
+                  className="w-4 h-4 text-green-600"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                  />
+                </svg>
+                <h4 className="font-semibold text-xs text-green-800">
+                  Rata-rata Stok
+                </h4>
+              </div>
+              <div className="text-2xl font-bold text-green-700">
+                {getProvinceCarbonData(selectedProvince).avg_carbon_stock}
+              </div>
+              <div className="text-[10px] text-green-600 mt-1">
+                Ton C per Kabupaten
+              </div>
+            </div>
+          </div>
+
+          {/* Pie Chart - Jenis Tutupan Lahan */}
+          <div className="bg-white p-4 rounded-xl border border-gray-300 shadow-sm">
+            <h4 className="font-semibold text-sm text-gray-900 mb-4 flex items-center gap-2">
+              <svg
+                className="w-5 h-5 text-gray-700"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+              </svg>
+              Jenis Tutupan Lahan
+            </h4>
+
+            {/* Pie Chart SVG - Interactive with hover effects */}
+            <div className="flex justify-center mb-4 py-2 relative">
+              <svg viewBox="0 0 240 240" className="w-56 h-56">
+                {/* Hutan Primer - 25% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#059669"
+                  strokeWidth="50"
+                  strokeDasharray="117.8 471.2"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#047857]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null ||
+                      hoveredLandCover === "Hutan Primer"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Hutan Primer"
+                        ? "drop-shadow(0 0 8px rgba(5, 150, 105, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Hutan Primer")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+                {/* Hutan Sekunder - 20% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#10b981"
+                  strokeWidth="50"
+                  strokeDasharray="94.2 471.2"
+                  strokeDashoffset="-117.8"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#059669]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null ||
+                      hoveredLandCover === "Hutan Sekunder"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Hutan Sekunder"
+                        ? "drop-shadow(0 0 8px rgba(16, 185, 129, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Hutan Sekunder")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+                {/* Perkebunan - 18% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#84cc16"
+                  strokeWidth="50"
+                  strokeDasharray="84.8 471.2"
+                  strokeDashoffset="-212"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#65a30d]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null ||
+                      hoveredLandCover === "Perkebunan"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Perkebunan"
+                        ? "drop-shadow(0 0 8px rgba(132, 204, 22, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Perkebunan")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+                {/* Sawah - 12% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#eab308"
+                  strokeWidth="50"
+                  strokeDasharray="56.5 471.2"
+                  strokeDashoffset="-296.8"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#ca8a04]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null || hoveredLandCover === "Sawah"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Sawah"
+                        ? "drop-shadow(0 0 8px rgba(234, 179, 8, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Sawah")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+                {/* Semak Belukar - 10% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#a3e635"
+                  strokeWidth="50"
+                  strokeDasharray="47.1 471.2"
+                  strokeDashoffset="-353.3"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#84cc16]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null ||
+                      hoveredLandCover === "Semak Belukar"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Semak Belukar"
+                        ? "drop-shadow(0 0 8px rgba(163, 230, 53, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Semak Belukar")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+                {/* Perairan - 8% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#3b82f6"
+                  strokeWidth="50"
+                  strokeDasharray="37.7 471.2"
+                  strokeDashoffset="-400.4"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#2563eb]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null ||
+                      hoveredLandCover === "Perairan"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Perairan"
+                        ? "drop-shadow(0 0 8px rgba(59, 130, 246, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Perairan")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+                {/* Lahan Terbangun - 5% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#ef4444"
+                  strokeWidth="50"
+                  strokeDasharray="23.6 471.2"
+                  strokeDashoffset="-438.1"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#dc2626]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null ||
+                      hoveredLandCover === "Lahan Terbangun"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Lahan Terbangun"
+                        ? "drop-shadow(0 0 8px rgba(239, 68, 68, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Lahan Terbangun")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+                {/* Tanah Terbuka - 2% */}
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="75"
+                  fill="transparent"
+                  stroke="#9ca3af"
+                  strokeWidth="50"
+                  strokeDasharray="9.4 471.2"
+                  strokeDashoffset="-461.7"
+                  transform="rotate(-90 120 120)"
+                  className="cursor-pointer transition-all duration-200 hover:stroke-[#6b7280]"
+                  style={{
+                    opacity:
+                      hoveredLandCover === null ||
+                      hoveredLandCover === "Tanah Terbuka"
+                        ? 1
+                        : 0.3,
+                    filter:
+                      hoveredLandCover === "Tanah Terbuka"
+                        ? "drop-shadow(0 0 8px rgba(156, 163, 175, 0.8))"
+                        : "none",
+                    pointerEvents: "visibleStroke",
+                  }}
+                  onMouseEnter={() => setHoveredLandCover("Tanah Terbuka")}
+                  onMouseLeave={() => setHoveredLandCover(null)}
+                />
+              </svg>
+
+              {/* Tooltip */}
+              {hoveredLandCover && (
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg shadow-xl pointer-events-none z-10">
+                  <div className="text-sm font-bold">{hoveredLandCover}</div>
+                  <div className="text-xs">
+                    {hoveredLandCover === "Hutan Primer" &&
+                      "25% dari total area"}
+                    {hoveredLandCover === "Hutan Sekunder" &&
+                      "20% dari total area"}
+                    {hoveredLandCover === "Perkebunan" && "18% dari total area"}
+                    {hoveredLandCover === "Sawah" && "12% dari total area"}
+                    {hoveredLandCover === "Semak Belukar" &&
+                      "10% dari total area"}
+                    {hoveredLandCover === "Perairan" && "8% dari total area"}
+                    {hoveredLandCover === "Lahan Terbangun" &&
+                      "5% dari total area"}
+                    {hoveredLandCover === "Tanah Terbuka" &&
+                      "2% dari total area"}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Legend with better contrast and hover effects */}
+            <div className="space-y-2.5 text-sm">
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Hutan Primer")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Hutan Primer"
+                      ? "#f0fdf4"
+                      : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#059669] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">
+                    Hutan Primer
+                  </span>
+                </div>
+                <span className="font-bold text-gray-900">25%</span>
+              </div>
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Hutan Sekunder")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Hutan Sekunder"
+                      ? "#f0fdf4"
+                      : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#10b981] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">
+                    Hutan Sekunder
+                  </span>
+                </div>
+                <span className="font-bold text-gray-900">20%</span>
+              </div>
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Perkebunan")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Perkebunan"
+                      ? "#fefce8"
+                      : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#84cc16] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">Perkebunan</span>
+                </div>
+                <span className="font-bold text-gray-900">18%</span>
+              </div>
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Sawah")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Sawah" ? "#fefce8" : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#eab308] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">Sawah</span>
+                </div>
+                <span className="font-bold text-gray-900">12%</span>
+              </div>
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Semak Belukar")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Semak Belukar"
+                      ? "#fefce8"
+                      : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#a3e635] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">
+                    Semak Belukar
+                  </span>
+                </div>
+                <span className="font-bold text-gray-900">10%</span>
+              </div>
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Perairan")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Perairan" ? "#eff6ff" : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#3b82f6] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">Perairan</span>
+                </div>
+                <span className="font-bold text-gray-900">8%</span>
+              </div>
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Lahan Terbangun")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Lahan Terbangun"
+                      ? "#fef2f2"
+                      : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#ef4444] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">
+                    Lahan Terbangun
+                  </span>
+                </div>
+                <span className="font-bold text-gray-900">5%</span>
+              </div>
+              <div
+                className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-all"
+                onMouseEnter={() => setHoveredLandCover("Tanah Terbuka")}
+                onMouseLeave={() => setHoveredLandCover(null)}
+                style={{
+                  backgroundColor:
+                    hoveredLandCover === "Tanah Terbuka"
+                      ? "#f9fafb"
+                      : "transparent",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-4 h-4 rounded bg-[#9ca3af] shadow-sm"></div>
+                  <span className="text-gray-900 font-medium">
+                    Tanah Terbuka
+                  </span>
+                </div>
+                <span className="font-bold text-gray-900">2%</span>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-3 border-t border-gray-300">
+              <p className="text-[10px] text-gray-600 italic">
+                * Data tutupan lahan merupakan estimasi dummy untuk visualisasi
+              </p>
+            </div>
+          </div>
+
+          {/* Additional Info */}
+          <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+            <p className="text-xs text-blue-800 leading-relaxed">
+              <span className="font-semibold">💡 Info:</span> Statistik ini
+              menampilkan gambaran umum kondisi provinsi. Untuk data lebih
+              detail per kabupaten, klik pada wilayah kabupaten di peta.
+            </p>
+          </div>
         </div>
       )}
 
@@ -2066,35 +3321,35 @@ const MapComponent = () => {
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#d4edda" }}
               ></div>
-              <span className="text-gray-600">35 - 42 (Sangat Rendah)</span>
+              <span className="text-gray-600">&lt; 36 (Sangat Rendah)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#a8d5ba" }}
               ></div>
-              <span className="text-gray-600">42 - 48 (Rendah)</span>
+              <span className="text-gray-600">36 - 40 (Rendah)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#7bc96f" }}
               ></div>
-              <span className="text-gray-600">48 - 53 (Sedang)</span>
+              <span className="text-gray-600">41 - 45 (Sedang)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#4caf50" }}
               ></div>
-              <span className="text-gray-600">53 - 55 (Tinggi)</span>
+              <span className="text-gray-600">46 - 50 (Tinggi)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#2e7d32" }}
               ></div>
-              <span className="text-gray-600">&gt; 55 (Sangat Tinggi)</span>
+              <span className="text-gray-600">&gt; 50 (Sangat Tinggi)</span>
             </div>
           </div>
         </div>
@@ -2128,35 +3383,35 @@ const MapComponent = () => {
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#2196f3" }}
               ></div>
-              <span className="text-gray-600">30 - 40 (Sangat Rendah)</span>
+              <span className="text-gray-600">&lt; 36 (Sangat Rendah)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#1976d2" }}
               ></div>
-              <span className="text-gray-600">40 - 44 (Rendah)</span>
+              <span className="text-gray-600">36 - 40 (Rendah)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#1565c0" }}
               ></div>
-              <span className="text-gray-600">44 - 52 (Sedang)</span>
+              <span className="text-gray-600">41 - 45 (Sedang)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#0d47a1" }}
               ></div>
-              <span className="text-gray-600">52 - 63 (Tinggi)</span>
+              <span className="text-gray-600">46 - 50 (Tinggi)</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#01579b" }}
               ></div>
-              <span className="text-gray-600">&gt; 63 (Sangat Tinggi)</span>
+              <span className="text-gray-600">&gt; 50 (Sangat Tinggi)</span>
             </div>
           </div>
         </div>
@@ -2216,6 +3471,78 @@ const MapComponent = () => {
         </div>
       )}
 
+      {/* Legend - Kabupaten Agam Restoration */}
+      {showAgamRestoration && isLegendVisible && (
+        <div
+          className="absolute bottom-6 left-44 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border-2 border-red-200 transition-all duration-300 ease-out"
+          style={{
+            zIndex: 9,
+          }}
+        >
+          <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
+            <svg
+              className="w-4 h-4 text-red-600"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fillRule="evenodd"
+                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                clipRule="evenodd"
+              />
+            </svg>
+            Kabupaten Agam - Data Riil
+          </h4>
+          <div className="space-y-3">
+            <div className="space-y-2 text-xs">
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-8 rounded border"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(16,185,129,0.7) 50%, rgba(5,150,105,0.9) 100%)",
+                    borderColor: "#059669",
+                  }}
+                ></div>
+                <div>
+                  <span className="text-gray-700 font-medium block">
+                    Overlay Raster Potensi Restorasi
+                  </span>
+                  <span className="text-gray-500 text-[10px]">
+                    Visualisasi data spasial dari analisis GIS
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
+                  <div
+                    className="w-8 h-0.5"
+                    style={{
+                      borderTop: "3px dashed #DC2626",
+                    }}
+                  ></div>
+                </div>
+                <span className="text-gray-700 font-medium">
+                  Batas Kabupaten Agam
+                </span>
+              </div>
+            </div>
+            <div className="pt-2 border-t border-gray-200">
+              <p className="text-xs text-gray-600 leading-relaxed">
+                <span className="font-semibold text-red-600">Sumber Data:</span>{" "}
+                Agam.tif_LayerToKML.kmz (Raster Overlay)
+              </p>
+              <p className="text-xs text-gray-500 mt-1">
+                Provinsi: Sumatera Barat
+              </p>
+              <p className="text-[10px] text-gray-400 mt-1 italic">
+                Data raster menampilkan hasil analisis spasial potensi restorasi
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Map Wrapper for Tour */}
       <div className="absolute inset-0 map-container">
         <Map
@@ -2235,6 +3562,8 @@ const MapComponent = () => {
           mapLib={import("maplibre-gl")}
           interactiveLayerIds={[
             "provinces-fill",
+            "regency-fill-clickable",
+            "regency-boundaries-line",
             "green-heatmap",
             "blue-heatmap",
             "national-green-heatmap",
@@ -2386,7 +3715,9 @@ const MapComponent = () => {
               }}
               paint={{
                 ...provinceLayerStyle.paint,
-                "fill-opacity": showCarbonStock
+                "fill-opacity": selectedProvince
+                  ? 0 // Hide selected province but keep clickable
+                  : showCarbonStock
                   ? provinceLayerStyle.paint?.["fill-opacity"] || 0.7
                   : 0,
               }}
@@ -2399,7 +3730,9 @@ const MapComponent = () => {
               }}
               paint={{
                 ...provinceGreenCarbonLayerStyle.paint,
-                "fill-opacity": showProvinceGreenCarbon
+                "fill-opacity": selectedProvince
+                  ? 0 // Hide when province selected
+                  : showProvinceGreenCarbon
                   ? provinceGreenCarbonLayerStyle.paint?.["fill-opacity"] || 0.7
                   : 0,
               }}
@@ -2412,7 +3745,9 @@ const MapComponent = () => {
               }}
               paint={{
                 ...provinceBlueCarbonLayerStyle.paint,
-                "fill-opacity": showProvinceBlueCarbon
+                "fill-opacity": selectedProvince
+                  ? 0 // Hide when province selected
+                  : showProvinceBlueCarbon
                   ? provinceBlueCarbonLayerStyle.paint?.["fill-opacity"] || 0.7
                   : 0,
               }}
@@ -2420,6 +3755,9 @@ const MapComponent = () => {
             />
             <Layer
               {...provinceOutlineLayerStyle}
+              layout={{
+                visibility: "visible",
+              }}
               paint={{
                 ...provinceOutlineLayerStyle.paint,
                 "line-opacity": mapSettings.showBorders ? 1 : 0,
@@ -2434,13 +3772,263 @@ const MapComponent = () => {
             )}
           </Source>
 
-          {/* Province-level Heatmap - Show only selected province regencies */}
+          {/* Agam Restoration Layer - Real Data with Image Overlay */}
+          {showAgamRestoration && agamBoundaryData && (
+            <>
+              {/* Agam Boundary - Batas Kabupaten */}
+              <Source id="agam-boundary" type="geojson" data={agamBoundaryData}>
+                <Layer
+                  id="agam-boundary-line"
+                  type="line"
+                  paint={{
+                    "line-color": "#DC2626", // Red for regency boundary
+                    "line-width": 3,
+                    "line-dasharray": [2, 2],
+                  }}
+                />
+                <Layer
+                  id="agam-boundary-label"
+                  type="symbol"
+                  layout={{
+                    "text-field": "KABUPATEN AGAM",
+                    "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"],
+                    "text-size": 14,
+                    "text-offset": [0, 0],
+                  }}
+                  paint={{
+                    "text-color": "#DC2626",
+                    "text-halo-color": "#ffffff",
+                    "text-halo-width": 2,
+                  }}
+                />
+              </Source>
+
+              {/* Agam Restoration Raster Overlay - Image from KMZ */}
+              <Source
+                id="agam-restoration-raster"
+                type="image"
+                url="/data/agam_restoration_overlay.png"
+                coordinates={[
+                  [99.77061731400005, -0.03081347199995998], // top-left
+                  [100.544617314, -0.03081347199995998], // top-right
+                  [100.544617314, -0.4790134719999605], // bottom-right
+                  [99.77061731400005, -0.4790134719999605], // bottom-left
+                ]}
+              >
+                <Layer
+                  id="agam-restoration-overlay"
+                  type="raster"
+                  paint={{
+                    "raster-opacity": 0.7,
+                    "raster-fade-duration": 0,
+                  }}
+                />
+              </Source>
+            </>
+          )}
+
+          {/* Province Carbon Overlay - Aceh & Babel (Real Data Visualization with PNG Tiles) */}
+          {selectedProvince &&
+            provinceOverlayData[selectedProvince] &&
+            (showProvinceOverlay.blue ||
+              showProvinceOverlay.green ||
+              showProvinceOverlay.total) && (
+              <>
+                {/* Render each PNG tile as image source */}
+                {showProvinceOverlay.blue &&
+                  provinceOverlayData[selectedProvince].blue?.features.map(
+                    (feature: any, index: number) => {
+                      const coords = feature.geometry.coordinates[0];
+                      const imageName = feature.properties.image;
+
+                      const provinceFolderMap: { [key: string]: string } = {
+                        Aceh: "aceh",
+                        "Kepulauan Bangka Belitung": "babel",
+                        Bengkulu: "bengkulu",
+                        Jambi: "jambi",
+                        "Kepulauan Riau": "kepri",
+                        Lampung: "lampung",
+                        Riau: "riau",
+                        "Sumatera Barat": "sumbar",
+                        "Sumatera Selatan": "sumsel",
+                        "Sumatera Utara": "sumut",
+                      };
+
+                      const provinceFolder =
+                        provinceFolderMap[selectedProvince];
+
+                      if (!provinceFolder || !imageName) return null;
+
+                      return (
+                        <Source
+                          key={`blue-${index}`}
+                          id={`blue-tile-${index}`}
+                          type="image"
+                          url={`/data/provinces/${provinceFolder}/tiles/blue/${imageName}`}
+                          coordinates={[
+                            [coords[0][0], coords[0][1]], // top-left
+                            [coords[1][0], coords[1][1]], // top-right
+                            [coords[2][0], coords[2][1]], // bottom-right
+                            [coords[3][0], coords[3][1]], // bottom-left
+                          ]}
+                        >
+                          <Layer
+                            id={`blue-tile-layer-${index}`}
+                            type="raster"
+                            paint={{
+                              "raster-opacity": 0.8,
+                              "raster-fade-duration": 0,
+                            }}
+                          />
+                        </Source>
+                      );
+                    }
+                  )}
+
+                {showProvinceOverlay.green &&
+                  provinceOverlayData[selectedProvince].green?.features.map(
+                    (feature: any, index: number) => {
+                      const coords = feature.geometry.coordinates[0];
+                      const imageName = feature.properties.image;
+
+                      const provinceFolderMap: { [key: string]: string } = {
+                        Aceh: "aceh",
+                        "Kepulauan Bangka Belitung": "babel",
+                        Bengkulu: "bengkulu",
+                        Jambi: "jambi",
+                        "Kepulauan Riau": "kepri",
+                        Lampung: "lampung",
+                        Riau: "riau",
+                        "Sumatera Barat": "sumbar",
+                        "Sumatera Selatan": "sumsel",
+                        "Sumatera Utara": "sumut",
+                      };
+
+                      const provinceFolder =
+                        provinceFolderMap[selectedProvince];
+
+                      if (!provinceFolder || !imageName) return null;
+
+                      return (
+                        <Source
+                          key={`green-${index}`}
+                          id={`green-tile-${index}`}
+                          type="image"
+                          url={`/data/provinces/${provinceFolder}/tiles/green/${imageName}`}
+                          coordinates={[
+                            [coords[0][0], coords[0][1]], // top-left
+                            [coords[1][0], coords[1][1]], // top-right
+                            [coords[2][0], coords[2][1]], // bottom-right
+                            [coords[3][0], coords[3][1]], // bottom-left
+                          ]}
+                        >
+                          <Layer
+                            id={`green-tile-layer-${index}`}
+                            type="raster"
+                            paint={{
+                              "raster-opacity": 0.8,
+                              "raster-fade-duration": 0,
+                            }}
+                          />
+                        </Source>
+                      );
+                    }
+                  )}
+
+                {showProvinceOverlay.total &&
+                  provinceOverlayData[selectedProvince].total?.features.map(
+                    (feature: any, index: number) => {
+                      const coords = feature.geometry.coordinates[0];
+                      const imageName = feature.properties.image;
+
+                      const provinceFolderMap: { [key: string]: string } = {
+                        Aceh: "aceh",
+                        "Kepulauan Bangka Belitung": "babel",
+                        Bengkulu: "bengkulu",
+                        Jambi: "jambi",
+                        "Kepulauan Riau": "kepri",
+                        Lampung: "lampung",
+                        Riau: "riau",
+                        "Sumatera Barat": "sumbar",
+                        "Sumatera Selatan": "sumsel",
+                        "Sumatera Utara": "sumut",
+                      };
+
+                      const provinceFolder =
+                        provinceFolderMap[selectedProvince];
+
+                      if (!provinceFolder || !imageName) return null;
+
+                      return (
+                        <Source
+                          key={`total-${index}`}
+                          id={`total-tile-${index}`}
+                          type="image"
+                          url={`/data/provinces/${provinceFolder}/tiles/total/${imageName}`}
+                          coordinates={[
+                            [coords[0][0], coords[0][1]], // top-left
+                            [coords[1][0], coords[1][1]], // top-right
+                            [coords[2][0], coords[2][1]], // bottom-right
+                            [coords[3][0], coords[3][1]], // bottom-left
+                          ]}
+                        >
+                          <Layer
+                            id={`total-tile-layer-${index}`}
+                            type="raster"
+                            paint={{
+                              "raster-opacity": 0.8,
+                              "raster-fade-duration": 0,
+                            }}
+                          />
+                        </Source>
+                      );
+                    }
+                  )}
+              </>
+            )}
+
+          {/* Province-level Regency Boundaries - MOVED HERE TO BE ON TOP OF PNG TILES */}
           {selectedProvince && (
             <Source
               id="regencies-data"
               type="geojson"
               data="/data/indonesia_regencies_enriched.geojson"
             >
+              {/* Regency Fill - Invisible but clickable layer */}
+              <Layer
+                id="regency-fill-clickable"
+                type="fill"
+                paint={{
+                  "fill-color": "#ffffff",
+                  "fill-opacity": 0.001, // Almost invisible but still clickable
+                }}
+                filter={["==", "WADMPR", selectedProvince]}
+              />
+
+              {/* Regency Boundaries - Show as lines */}
+              <Layer
+                id="regency-boundaries-line"
+                type="line"
+                paint={{
+                  "line-color": "#1e40af", // Blue color for regency boundaries
+                  "line-width": 2.5,
+                  "line-opacity": 1,
+                }}
+                filter={["==", "WADMPR", selectedProvince]}
+              />
+
+              {/* Regency Boundaries - Highlight on hover */}
+              <Layer
+                id="regency-boundaries-hover"
+                type="line"
+                paint={{
+                  "line-color": "#DC2626", // Red on hover
+                  "line-width": 3,
+                  "line-opacity": 0,
+                }}
+                filter={["==", "WADMPR", selectedProvince]}
+              />
+
               <Layer
                 {...greenHeatmapLayerStyle}
                 layout={{
