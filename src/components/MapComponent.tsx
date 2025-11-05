@@ -451,8 +451,8 @@ const MapComponent = () => {
 
     console.log(`📊 Loading overlay data for ${selectedProvince}...`);
 
-    // Auto-show green carbon overlay by default
-    setShowProvinceOverlay({ blue: false, green: true, total: false });
+    // Don't auto-show any overlay by default - let user choose
+    // setShowProvinceOverlay({ blue: false, green: false, total: false });
 
     Promise.all([
       fetch(`/data/provinces/${provinceFolder}/blue_carbon.geojson`).then(
@@ -1038,10 +1038,6 @@ const MapComponent = () => {
     // Set search field to show selected regency
     setSearchQuery(regencyName);
 
-    // Set province and regency as selected
-    setSelectedProvince(provinceName);
-    setSelectedRegency(regencyName);
-
     // Show Agam restoration layer if applicable
     if (regencyName === "Agam") {
       setShowAgamRestoration(true);
@@ -1074,13 +1070,21 @@ const MapComponent = () => {
         }))
       );
 
-      mapRef.current?.fitBounds(
-        [
-          [bounds.minLng, bounds.minLat],
-          [bounds.maxLng, bounds.maxLat],
-        ],
-        { padding: 60, duration: 1500 }
-      );
+      // Set province and regency AFTER calculating bounds
+      // This prevents useEffect from interfering with zoom
+      setSelectedProvince(provinceName);
+      setSelectedRegency(regencyName);
+
+      // Delay zoom slightly to ensure state is set
+      setTimeout(() => {
+        mapRef.current?.fitBounds(
+          [
+            [bounds.minLng, bounds.minLat],
+            [bounds.maxLng, bounds.maxLat],
+          ],
+          { padding: 80, duration: 1500, maxZoom: 11 }
+        );
+      }, 100);
     } catch (error) {
       console.error("Error zooming to regency:", error);
     }
@@ -1789,54 +1793,6 @@ const MapComponent = () => {
               </div>
             )}
 
-            {/* Data Layers Info */}
-            <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-              <h4 className="font-semibold text-sm text-gray-800 mb-3">
-                Layer Tersedia
-              </h4>
-              <div className="space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-gray-600">
-                  <div className="w-3 h-3 rounded bg-green-500"></div>
-                  <span>Green Carbon Suitability</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-600">
-                  <div className="w-3 h-3 rounded bg-blue-500"></div>
-                  <span>Blue Carbon Suitability</span>
-                </div>
-                {selectedRegency === "Agam" && (
-                  <div className="flex items-center gap-2 text-gray-600">
-                    <div className="w-3 h-3 rounded bg-red-500"></div>
-                    <span>Potensi Restorasi (Data Riil)</span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Lihat Statistik Button */}
-            <button
-              onClick={() => setIsStatsVisible(!isStatsVisible)}
-              className={`w-full px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 ${
-                isStatsVisible
-                  ? "bg-linear-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/50"
-                  : "bg-gray-100 text-gray-700 hover:bg-purple-50 hover:text-purple-700 border-2 border-transparent hover:border-purple-200"
-              }`}
-            >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                />
-              </svg>
-              {isStatsVisible ? "Sembunyikan Statistik" : "Lihat Statistik"}
-            </button>
-
             {/* Back to Province Button */}
             <button
               onClick={() => {
@@ -2185,13 +2141,61 @@ const MapComponent = () => {
               {isStatsVisible ? "Sembunyikan Statistik" : "Lihat Statistik"}
             </button>
 
-            {/* Instruction */}
-            <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
-              <p className="text-xs text-blue-800 leading-relaxed">
-                💡 <span className="font-semibold">Tips:</span> Klik pada
-                kabupaten/kota di peta untuk melihat detail wilayah dan potensi
-                restorasi.
-              </p>
+            {/* Helpful Instructions */}
+            <div className="space-y-2">
+              {/* Data Visualization Hint */}
+              {[
+                "Aceh",
+                "Kepulauan Bangka Belitung",
+                "Bengkulu",
+                "Jambi",
+                "Kepulauan Riau",
+                "Lampung",
+                "Riau",
+                "Sumatera Barat",
+                "Sumatera Selatan",
+                "Sumatera Utara",
+              ].includes(selectedProvince) && (
+                <div className="bg-gradient-to-r from-green-50 to-blue-50 p-3 rounded-lg border-2 border-green-200">
+                  <div className="flex items-start gap-2">
+                    <svg
+                      className="w-5 h-5 text-green-600 shrink-0 mt-0.5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
+                      <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
+                      <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
+                    </svg>
+                    <div>
+                      <p className="text-xs font-semibold text-gray-800">
+                        Visualisasi Data Carbon
+                      </p>
+                      <p className="text-xs text-gray-700 mt-1 leading-relaxed">
+                        Gunakan tombol{" "}
+                        <span className="font-bold text-green-700">
+                          🌳 Green
+                        </span>
+                        ,{" "}
+                        <span className="font-bold text-blue-700">🌊 Blue</span>
+                        , atau{" "}
+                        <span className="font-bold text-purple-700">
+                          📊 Total Carbon
+                        </span>{" "}
+                        di atas untuk menampilkan overlay data GIS 2024 di peta.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Kabupaten Click Hint */}
+              <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                <p className="text-xs text-blue-800 leading-relaxed">
+                  💡 <span className="font-semibold">Tips:</span> Klik pada
+                  kabupaten/kota di peta untuk melihat detail statistik wilayah.
+                </p>
+              </div>
             </div>
 
             {/* Reset Button */}
@@ -2658,8 +2662,8 @@ const MapComponent = () => {
         )}
       </div>
 
-      {/* Statistics Panel - Right Side */}
-      {selectedProvince && isStatsVisible && (
+      {/* Statistics Panel - Right Side - Only show at province level, not regency level */}
+      {selectedProvince && !selectedRegency && isStatsVisible && (
         <div
           className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn"
           style={{ zIndex: 10001 }}
