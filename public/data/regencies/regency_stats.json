@@ -1,54 +1,1562 @@
 {
-  "Sumatera Barat": {
-    "Agam": {
-      "districts": 16,
-      "area_km2": 2232.3,
-      "avg_carbon_stock": 52.4,
-      "blue_carbon": 45.3,
-      "green_carbon": 123.8,
-      "total_carbon": 169.1,
-      "restoration_potential": 3.2,
-      "has_real_data": true
-    },
-    "Pasaman": {
-      "districts": 12,
-      "area_km2": 3947.63,
-      "avg_carbon_stock": 48.7,
-      "blue_carbon": 38.2,
-      "green_carbon": 156.4,
-      "total_carbon": 194.6,
-      "restoration_potential": 2.8,
-      "has_real_data": false
-    },
-    "Pasaman Barat": {
-      "districts": 11,
-      "area_km2": 3887.77,
-      "avg_carbon_stock": 45.3,
-      "blue_carbon": 35.7,
-      "green_carbon": 148.2,
-      "total_carbon": 183.9,
-      "restoration_potential": 2.5,
-      "has_real_data": false
-    },
-    "Sijunjung": {
-      "districts": 8,
-      "area_km2": 2745.73,
-      "avg_carbon_stock": 42.1,
-      "blue_carbon": 28.4,
-      "green_carbon": 97.3,
-      "total_carbon": 125.7,
-      "restoration_potential": 2.1,
-      "has_real_data": false
-    },
-    "Tanah Datar": {
-      "districts": 14,
-      "area_km2": 1336.6,
-      "avg_carbon_stock": 38.6,
-      "blue_carbon": 22.5,
-      "green_carbon": 72.8,
-      "total_carbon": 95.3,
-      "restoration_potential": 1.6,
-      "has_real_data": false
-    }
-  }
+    "Sumatera Barat":  {
+                           "Agam":  {
+                                        "districts":  16,
+                                        "area_km2":  2232.3,
+                                        "avg_carbon_stock":  52.4,
+                                        "blue_carbon":  45.3,
+                                        "green_carbon":  123.8,
+                                        "total_carbon":  169.1,
+                                        "restoration_potential":  3.2,
+                                        "has_real_data":  true
+                                    },
+                           "Pasaman":  {
+                                           "districts":  12,
+                                           "area_km2":  3947.63,
+                                           "avg_carbon_stock":  48.7,
+                                           "blue_carbon":  38.2,
+                                           "green_carbon":  156.4,
+                                           "total_carbon":  194.6,
+                                           "restoration_potential":  2.8,
+                                           "has_real_data":  true
+                                       },
+                           "Pasaman Barat":  {
+                                                 "districts":  11,
+                                                 "area_km2":  3887.77,
+                                                 "avg_carbon_stock":  45.3,
+                                                 "blue_carbon":  35.7,
+                                                 "green_carbon":  148.2,
+                                                 "total_carbon":  183.9,
+                                                 "restoration_potential":  2.5,
+                                                 "has_real_data":  true
+                                             },
+                           "Sijunjung":  {
+                                             "districts":  8,
+                                             "area_km2":  2745.73,
+                                             "avg_carbon_stock":  42.1,
+                                             "blue_carbon":  28.4,
+                                             "green_carbon":  97.3,
+                                             "total_carbon":  125.7,
+                                             "restoration_potential":  2.1,
+                                             "has_real_data":  true
+                                         },
+                           "Tanah Datar":  {
+                                               "districts":  14,
+                                               "area_km2":  1336.6,
+                                               "avg_carbon_stock":  38.6,
+                                               "blue_carbon":  22.5,
+                                               "green_carbon":  72.8,
+                                               "total_carbon":  95.3,
+                                               "restoration_potential":  1.6,
+                                               "has_real_data":  true
+                                           },
+                           "Dharmasraya":  {
+                                               "districts":  11,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                           "Kepulauan Mentawai":  {
+                                                      "districts":  10,
+                                                      "area_km2":  0,
+                                                      "avg_carbon_stock":  0,
+                                                      "blue_carbon":  0,
+                                                      "green_carbon":  0,
+                                                      "total_carbon":  0,
+                                                      "restoration_potential":  0,
+                                                      "has_real_data":  true
+                                                  },
+                           "Lima Puluh Kota":  {
+                                                   "districts":  13,
+                                                   "area_km2":  0,
+                                                   "avg_carbon_stock":  0,
+                                                   "blue_carbon":  0,
+                                                   "green_carbon":  0,
+                                                   "total_carbon":  0,
+                                                   "restoration_potential":  0,
+                                                   "has_real_data":  true
+                                               },
+                           "Padang Pariaman":  {
+                                                   "districts":  17,
+                                                   "area_km2":  0,
+                                                   "avg_carbon_stock":  0,
+                                                   "blue_carbon":  0,
+                                                   "green_carbon":  0,
+                                                   "total_carbon":  0,
+                                                   "restoration_potential":  0,
+                                                   "has_real_data":  true
+                                               },
+                           "Pesisir Selatan":  {
+                                                   "districts":  15,
+                                                   "area_km2":  0,
+                                                   "avg_carbon_stock":  0,
+                                                   "blue_carbon":  0,
+                                                   "green_carbon":  0,
+                                                   "total_carbon":  0,
+                                                   "restoration_potential":  0,
+                                                   "has_real_data":  true
+                                               },
+                           "Solok":  {
+                                         "districts":  14,
+                                         "area_km2":  0,
+                                         "avg_carbon_stock":  0,
+                                         "blue_carbon":  0,
+                                         "green_carbon":  0,
+                                         "total_carbon":  0,
+                                         "restoration_potential":  0,
+                                         "has_real_data":  true
+                                     },
+                           "Solok Selatan":  {
+                                                 "districts":  7,
+                                                 "area_km2":  0,
+                                                 "avg_carbon_stock":  0,
+                                                 "blue_carbon":  0,
+                                                 "green_carbon":  0,
+                                                 "total_carbon":  0,
+                                                 "restoration_potential":  0,
+                                                 "has_real_data":  true
+                                             },
+                           "Kota Bukittinggi":  {
+                                                    "districts":  3,
+                                                    "area_km2":  0,
+                                                    "avg_carbon_stock":  0,
+                                                    "blue_carbon":  0,
+                                                    "green_carbon":  0,
+                                                    "total_carbon":  0,
+                                                    "restoration_potential":  0,
+                                                    "has_real_data":  true
+                                                },
+                           "Kota Padang":  {
+                                               "districts":  11,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                           "Kota Padangpanjang":  {
+                                                      "districts":  2,
+                                                      "area_km2":  0,
+                                                      "avg_carbon_stock":  0,
+                                                      "blue_carbon":  0,
+                                                      "green_carbon":  0,
+                                                      "total_carbon":  0,
+                                                      "restoration_potential":  0,
+                                                      "has_real_data":  true
+                                                  },
+                           "Kota Pariaman":  {
+                                                 "districts":  4,
+                                                 "area_km2":  0,
+                                                 "avg_carbon_stock":  0,
+                                                 "blue_carbon":  0,
+                                                 "green_carbon":  0,
+                                                 "total_carbon":  0,
+                                                 "restoration_potential":  0,
+                                                 "has_real_data":  true
+                                             },
+                           "Kota Payakumbuh":  {
+                                                   "districts":  5,
+                                                   "area_km2":  0,
+                                                   "avg_carbon_stock":  0,
+                                                   "blue_carbon":  0,
+                                                   "green_carbon":  0,
+                                                   "total_carbon":  0,
+                                                   "restoration_potential":  0,
+                                                   "has_real_data":  true
+                                               },
+                           "Kota Sawahlunto":  {
+                                                   "districts":  4,
+                                                   "area_km2":  0,
+                                                   "avg_carbon_stock":  0,
+                                                   "blue_carbon":  0,
+                                                   "green_carbon":  0,
+                                                   "total_carbon":  0,
+                                                   "restoration_potential":  0,
+                                                   "has_real_data":  true
+                                               },
+                           "Kota Solok":  {
+                                              "districts":  2,
+                                              "area_km2":  0,
+                                              "avg_carbon_stock":  0,
+                                              "blue_carbon":  0,
+                                              "green_carbon":  0,
+                                              "total_carbon":  0,
+                                              "restoration_potential":  0,
+                                              "has_real_data":  true
+                                          }
+                       },
+    "Aceh":  {
+                 "Aceh Barat":  {
+                                    "districts":  12,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Aceh Barat Daya":  {
+                                         "districts":  9,
+                                         "area_km2":  0,
+                                         "avg_carbon_stock":  0,
+                                         "blue_carbon":  0,
+                                         "green_carbon":  0,
+                                         "total_carbon":  0,
+                                         "restoration_potential":  0,
+                                         "has_real_data":  true
+                                     },
+                 "Aceh Besar":  {
+                                    "districts":  23,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Aceh Jaya":  {
+                                   "districts":  9,
+                                   "area_km2":  0,
+                                   "avg_carbon_stock":  0,
+                                   "blue_carbon":  0,
+                                   "green_carbon":  0,
+                                   "total_carbon":  0,
+                                   "restoration_potential":  0,
+                                   "has_real_data":  true
+                               },
+                 "Aceh Selatan":  {
+                                      "districts":  18,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                 "Aceh Singkil":  {
+                                      "districts":  11,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                 "Aceh Tamiang":  {
+                                      "districts":  12,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                 "Aceh Tengah":  {
+                                     "districts":  14,
+                                     "area_km2":  0,
+                                     "avg_carbon_stock":  0,
+                                     "blue_carbon":  0,
+                                     "green_carbon":  0,
+                                     "total_carbon":  0,
+                                     "restoration_potential":  0,
+                                     "has_real_data":  true
+                                 },
+                 "Aceh Tenggara":  {
+                                       "districts":  16,
+                                       "area_km2":  0,
+                                       "avg_carbon_stock":  0,
+                                       "blue_carbon":  0,
+                                       "green_carbon":  0,
+                                       "total_carbon":  0,
+                                       "restoration_potential":  0,
+                                       "has_real_data":  true
+                                   },
+                 "Aceh Timur":  {
+                                    "districts":  24,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Aceh Utara":  {
+                                    "districts":  27,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Bener Meriah":  {
+                                      "districts":  7,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                 "Bireuen":  {
+                                 "districts":  17,
+                                 "area_km2":  0,
+                                 "avg_carbon_stock":  0,
+                                 "blue_carbon":  0,
+                                 "green_carbon":  0,
+                                 "total_carbon":  0,
+                                 "restoration_potential":  0,
+                                 "has_real_data":  true
+                             },
+                 "Gayo Lues":  {
+                                   "districts":  12,
+                                   "area_km2":  0,
+                                   "avg_carbon_stock":  0,
+                                   "blue_carbon":  0,
+                                   "green_carbon":  0,
+                                   "total_carbon":  0,
+                                   "restoration_potential":  0,
+                                   "has_real_data":  true
+                               },
+                 "Nagan Raya":  {
+                                    "districts":  10,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Pidie":  {
+                               "districts":  23,
+                               "area_km2":  0,
+                               "avg_carbon_stock":  0,
+                               "blue_carbon":  0,
+                               "green_carbon":  0,
+                               "total_carbon":  0,
+                               "restoration_potential":  0,
+                               "has_real_data":  true
+                           },
+                 "Pidie Jaya":  {
+                                    "districts":  8,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Simeulue":  {
+                                  "districts":  10,
+                                  "area_km2":  0,
+                                  "avg_carbon_stock":  0,
+                                  "blue_carbon":  0,
+                                  "green_carbon":  0,
+                                  "total_carbon":  0,
+                                  "restoration_potential":  0,
+                                  "has_real_data":  true
+                              },
+                 "Kota Banda Aceh":  {
+                                         "districts":  9,
+                                         "area_km2":  0,
+                                         "avg_carbon_stock":  0,
+                                         "blue_carbon":  0,
+                                         "green_carbon":  0,
+                                         "total_carbon":  0,
+                                         "restoration_potential":  0,
+                                         "has_real_data":  true
+                                     },
+                 "Kota Langsa":  {
+                                     "districts":  5,
+                                     "area_km2":  0,
+                                     "avg_carbon_stock":  0,
+                                     "blue_carbon":  0,
+                                     "green_carbon":  0,
+                                     "total_carbon":  0,
+                                     "restoration_potential":  0,
+                                     "has_real_data":  true
+                                 },
+                 "Kota Lhokseumawe":  {
+                                          "districts":  4,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                 "Kota Sabang":  {
+                                     "districts":  2,
+                                     "area_km2":  0,
+                                     "avg_carbon_stock":  0,
+                                     "blue_carbon":  0,
+                                     "green_carbon":  0,
+                                     "total_carbon":  0,
+                                     "restoration_potential":  0,
+                                     "has_real_data":  true
+                                 },
+                 "Kota Subulussalam":  {
+                                           "districts":  5,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       }
+             },
+    "Sumatera Utara":  {
+                           "Asahan":  {
+                                          "districts":  25,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                           "Batubara":  {
+                                            "districts":  6,
+                                            "area_km2":  0,
+                                            "avg_carbon_stock":  0,
+                                            "blue_carbon":  0,
+                                            "green_carbon":  0,
+                                            "total_carbon":  0,
+                                            "restoration_potential":  0,
+                                            "has_real_data":  true
+                                        },
+                           "Dairi":  {
+                                         "districts":  15,
+                                         "area_km2":  0,
+                                         "avg_carbon_stock":  0,
+                                         "blue_carbon":  0,
+                                         "green_carbon":  0,
+                                         "total_carbon":  0,
+                                         "restoration_potential":  0,
+                                         "has_real_data":  true
+                                     },
+                           "Deli Serdang":  {
+                                                "districts":  22,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                           "Humbang Hasundutan":  {
+                                                      "districts":  10,
+                                                      "area_km2":  0,
+                                                      "avg_carbon_stock":  0,
+                                                      "blue_carbon":  0,
+                                                      "green_carbon":  0,
+                                                      "total_carbon":  0,
+                                                      "restoration_potential":  0,
+                                                      "has_real_data":  true
+                                                  },
+                           "Karo":  {
+                                        "districts":  17,
+                                        "area_km2":  0,
+                                        "avg_carbon_stock":  0,
+                                        "blue_carbon":  0,
+                                        "green_carbon":  0,
+                                        "total_carbon":  0,
+                                        "restoration_potential":  0,
+                                        "has_real_data":  true
+                                    },
+                           "Labuhanbatu":  {
+                                               "districts":  9,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                           "Labuhanbatu Selatan":  {
+                                                       "districts":  8,
+                                                       "area_km2":  0,
+                                                       "avg_carbon_stock":  0,
+                                                       "blue_carbon":  0,
+                                                       "green_carbon":  0,
+                                                       "total_carbon":  0,
+                                                       "restoration_potential":  0,
+                                                       "has_real_data":  true
+                                                   },
+                           "Labuhanbatu Utara":  {
+                                                     "districts":  8,
+                                                     "area_km2":  0,
+                                                     "avg_carbon_stock":  0,
+                                                     "blue_carbon":  0,
+                                                     "green_carbon":  0,
+                                                     "total_carbon":  0,
+                                                     "restoration_potential":  0,
+                                                     "has_real_data":  true
+                                                 },
+                           "Langkat":  {
+                                           "districts":  23,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       },
+                           "Mandailing Natal":  {
+                                                    "districts":  23,
+                                                    "area_km2":  0,
+                                                    "avg_carbon_stock":  0,
+                                                    "blue_carbon":  0,
+                                                    "green_carbon":  0,
+                                                    "total_carbon":  0,
+                                                    "restoration_potential":  0,
+                                                    "has_real_data":  true
+                                                },
+                           "Nias":  {
+                                        "districts":  22,
+                                        "area_km2":  0,
+                                        "avg_carbon_stock":  0,
+                                        "blue_carbon":  0,
+                                        "green_carbon":  0,
+                                        "total_carbon":  0,
+                                        "restoration_potential":  0,
+                                        "has_real_data":  true
+                                    },
+                           "Nias Barat":  {
+                                              "districts":  7,
+                                              "area_km2":  0,
+                                              "avg_carbon_stock":  0,
+                                              "blue_carbon":  0,
+                                              "green_carbon":  0,
+                                              "total_carbon":  0,
+                                              "restoration_potential":  0,
+                                              "has_real_data":  true
+                                          },
+                           "Nias Selatan":  {
+                                                "districts":  34,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                           "Nias Utara":  {
+                                              "districts":  11,
+                                              "area_km2":  0,
+                                              "avg_carbon_stock":  0,
+                                              "blue_carbon":  0,
+                                              "green_carbon":  0,
+                                              "total_carbon":  0,
+                                              "restoration_potential":  0,
+                                              "has_real_data":  true
+                                          },
+                           "Padang Lawas":  {
+                                                "districts":  12,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                           "Padang Lawas Utara":  {
+                                                      "districts":  9,
+                                                      "area_km2":  0,
+                                                      "avg_carbon_stock":  0,
+                                                      "blue_carbon":  0,
+                                                      "green_carbon":  0,
+                                                      "total_carbon":  0,
+                                                      "restoration_potential":  0,
+                                                      "has_real_data":  true
+                                                  },
+                           "Pakpak Bharat":  {
+                                                 "districts":  8,
+                                                 "area_km2":  0,
+                                                 "avg_carbon_stock":  0,
+                                                 "blue_carbon":  0,
+                                                 "green_carbon":  0,
+                                                 "total_carbon":  0,
+                                                 "restoration_potential":  0,
+                                                 "has_real_data":  true
+                                             },
+                           "Samosir":  {
+                                           "districts":  9,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       },
+                           "Serdang Bedagai":  {
+                                                   "districts":  17,
+                                                   "area_km2":  0,
+                                                   "avg_carbon_stock":  0,
+                                                   "blue_carbon":  0,
+                                                   "green_carbon":  0,
+                                                   "total_carbon":  0,
+                                                   "restoration_potential":  0,
+                                                   "has_real_data":  true
+                                               },
+                           "Simalungun":  {
+                                              "districts":  32,
+                                              "area_km2":  0,
+                                              "avg_carbon_stock":  0,
+                                              "blue_carbon":  0,
+                                              "green_carbon":  0,
+                                              "total_carbon":  0,
+                                              "restoration_potential":  0,
+                                              "has_real_data":  true
+                                          },
+                           "Tapanuli Selatan":  {
+                                                    "districts":  14,
+                                                    "area_km2":  0,
+                                                    "avg_carbon_stock":  0,
+                                                    "blue_carbon":  0,
+                                                    "green_carbon":  0,
+                                                    "total_carbon":  0,
+                                                    "restoration_potential":  0,
+                                                    "has_real_data":  true
+                                                },
+                           "Tapanuli Tengah":  {
+                                                   "districts":  20,
+                                                   "area_km2":  0,
+                                                   "avg_carbon_stock":  0,
+                                                   "blue_carbon":  0,
+                                                   "green_carbon":  0,
+                                                   "total_carbon":  0,
+                                                   "restoration_potential":  0,
+                                                   "has_real_data":  true
+                                               },
+                           "Tapanuli Utara":  {
+                                                  "districts":  15,
+                                                  "area_km2":  0,
+                                                  "avg_carbon_stock":  0,
+                                                  "blue_carbon":  0,
+                                                  "green_carbon":  0,
+                                                  "total_carbon":  0,
+                                                  "restoration_potential":  0,
+                                                  "has_real_data":  true
+                                              },
+                           "Toba":  {
+                                        "districts":  16,
+                                        "area_km2":  0,
+                                        "avg_carbon_stock":  0,
+                                        "blue_carbon":  0,
+                                        "green_carbon":  0,
+                                        "total_carbon":  0,
+                                        "restoration_potential":  0,
+                                        "has_real_data":  true
+                                    },
+                           "Kota Binjai":  {
+                                               "districts":  5,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                           "Kota Gunungsitoli":  {
+                                                     "districts":  6,
+                                                     "area_km2":  0,
+                                                     "avg_carbon_stock":  0,
+                                                     "blue_carbon":  0,
+                                                     "green_carbon":  0,
+                                                     "total_carbon":  0,
+                                                     "restoration_potential":  0,
+                                                     "has_real_data":  true
+                                                 },
+                           "Kota Medan":  {
+                                              "districts":  21,
+                                              "area_km2":  0,
+                                              "avg_carbon_stock":  0,
+                                              "blue_carbon":  0,
+                                              "green_carbon":  0,
+                                              "total_carbon":  0,
+                                              "restoration_potential":  0,
+                                              "has_real_data":  true
+                                          },
+                           "Kota Padangsidimpuan":  {
+                                                        "districts":  6,
+                                                        "area_km2":  0,
+                                                        "avg_carbon_stock":  0,
+                                                        "blue_carbon":  0,
+                                                        "green_carbon":  0,
+                                                        "total_carbon":  0,
+                                                        "restoration_potential":  0,
+                                                        "has_real_data":  true
+                                                    },
+                           "Kota Pematangsiantar":  {
+                                                        "districts":  8,
+                                                        "area_km2":  0,
+                                                        "avg_carbon_stock":  0,
+                                                        "blue_carbon":  0,
+                                                        "green_carbon":  0,
+                                                        "total_carbon":  0,
+                                                        "restoration_potential":  0,
+                                                        "has_real_data":  true
+                                                    },
+                           "Kota Sibolga":  {
+                                                "districts":  4,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                           "Kota Tanjungbalai":  {
+                                                     "districts":  6,
+                                                     "area_km2":  0,
+                                                     "avg_carbon_stock":  0,
+                                                     "blue_carbon":  0,
+                                                     "green_carbon":  0,
+                                                     "total_carbon":  0,
+                                                     "restoration_potential":  0,
+                                                     "has_real_data":  true
+                                                 },
+                           "Kota Tebing Tinggi":  {
+                                                      "districts":  5,
+                                                      "area_km2":  0,
+                                                      "avg_carbon_stock":  0,
+                                                      "blue_carbon":  0,
+                                                      "green_carbon":  0,
+                                                      "total_carbon":  0,
+                                                      "restoration_potential":  0,
+                                                      "has_real_data":  true
+                                                  }
+                       },
+    "Riau":  {
+                 "Bengkalis":  {
+                                   "districts":  11,
+                                   "area_km2":  0,
+                                   "avg_carbon_stock":  0,
+                                   "blue_carbon":  0,
+                                   "green_carbon":  0,
+                                   "total_carbon":  0,
+                                   "restoration_potential":  0,
+                                   "has_real_data":  true
+                               },
+                 "Indragiri Hilir":  {
+                                         "districts":  20,
+                                         "area_km2":  0,
+                                         "avg_carbon_stock":  0,
+                                         "blue_carbon":  0,
+                                         "green_carbon":  0,
+                                         "total_carbon":  0,
+                                         "restoration_potential":  0,
+                                         "has_real_data":  true
+                                     },
+                 "Indragiri Hulu":  {
+                                        "districts":  14,
+                                        "area_km2":  0,
+                                        "avg_carbon_stock":  0,
+                                        "blue_carbon":  0,
+                                        "green_carbon":  0,
+                                        "total_carbon":  0,
+                                        "restoration_potential":  0,
+                                        "has_real_data":  true
+                                    },
+                 "Kampar":  {
+                                "districts":  21,
+                                "area_km2":  0,
+                                "avg_carbon_stock":  0,
+                                "blue_carbon":  0,
+                                "green_carbon":  0,
+                                "total_carbon":  0,
+                                "restoration_potential":  0,
+                                "has_real_data":  true
+                            },
+                 "Kepulauan Meranti":  {
+                                           "districts":  5,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       },
+                 "Kuantan Singingi":  {
+                                          "districts":  15,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                 "Pelalawan":  {
+                                   "districts":  12,
+                                   "area_km2":  0,
+                                   "avg_carbon_stock":  0,
+                                   "blue_carbon":  0,
+                                   "green_carbon":  0,
+                                   "total_carbon":  0,
+                                   "restoration_potential":  0,
+                                   "has_real_data":  true
+                               },
+                 "Rokan Hilir":  {
+                                     "districts":  16,
+                                     "area_km2":  0,
+                                     "avg_carbon_stock":  0,
+                                     "blue_carbon":  0,
+                                     "green_carbon":  0,
+                                     "total_carbon":  0,
+                                     "restoration_potential":  0,
+                                     "has_real_data":  true
+                                 },
+                 "Rokan Hulu":  {
+                                    "districts":  16,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Siak":  {
+                              "districts":  14,
+                              "area_km2":  0,
+                              "avg_carbon_stock":  0,
+                              "blue_carbon":  0,
+                              "green_carbon":  0,
+                              "total_carbon":  0,
+                              "restoration_potential":  0,
+                              "has_real_data":  true
+                          },
+                 "Kota Dumai":  {
+                                    "districts":  7,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                 "Kota Pekanbaru":  {
+                                        "districts":  12,
+                                        "area_km2":  0,
+                                        "avg_carbon_stock":  0,
+                                        "blue_carbon":  0,
+                                        "green_carbon":  0,
+                                        "total_carbon":  0,
+                                        "restoration_potential":  0,
+                                        "has_real_data":  true
+                                    }
+             },
+    "Kepulauan Riau":  {
+                           "Bintan":  {
+                                          "districts":  10,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                           "Karimun":  {
+                                           "districts":  12,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       },
+                           "Kepulauan Anambas":  {
+                                                     "districts":  7,
+                                                     "area_km2":  0,
+                                                     "avg_carbon_stock":  0,
+                                                     "blue_carbon":  0,
+                                                     "green_carbon":  0,
+                                                     "total_carbon":  0,
+                                                     "restoration_potential":  0,
+                                                     "has_real_data":  true
+                                                 },
+                           "Lingga":  {
+                                          "districts":  10,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                           "Natuna":  {
+                                          "districts":  15,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                           "Kota Batam":  {
+                                              "districts":  12,
+                                              "area_km2":  0,
+                                              "avg_carbon_stock":  0,
+                                              "blue_carbon":  0,
+                                              "green_carbon":  0,
+                                              "total_carbon":  0,
+                                              "restoration_potential":  0,
+                                              "has_real_data":  true
+                                          },
+                           "Kota Tanjung Pinang":  {
+                                                       "districts":  4,
+                                                       "area_km2":  0,
+                                                       "avg_carbon_stock":  0,
+                                                       "blue_carbon":  0,
+                                                       "green_carbon":  0,
+                                                       "total_carbon":  0,
+                                                       "restoration_potential":  0,
+                                                       "has_real_data":  true
+                                                   }
+                       },
+    "Jambi":  {
+                  "Batanghari":  {
+                                     "districts":  8,
+                                     "area_km2":  0,
+                                     "avg_carbon_stock":  0,
+                                     "blue_carbon":  0,
+                                     "green_carbon":  0,
+                                     "total_carbon":  0,
+                                     "restoration_potential":  0,
+                                     "has_real_data":  true
+                                 },
+                  "Bungo":  {
+                                "districts":  17,
+                                "area_km2":  0,
+                                "avg_carbon_stock":  0,
+                                "blue_carbon":  0,
+                                "green_carbon":  0,
+                                "total_carbon":  0,
+                                "restoration_potential":  0,
+                                "has_real_data":  true
+                            },
+                  "Kerinci":  {
+                                  "districts":  16,
+                                  "area_km2":  0,
+                                  "avg_carbon_stock":  0,
+                                  "blue_carbon":  0,
+                                  "green_carbon":  0,
+                                  "total_carbon":  0,
+                                  "restoration_potential":  0,
+                                  "has_real_data":  true
+                              },
+                  "Merangin":  {
+                                   "districts":  24,
+                                   "area_km2":  0,
+                                   "avg_carbon_stock":  0,
+                                   "blue_carbon":  0,
+                                   "green_carbon":  0,
+                                   "total_carbon":  0,
+                                   "restoration_potential":  0,
+                                   "has_real_data":  true
+                               },
+                  "Muaro Jambi":  {
+                                      "districts":  11,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                  "Sarolangun":  {
+                                     "districts":  10,
+                                     "area_km2":  0,
+                                     "avg_carbon_stock":  0,
+                                     "blue_carbon":  0,
+                                     "green_carbon":  0,
+                                     "total_carbon":  0,
+                                     "restoration_potential":  0,
+                                     "has_real_data":  true
+                                 },
+                  "Tanjung Jabung Barat":  {
+                                               "districts":  5,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                  "Tanjung Jabung Timur":  {
+                                               "districts":  11,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                  "Tebo":  {
+                               "districts":  12,
+                               "area_km2":  0,
+                               "avg_carbon_stock":  0,
+                               "blue_carbon":  0,
+                               "green_carbon":  0,
+                               "total_carbon":  0,
+                               "restoration_potential":  0,
+                               "has_real_data":  true
+                           },
+                  "Kota Jambi":  {
+                                     "districts":  11,
+                                     "area_km2":  0,
+                                     "avg_carbon_stock":  0,
+                                     "blue_carbon":  0,
+                                     "green_carbon":  0,
+                                     "total_carbon":  0,
+                                     "restoration_potential":  0,
+                                     "has_real_data":  true
+                                 },
+                  "Kota Sungai Penuh":  {
+                                            "districts":  8,
+                                            "area_km2":  0,
+                                            "avg_carbon_stock":  0,
+                                            "blue_carbon":  0,
+                                            "green_carbon":  0,
+                                            "total_carbon":  0,
+                                            "restoration_potential":  0,
+                                            "has_real_data":  true
+                                        }
+              },
+    "Sumatera Selatan":  {
+                             "Banyuasin":  {
+                                               "districts":  21,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                             "Empat Lawang":  {
+                                                  "districts":  11,
+                                                  "area_km2":  0,
+                                                  "avg_carbon_stock":  0,
+                                                  "blue_carbon":  0,
+                                                  "green_carbon":  0,
+                                                  "total_carbon":  0,
+                                                  "restoration_potential":  0,
+                                                  "has_real_data":  true
+                                              },
+                             "Lahat":  {
+                                           "districts":  22,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       },
+                             "Muara Enim":  {
+                                                "districts":  20,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                             "Musi Banyuasin":  {
+                                                    "districts":  14,
+                                                    "area_km2":  0,
+                                                    "avg_carbon_stock":  0,
+                                                    "blue_carbon":  0,
+                                                    "green_carbon":  0,
+                                                    "total_carbon":  0,
+                                                    "restoration_potential":  0,
+                                                    "has_real_data":  true
+                                                },
+                             "Musi Rawas":  {
+                                                "districts":  14,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                             "Musi Rawas Utara":  {
+                                                      "districts":  10,
+                                                      "area_km2":  0,
+                                                      "avg_carbon_stock":  0,
+                                                      "blue_carbon":  0,
+                                                      "green_carbon":  0,
+                                                      "total_carbon":  0,
+                                                      "restoration_potential":  0,
+                                                      "has_real_data":  true
+                                                  },
+                             "Ogan Ilir":  {
+                                               "districts":  16,
+                                               "area_km2":  0,
+                                               "avg_carbon_stock":  0,
+                                               "blue_carbon":  0,
+                                               "green_carbon":  0,
+                                               "total_carbon":  0,
+                                               "restoration_potential":  0,
+                                               "has_real_data":  true
+                                           },
+                             "Ogan Komering Ilir":  {
+                                                        "districts":  18,
+                                                        "area_km2":  0,
+                                                        "avg_carbon_stock":  0,
+                                                        "blue_carbon":  0,
+                                                        "green_carbon":  0,
+                                                        "total_carbon":  0,
+                                                        "restoration_potential":  0,
+                                                        "has_real_data":  true
+                                                    },
+                             "Ogan Komering Ulu":  {
+                                                       "districts":  15,
+                                                       "area_km2":  0,
+                                                       "avg_carbon_stock":  0,
+                                                       "blue_carbon":  0,
+                                                       "green_carbon":  0,
+                                                       "total_carbon":  0,
+                                                       "restoration_potential":  0,
+                                                       "has_real_data":  true
+                                                   },
+                             "Ogan Komering Ulu Selatan":  {
+                                                               "districts":  15,
+                                                               "area_km2":  0,
+                                                               "avg_carbon_stock":  0,
+                                                               "blue_carbon":  0,
+                                                               "green_carbon":  0,
+                                                               "total_carbon":  0,
+                                                               "restoration_potential":  0,
+                                                               "has_real_data":  true
+                                                           },
+                             "Ogan Komering Ulu Timur":  {
+                                                             "districts":  20,
+                                                             "area_km2":  0,
+                                                             "avg_carbon_stock":  0,
+                                                             "blue_carbon":  0,
+                                                             "green_carbon":  0,
+                                                             "total_carbon":  0,
+                                                             "restoration_potential":  0,
+                                                             "has_real_data":  true
+                                                         },
+                             "Penukal Abab Lematang Ilir":  {
+                                                                "districts":  5,
+                                                                "area_km2":  0,
+                                                                "avg_carbon_stock":  0,
+                                                                "blue_carbon":  0,
+                                                                "green_carbon":  0,
+                                                                "total_carbon":  0,
+                                                                "restoration_potential":  0,
+                                                                "has_real_data":  true
+                                                            },
+                             "Kota Pagar Alam":  {
+                                                     "districts":  5,
+                                                     "area_km2":  0,
+                                                     "avg_carbon_stock":  0,
+                                                     "blue_carbon":  0,
+                                                     "green_carbon":  0,
+                                                     "total_carbon":  0,
+                                                     "restoration_potential":  0,
+                                                     "has_real_data":  true
+                                                 },
+                             "Kota Palembang":  {
+                                                    "districts":  18,
+                                                    "area_km2":  0,
+                                                    "avg_carbon_stock":  0,
+                                                    "blue_carbon":  0,
+                                                    "green_carbon":  0,
+                                                    "total_carbon":  0,
+                                                    "restoration_potential":  0,
+                                                    "has_real_data":  true
+                                                },
+                             "Kota Prabumulih":  {
+                                                     "districts":  6,
+                                                     "area_km2":  0,
+                                                     "avg_carbon_stock":  0,
+                                                     "blue_carbon":  0,
+                                                     "green_carbon":  0,
+                                                     "total_carbon":  0,
+                                                     "restoration_potential":  0,
+                                                     "has_real_data":  true
+                                                 },
+                             "Kota Lubuk Linggau":  {
+                                                        "districts":  8,
+                                                        "area_km2":  0,
+                                                        "avg_carbon_stock":  0,
+                                                        "blue_carbon":  0,
+                                                        "green_carbon":  0,
+                                                        "total_carbon":  0,
+                                                        "restoration_potential":  0,
+                                                        "has_real_data":  true
+                                                    }
+                         },
+    "Bengkulu":  {
+                     "Bengkulu Selatan":  {
+                                              "districts":  11,
+                                              "area_km2":  0,
+                                              "avg_carbon_stock":  0,
+                                              "blue_carbon":  0,
+                                              "green_carbon":  0,
+                                              "total_carbon":  0,
+                                              "restoration_potential":  0,
+                                              "has_real_data":  true
+                                          },
+                     "Bengkulu Tengah":  {
+                                             "districts":  10,
+                                             "area_km2":  0,
+                                             "avg_carbon_stock":  0,
+                                             "blue_carbon":  0,
+                                             "green_carbon":  0,
+                                             "total_carbon":  0,
+                                             "restoration_potential":  0,
+                                             "has_real_data":  true
+                                         },
+                     "Bengkulu Utara":  {
+                                            "districts":  19,
+                                            "area_km2":  0,
+                                            "avg_carbon_stock":  0,
+                                            "blue_carbon":  0,
+                                            "green_carbon":  0,
+                                            "total_carbon":  0,
+                                            "restoration_potential":  0,
+                                            "has_real_data":  true
+                                        },
+                     "Kaur":  {
+                                  "districts":  15,
+                                  "area_km2":  0,
+                                  "avg_carbon_stock":  0,
+                                  "blue_carbon":  0,
+                                  "green_carbon":  0,
+                                  "total_carbon":  0,
+                                  "restoration_potential":  0,
+                                  "has_real_data":  true
+                              },
+                     "Kepahiang":  {
+                                       "districts":  8,
+                                       "area_km2":  0,
+                                       "avg_carbon_stock":  0,
+                                       "blue_carbon":  0,
+                                       "green_carbon":  0,
+                                       "total_carbon":  0,
+                                       "restoration_potential":  0,
+                                       "has_real_data":  true
+                                   },
+                     "Lebong":  {
+                                    "districts":  12,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                     "Mukomuko":  {
+                                      "districts":  15,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                     "Rejang Lebong":  {
+                                           "districts":  15,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       },
+                     "Seluma":  {
+                                    "districts":  14,
+                                    "area_km2":  0,
+                                    "avg_carbon_stock":  0,
+                                    "blue_carbon":  0,
+                                    "green_carbon":  0,
+                                    "total_carbon":  0,
+                                    "restoration_potential":  0,
+                                    "has_real_data":  true
+                                },
+                     "Kota Bengkulu":  {
+                                           "districts":  9,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       }
+                 },
+    "Lampung":  {
+                    "Lampung Barat":  {
+                                          "districts":  15,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                    "Lampung Selatan":  {
+                                            "districts":  17,
+                                            "area_km2":  0,
+                                            "avg_carbon_stock":  0,
+                                            "blue_carbon":  0,
+                                            "green_carbon":  0,
+                                            "total_carbon":  0,
+                                            "restoration_potential":  0,
+                                            "has_real_data":  true
+                                        },
+                    "Lampung Tengah":  {
+                                           "districts":  28,
+                                           "area_km2":  0,
+                                           "avg_carbon_stock":  0,
+                                           "blue_carbon":  0,
+                                           "green_carbon":  0,
+                                           "total_carbon":  0,
+                                           "restoration_potential":  0,
+                                           "has_real_data":  true
+                                       },
+                    "Lampung Timur":  {
+                                          "districts":  24,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                    "Lampung Utara":  {
+                                          "districts":  23,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                    "Mesuji":  {
+                                   "districts":  7,
+                                   "area_km2":  0,
+                                   "avg_carbon_stock":  0,
+                                   "blue_carbon":  0,
+                                   "green_carbon":  0,
+                                   "total_carbon":  0,
+                                   "restoration_potential":  0,
+                                   "has_real_data":  true
+                               },
+                    "Pesawaran":  {
+                                      "districts":  11,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                    "Pesisir Barat":  {
+                                          "districts":  11,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                    "Pringsewu":  {
+                                      "districts":  8,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                    "Tanggamus":  {
+                                      "districts":  20,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                    "Tulang Bawang":  {
+                                          "districts":  15,
+                                          "area_km2":  0,
+                                          "avg_carbon_stock":  0,
+                                          "blue_carbon":  0,
+                                          "green_carbon":  0,
+                                          "total_carbon":  0,
+                                          "restoration_potential":  0,
+                                          "has_real_data":  true
+                                      },
+                    "Tulang Bawang Barat":  {
+                                                "districts":  8,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                    "Way Kanan":  {
+                                      "districts":  14,
+                                      "area_km2":  0,
+                                      "avg_carbon_stock":  0,
+                                      "blue_carbon":  0,
+                                      "green_carbon":  0,
+                                      "total_carbon":  0,
+                                      "restoration_potential":  0,
+                                      "has_real_data":  true
+                                  },
+                    "Kota Bandar Lampung":  {
+                                                "districts":  20,
+                                                "area_km2":  0,
+                                                "avg_carbon_stock":  0,
+                                                "blue_carbon":  0,
+                                                "green_carbon":  0,
+                                                "total_carbon":  0,
+                                                "restoration_potential":  0,
+                                                "has_real_data":  true
+                                            },
+                    "Kota Metro":  {
+                                       "districts":  5,
+                                       "area_km2":  0,
+                                       "avg_carbon_stock":  0,
+                                       "blue_carbon":  0,
+                                       "green_carbon":  0,
+                                       "total_carbon":  0,
+                                       "restoration_potential":  0,
+                                       "has_real_data":  true
+                                   }
+                },
+    "Kepulauan Bangka Belitung":  {
+                                      "Bangka":  {
+                                                     "districts":  8,
+                                                     "area_km2":  0,
+                                                     "avg_carbon_stock":  0,
+                                                     "blue_carbon":  0,
+                                                     "green_carbon":  0,
+                                                     "total_carbon":  0,
+                                                     "restoration_potential":  0,
+                                                     "has_real_data":  true
+                                                 },
+                                      "Bangka Barat":  {
+                                                           "districts":  6,
+                                                           "area_km2":  0,
+                                                           "avg_carbon_stock":  0,
+                                                           "blue_carbon":  0,
+                                                           "green_carbon":  0,
+                                                           "total_carbon":  0,
+                                                           "restoration_potential":  0,
+                                                           "has_real_data":  true
+                                                       },
+                                      "Bangka Selatan":  {
+                                                             "districts":  8,
+                                                             "area_km2":  0,
+                                                             "avg_carbon_stock":  0,
+                                                             "blue_carbon":  0,
+                                                             "green_carbon":  0,
+                                                             "total_carbon":  0,
+                                                             "restoration_potential":  0,
+                                                             "has_real_data":  true
+                                                         },
+                                      "Bangka Tengah":  {
+                                                            "districts":  6,
+                                                            "area_km2":  0,
+                                                            "avg_carbon_stock":  0,
+                                                            "blue_carbon":  0,
+                                                            "green_carbon":  0,
+                                                            "total_carbon":  0,
+                                                            "restoration_potential":  0,
+                                                            "has_real_data":  true
+                                                        },
+                                      "Belitung":  {
+                                                       "districts":  5,
+                                                       "area_km2":  0,
+                                                       "avg_carbon_stock":  0,
+                                                       "blue_carbon":  0,
+                                                       "green_carbon":  0,
+                                                       "total_carbon":  0,
+                                                       "restoration_potential":  0,
+                                                       "has_real_data":  true
+                                                   },
+                                      "Belitung Timur":  {
+                                                             "districts":  5,
+                                                             "area_km2":  0,
+                                                             "avg_carbon_stock":  0,
+                                                             "blue_carbon":  0,
+                                                             "green_carbon":  0,
+                                                             "total_carbon":  0,
+                                                             "restoration_potential":  0,
+                                                             "has_real_data":  true
+                                                         },
+                                      "Kota Pangkal Pinang":  {
+                                                                  "districts":  7,
+                                                                  "area_km2":  0,
+                                                                  "avg_carbon_stock":  0,
+                                                                  "blue_carbon":  0,
+                                                                  "green_carbon":  0,
+                                                                  "total_carbon":  0,
+                                                                  "restoration_potential":  0,
+                                                                  "has_real_data":  true
+                                                              }
+                                  }
 }

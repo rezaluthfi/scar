@@ -763,44 +763,123 @@ const MapComponent = () => {
   };
 
   // Helper function to get regency data
+  // Helper function to normalize names for lookup
+  const normalizeName = (name: string): string => {
+    return name.trim().toLowerCase().replace(/\s+/g, ""); // Remove all spaces for matching
+  };
+
+  // Manual mapping for regency names with different spellings between GeoJSON and stats
+  const regencyNameMapping: { [key: string]: string } = {
+    "Kota Padang Sidempuan": "Kota Padangsidimpuan",
+    "Kota Tanjung Balai": "Kota Tanjungbalai",
+    "Batu Bara": "Batubara",
+    "Kota Padang Panjang": "Kota Padangpanjang",
+    "Muko Muko": "Mukomuko",
+  };
+
   const getRegencyData = (
     provinceName: string | null,
     regencyName: string | null
   ) => {
-    // Return dummy data if either parameter is null
-    if (!provinceName || !regencyName) {
+    // Helper to generate varied dummy data based on regency name
+    const generateDummyData = (name: string, districts: number = 12) => {
+      // Use name length as seed for variation
+      const seed = name ? name.length : 10;
+      const variance = (seed % 5) + 1; // 1-5
+
       return {
-        districts: 12,
-        area_km2: 2500.0,
-        avg_carbon_stock: 45.2,
-        blue_carbon: 35.8,
-        green_carbon: 128.4,
-        total_carbon: 164.2,
-        restoration_potential: 2.5,
+        districts,
+        area_km2: 1800.0 + variance * 300, // 2100 - 3300
+        avg_carbon_stock: 38.5 + variance * 4.2, // ~38 - 59
+        blue_carbon: 28.3 + variance * 5.5, // ~28 - 56
+        green_carbon: 115.6 + variance * 12.8, // ~115 - 180
+        total_carbon: 143.9 + variance * 18.3, // ~144 - 235
+        restoration_potential: 1.8 + variance * 0.35, // ~1.8 - 3.5
         has_real_data: false,
       };
+    };
+
+    // Return dummy data if either parameter is null
+    if (!provinceName || !regencyName) {
+      return generateDummyData("default", 12);
     }
 
-    // Return real data if available
+    // Apply manual mapping if exists
+    const mappedRegencyName = regencyNameMapping[regencyName] || regencyName;
+
+    let foundData = null;
+
+    // Try exact match first
     if (
       regencyStats &&
       regencyStats[provinceName] &&
-      regencyStats[provinceName][regencyName]
+      regencyStats[provinceName][mappedRegencyName]
     ) {
-      return regencyStats[provinceName][regencyName];
+      foundData = regencyStats[provinceName][mappedRegencyName];
     }
 
-    // Return dummy data
-    return {
-      districts: 12,
-      area_km2: 2500.0,
-      avg_carbon_stock: 45.2,
-      blue_carbon: 35.8,
-      green_carbon: 128.4,
-      total_carbon: 164.2,
-      restoration_potential: 2.5,
-      has_real_data: false,
-    };
+    // Try fuzzy match with normalized names if exact match fails
+    if (!foundData && regencyStats && regencyStats[provinceName]) {
+      const normalizedSearchName = normalizeName(mappedRegencyName);
+
+      // Find matching regency with normalized comparison
+      const matchedRegencyName = Object.keys(regencyStats[provinceName]).find(
+        (key) => normalizeName(key) === normalizedSearchName
+      );
+
+      if (matchedRegencyName) {
+        console.log(
+          `✅ Found fuzzy match: "${regencyName}" -> "${matchedRegencyName}"`
+        );
+        foundData = regencyStats[provinceName][matchedRegencyName];
+      }
+    }
+
+    // If data found, enrich with dummy data for fields that are 0
+    if (foundData) {
+      const dummyData = generateDummyData(regencyName, foundData.districts);
+
+      // Check if we have real carbon data (all non-zero)
+      const hasRealCarbonData =
+        foundData.area_km2 > 0 &&
+        foundData.avg_carbon_stock > 0 &&
+        foundData.blue_carbon > 0 &&
+        foundData.green_carbon > 0;
+
+      return {
+        districts: foundData.districts, // Always use real districts count
+        area_km2:
+          foundData.area_km2 > 0 ? foundData.area_km2 : dummyData.area_km2,
+        avg_carbon_stock:
+          foundData.avg_carbon_stock > 0
+            ? foundData.avg_carbon_stock
+            : dummyData.avg_carbon_stock,
+        blue_carbon:
+          foundData.blue_carbon > 0
+            ? foundData.blue_carbon
+            : dummyData.blue_carbon,
+        green_carbon:
+          foundData.green_carbon > 0
+            ? foundData.green_carbon
+            : dummyData.green_carbon,
+        total_carbon:
+          foundData.total_carbon > 0
+            ? foundData.total_carbon
+            : dummyData.total_carbon,
+        restoration_potential:
+          foundData.restoration_potential > 0
+            ? foundData.restoration_potential
+            : dummyData.restoration_potential,
+        has_real_data: hasRealCarbonData, // Only true if all carbon data is real
+      };
+    }
+
+    console.warn(
+      `⚠️ No data found for ${regencyName}, ${provinceName} - using dummy data`
+    );
+
+    // Return full dummy data
+    return generateDummyData(regencyName, 12);
   };
 
   const handleResetView = () => {
