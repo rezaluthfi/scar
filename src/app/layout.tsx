@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GeoAI Carbon - Peta Restorasi Karbon Indonesia",
+  title:
+    "SCAR (Sumatra Carbon Assessment & Restoration) - Peta Restorasi Karbon Indonesia",
   description:
     "Platform interaktif untuk analisis dan visualisasi potensi restorasi karbon (green & blue carbon) di Indonesia. ASEAN Geospatial Challenge 2026.",
   keywords: [
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     "mangrove",
     "forest restoration",
   ],
-  authors: [{ name: "GeoAI Carbon Team" }],
+  authors: [{ name: "SCAR Team" }],
   icons: {
     icon: [
       { url: "/icon", type: "image/png", sizes: "32x32" },
@@ -36,7 +37,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "GeoAI Carbon - Peta Restorasi Karbon Indonesia",
+    title:
+      "SCAR (Sumatra Carbon Assessment & Restoration) - Peta Restorasi Karbon Indonesia",
     description:
       "Platform interaktif untuk analisis potensi restorasi karbon di Indonesia",
     type: "website",

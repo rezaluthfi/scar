@@ -11,43 +11,41 @@ type Language = "en" | "id";
 
 const content = {
   en: {
-    title: "GeoAI Carbon",
-    subtitle: "Sumatera Carbon Stock Analysis & Restoration Platform",
+    title: "SCAR (Sumatra Carbon Assessment & Restoration)",
+    subtitle:
+      "Carbon Stock Modeling & Restoration Potential Recommendations Platform for Sumatra",
     tagline: "Empowering Climate Action through Data-Driven Insights",
     description:
-      "A comprehensive geospatial intelligence platform that combines advanced AI technology with verified environmental data to support carbon sequestration initiatives, forest restoration planning, and climate change mitigation efforts across Sumatera's diverse ecosystems.",
+      "SCAR is a geospatial intelligence platform that integrates Artificial Intelligence (AI) with multi-source geospatial data to model green and blue carbon stocks, predict restoration potential, and optimize tree-species selection at the regency level across Sumatra.",
     mission: {
       title: "Our Mission",
-      text: "To provide accurate, accessible, and actionable carbon stock data that enables governments, organizations, and communities to make informed decisions for sustainable forest management and climate resilience.",
+      text: "To be the leading geospatial platform that facilitates increased restoration potential and climate adaptation capabilities through open, accessible AI-based carbon stock modeling.",
     },
+    featuresTitle: "Our Features",
     features: [
       {
-        title: "Interactive Mapping",
-        desc: "Navigate through detailed carbon distribution maps covering 154 regencies across 10 Sumatera provinces with multi-layer visualization and zoom controls",
+        title: "Interactive Map",
+        desc: "Navigate visual maps of carbon distribution (green & blue carbon) across Sumatra provinces with zoom controls and detailed data layers.",
       },
       {
         title: "AI Chatbot Assistant",
-        desc: "Get instant answers about carbon data, platform features, and environmental insights through our intelligent chatbot powered by advanced AI",
+        desc: "Provides instant, data-driven answers and basic insights about the site via an AI-powered chatbot.",
+      },
+      {
+        title: "Carbon Stock Data",
+        desc: "Contains estimated totals of stored carbon distribution used as primary inputs for spatial analysis and AI modeling.",
       },
       {
         title: "Tree Recommendations",
-        desc: "Get AI-powered native species recommendations optimized for each regency's unique environmental conditions based on carbon stock data",
+        desc: "Delivers AI-optimized species recommendations based on environmental conditions and carbon stock data for each location.",
       },
       {
-        title: "Statistics Panel",
-        desc: "View statistics with detailed carbon stock data, population demographics, and environmental metrics from BPS and official agencies",
-      },
-      {
-        title: "Heatmap Visualization",
-        desc: "Explore green carbon (forests) and blue carbon (mangroves, peatlands) distribution with interactive color-coded heatmap layers",
-      },
-      {
-        title: "Carbon Stock Analysis",
-        desc: "Comprehensive analysis of total carbon stock across provinces and regencies with color-coded visualization from low (red) to high (green) levels",
+        title: "Statistics data",
+        desc: "Shows in-depth data statistics about carbon stocks, demographics, and environmental metrics to support analysis.",
       },
       {
         title: "Export Map Image",
-        desc: "Download high-quality PNG images of the current map view with all active layers for presentations and reports",
+        desc: "Users can download high-quality PNG images of the map view including all active layers.",
       },
     ],
     stats: [
@@ -58,9 +56,9 @@ const content = {
     about: {
       title: "About This Platform",
       paragraphs: [
-        "GeoAI Carbon is an advanced geospatial intelligence platform designed to support Indonesia's climate action commitments and sustainable development goals. By leveraging cutting-edge AI technology and comprehensive environmental datasets, we provide actionable insights for carbon stock management and forest restoration.",
-        "Our platform integrates multi-source data including satellite imagery, ground-based measurements, and official government statistics to deliver accurate carbon stock assessments. We focus on both green carbon (terrestrial forests) and blue carbon (coastal and wetland ecosystems) across Sumatera's diverse landscapes.",
-        "Built with transparency and scientific rigor, all our data sources are verified and traceable to official agencies including BPS (Statistics Indonesia), Ministry of Home Affairs, and environmental monitoring institutions.",
+        "SCAR (Sumatra Carbon Assessment & Restoration) is a geospatial intelligence platform developed to support climate action implementation and to contribute toward the Sustainable Development Goals (SDGs).",
+        "SCAR leverages Artificial Intelligence (AI) and a comprehensive collection of geospatial datasets to provide actionable insights for carbon stock management and forest restoration planning.",
+        "SCAR integrates multi-source data to produce accurate Carbon Stock assessments, focusing on green carbon (terrestrial forests) and blue carbon (coastal and wetland ecosystems) across Sumatra's diverse landscapes.",
       ],
     },
     cta: "Explore the Map",
@@ -70,7 +68,7 @@ const content = {
     languageLabel: "Language",
     footer: {
       about: {
-        title: "GeoAI Carbon",
+        title: "SCAR (Sumatra Carbon Assessment & Restoration)",
         text: "Advanced geospatial platform for carbon stock analysis and forest restoration planning across Sumatera.",
       },
       quickLinks: {
@@ -92,52 +90,52 @@ const content = {
       },
       contact: {
         title: "Contact",
-        email: "info@geoaicarbon.id",
-        location: "Indonesia",
+        email: "scar.id@gmail.com",
+        location:
+          "Bulaksumur, Caturtunggal, Depok, Sleman Regency, Special Region of Yogyakarta 55281",
       },
-      copyright: "© 2025 GeoAI Carbon. All rights reserved.",
+      copyright:
+        "© 2025 SCAR (Sumatra Carbon Assessment & Restoration). All rights reserved.",
       disclaimer:
         "This platform is provided for research and planning purposes. Data accuracy is continuously validated against official sources.",
     },
   },
   id: {
-    title: "GeoAI Carbon",
-    subtitle: "Platform Analisis Stok Karbon & Restorasi Sumatera",
+    title: "SCAR (Sumatra Carbon Assessment & Restoration)",
+    subtitle:
+      "Platform Pemodelan Stok Karbon & Rekomendasi Potensi Restorasi Pulau Sumatera",
     tagline: "Memberdayakan Aksi Iklim melalui Wawasan Berbasis Data",
     description:
-      "Platform kecerdasan geospasial komprehensif yang menggabungkan teknologi AI canggih dengan data lingkungan terverifikasi untuk mendukung inisiatif penyerapan karbon, perencanaan restorasi hutan, dan upaya mitigasi perubahan iklim di ekosistem Sumatera yang beragam.",
+      "Platform kecerdasan geospasial yang mengintegrasikan model Artificial Intelligence (AI) dengan data geospasial untuk Pemodelan Stok Karbon (Green & Blue), prediksi potensi restorasi, dan optimalisasi pemilihan spesies pohon di tingkat kabupaten guna mitigasi perubahan iklim di Sumatera.",
     mission: {
       title: "Misi Kami",
-      text: "Menyediakan data stok karbon yang akurat, mudah diakses, dan dapat ditindaklanjuti yang memungkinkan pemerintah, organisasi, dan masyarakat membuat keputusan tepat untuk pengelolaan hutan berkelanjutan dan ketahanan iklim.",
+      text: "Menjadi platform geospasial terkemuka yang memfasilitasi peningkatan kapabilitas potensi Restorasi dan Adaptasi Iklim melalui Pemodelan Cadangan Karbon berbasis Kecerdasan Buatan (AI) yang terbuka dan mudah diakses.",
     },
+    featuresTitle: "Fitur Kami",
     features: [
       {
-        title: "Pemetaan Interaktif",
-        desc: "Navigasi melalui peta distribusi karbon detail mencakup 154 kabupaten/kota di 10 provinsi Sumatera dengan visualisasi multi-layer dan kontrol zoom",
+        title: "Interactive Map",
+        desc: "Menavigasi visual peta distribusi karbon (blue and green carbon) di seluruh provinsi di Pulau Sumatera dengan kontrol zoom dan lapisan layer data terperinci.",
       },
       {
-        title: "Asisten Chatbot AI",
-        desc: "Dapatkan jawaban instan tentang data karbon, fitur platform, dan wawasan lingkungan melalui chatbot cerdas kami yang didukung AI canggih",
+        title: "AI Chatbot Assistant",
+        desc: "Menyediakan jawaban instan dan dasar wawasan terkait website berbasis data melalui chatbot yang didukung teknologi AI.",
       },
       {
-        title: "Rekomendasi Pohon",
-        desc: "Dapatkan rekomendasi spesies asli berbasis AI yang dioptimalkan untuk kondisi lingkungan unik setiap kabupaten berdasarkan data stok karbon",
+        title: "Carbon Stock Data",
+        desc: "Berisi total estimasi distribusi cadangan karbon yang tersimpan dan digunakan sebagai input utama untuk analisis spasial dan pemodelan AI.",
       },
       {
-        title: "Panel Statistik",
-        desc: "Lihat statistik dengan data stok karbon detail, demografi populasi, dan metrik lingkungan dari BPS dan instansi resmi",
+        title: "Tree Recommendations",
+        desc: "Memberikan rekomendasi spesies atau jenis pohon yang dioptimalkan oleh AI berdasarkan kondisi lingkungan dan data stok karbon di suatu lokasi.",
       },
       {
-        title: "Visualisasi Heatmap",
-        desc: "Jelajahi distribusi karbon hijau (hutan) dan karbon biru (mangrove, lahan gambut) dengan layer heatmap interaktif berkode warna",
+        title: "Statistics data",
+        desc: "Menampilkan statistik data mendalam tentang data stok karbon, demografi, dan metrik lingkungan untuk mendukung analisis.",
       },
       {
-        title: "Analisis Stok Karbon",
-        desc: "Analisis komprehensif total stok karbon di provinsi dan kabupaten dengan visualisasi berkode warna dari rendah (merah) ke tinggi (hijau)",
-      },
-      {
-        title: "Ekspor Gambar Peta",
-        desc: "Unduh gambar PNG berkualitas tinggi dari tampilan peta saat ini dengan semua layer aktif untuk presentasi dan laporan",
+        title: "Export Map Image",
+        desc: "Pengguna dapat mengunduh gambar peta PNG berkualitas tinggi dari tampilan peta, termasuk semua lapisan yang aktif.",
       },
     ],
     stats: [
@@ -148,9 +146,9 @@ const content = {
     about: {
       title: "Tentang Platform Ini",
       paragraphs: [
-        "GeoAI Carbon adalah platform kecerdasan geospasial canggih yang dirancang untuk mendukung komitmen aksi iklim Indonesia dan tujuan pembangunan berkelanjutan. Dengan memanfaatkan teknologi AI terkini dan dataset lingkungan komprehensif, kami menyediakan wawasan yang dapat ditindaklanjuti untuk pengelolaan stok karbon dan restorasi hutan.",
-        "Platform kami mengintegrasikan data multi-sumber termasuk citra satelit, pengukuran berbasis lapangan, dan statistik resmi pemerintah untuk memberikan penilaian stok karbon yang akurat. Kami fokus pada karbon hijau (hutan terestrial) dan karbon biru (ekosistem pesisir dan lahan basah) di seluruh lanskap Sumatera yang beragam.",
-        "Dibangun dengan transparansi dan ketelitian ilmiah, semua sumber data kami terverifikasi dan dapat ditelusuri ke instansi resmi termasuk BPS (Badan Pusat Statistik), Kementerian Dalam Negeri, dan lembaga pemantauan lingkungan.",
+        "SCAR (Sumatra Carbon Assessment & Restoration) merupakan platform kecerdasan geospasial yang dikembangkan untuk mendukung implementasi aksi iklim dan mencapai point Sustainable Development Goals (SDGs).",
+        "SCAR memanfaatkan teknologi Kecerdasan Buatan (AI) dan himpunan data geospasial yang komprehensif untuk menyediakan wawasan yang dapat ditindaklanjuti (actionable insights) dalam pengelolaan stok karbon dan restorasi hutan.",
+        "SCAR mengintegrasikan data multi source guna menghasilkan penilaian Cadangan Karbon yang akurat. SCAR berfokus pada Karbon Hijau (hutan darat) dan Karbon Biru (ekosistem pesisir dan lahan basah) di seluruh keragaman bentang alam Pulau Sumatera.",
       ],
     },
     cta: "Jelajahi Peta",
@@ -160,7 +158,7 @@ const content = {
     languageLabel: "Bahasa",
     footer: {
       about: {
-        title: "GeoAI Carbon",
+        title: "SCAR (Sumatra Carbon Assessment & Restoration)",
         text: "Platform geospasial canggih untuk analisis stok karbon dan perencanaan restorasi hutan di seluruh Sumatera.",
       },
       quickLinks: {
@@ -169,7 +167,6 @@ const content = {
           { text: "Peta Interaktif", href: "#map" },
           { text: "Sumber Data", href: "#sources" },
           { text: "Metodologi", href: "#methodology" },
-          { text: "Dokumentasi API", href: "#api" },
         ],
       },
       dataSources: {
@@ -183,10 +180,12 @@ const content = {
       },
       contact: {
         title: "Kontak",
-        email: "info@geoaicarbon.id",
-        location: "Indonesia",
+        email: "scar.id@gmail.com",
+        location:
+          "Bulaksumur, Caturtunggal, Depok, Kab. Sleman, Daerah Istimewa Yogyakarta 55281",
       },
-      copyright: "© 2024 GeoAI Carbon. Hak cipta dilindungi.",
+      copyright:
+        "© 2025 SCAR (Sumatra Carbon Assessment & Restoration). Hak cipta dilindungi.",
       disclaimer:
         "Platform ini disediakan untuk tujuan penelitian dan perencanaan. Akurasi data terus divalidasi terhadap sumber resmi.",
     },
@@ -328,16 +327,20 @@ const LandingPage: React.FC = () => {
   };
 
   const getFeatureIcon = (index: number) => {
+    // Order should match currentContent.features:
+    // 0: Interactive Map, 1: AI Chatbot Assistant, 2: Carbon Stock Data,
+    // 3: Tree Recommendations, 4: Statistics data, 5: Export Map Image
     const iconList = [
       icons.map,
       icons.chatbot,
+      icons.carbon,
       icons.tree,
       icons.analytics,
-      icons.heatmap,
-      icons.carbon,
       icons.download,
     ];
-    return iconList[index];
+
+    // Fallback to map icon if index out of range
+    return iconList[index] ?? icons.map;
   };
 
   // Scroll animation wrapper component
@@ -687,6 +690,11 @@ const LandingPage: React.FC = () => {
           {/* Features Grid */}
           <ScrollReveal delay={0.2}>
             <div className="mb-16">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
+                  {currentContent.featuresTitle}
+                </h2>
+              </div>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {currentContent.features.map((feature, index) => (
                   <motion.div

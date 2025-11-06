@@ -29,9 +29,9 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   const steps: TourStep[] = [
     {
       target: "body",
-      title: "Selamat Datang di GeoAI Carbon!",
+      title: "Selamat Datang di SCAR!",
       description:
-        "Platform analisis restorasi karbon Indonesia yang menampilkan data temporal 2021-2025 untuk 518 kabupaten. Mari kita mulai tur interaktif singkat untuk membantu Anda menjelajahi fitur-fitur yang tersedia.",
+        "Platform analisis restorasi karbon yang menampilkan data temporal 2021-2025 untuk kabupaten/kota. Mari kita mulai tur interaktif singkat untuk membantu Anda menjelajahi fitur-fitur yang tersedia.",
       position: "bottom",
       action: "Klik 'Lanjut' untuk memulai tur interaktif",
     },
@@ -103,7 +103,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       target: ".map-container",
       title: "Tutorial Selesai! 🎉",
       description:
-        "Anda sudah menguasai semua fitur utama GeoAI Carbon! Sekarang Anda bisa: (1) Pilih provinsi untuk analisis detail, (2) Lihat data temporal nasional, (3) Ekspor data & peta, (4) Coba fitur Potensi Restorasi 2025. Selamat menganalisis!",
+        "Anda sudah menguasai semua fitur utama SCAR! Sekarang Anda bisa: (1) Pilih provinsi untuk analisis detail, (2) Lihat data temporal nasional, (3) Ekspor data & peta, (4) Coba fitur Potensi Restorasi 2025. Selamat menganalisis!",
       position: "left",
       action: "Klik 'Selesai' untuk mulai menggunakan aplikasi",
       highlightPulse: false,

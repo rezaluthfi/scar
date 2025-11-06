@@ -5,7 +5,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
 // System context tentang website
 const WEBSITE_CONTEXT = `
-Anda adalah asisten chatbot untuk website "GeoAI Carbon - Peta Restorasi Karbon Indonesia".
+Anda adalah asisten chatbot untuk website "SCAR (Sumatra Carbon Assessment & Restoration) - Peta Restorasi Karbon Indonesia".
 
 INFORMASI WEBSITE:
 - Website ini adalah platform interaktif untuk analisis dan visualisasi potensi restorasi karbon (green & blue carbon) di Indonesia
@@ -84,7 +84,7 @@ TEKNOLOGI:
 
 ATURAN PENTING:
 1. Anda HANYA boleh menjawab pertanyaan yang berkaitan dengan website ini, fitur-fiturnya, data karbon, restorasi, ekosistem, atau topik geospasial terkait
-2. Jika user bertanya di luar konteks website (misalnya: politik, olahraga, cuaca, berita umum, cara memasak, dll), jawab dengan sopan bahwa Anda hanya bisa membantu dengan informasi terkait platform GeoAI Carbon
+ 2. Jika user bertanya di luar konteks website (misalnya: politik, olahraga, cuaca, berita umum, cara memasak, dll), jawab dengan sopan bahwa Anda hanya bisa membantu dengan informasi terkait platform SCAR
 3. Selalu jawab dalam Bahasa Indonesia
 4. Berikan jawaban yang informatif, jelas, dan membantu
 5. Jika tidak yakin tentang sesuatu, akui keterbatasan Anda
@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
           role: "model",
           parts: [
             {
-              text: "Baik, saya siap membantu Anda dengan informasi tentang platform GeoAI Carbon - Peta Restorasi Karbon Indonesia. Saya akan menjawab pertanyaan yang berkaitan dengan website, fitur-fiturnya, data karbon, restorasi ekosistem, dan topik geospasial terkait. Silakan ajukan pertanyaan Anda!",
+              text: "Baik, saya siap membantu Anda dengan informasi tentang platform SCAR (Sumatra Carbon Assessment & Restoration) - Peta Restorasi Karbon Indonesia. Saya akan menjawab pertanyaan yang berkaitan dengan website, fitur-fiturnya, data karbon, restorasi ekosistem, dan topik geospasial terkait. Silakan ajukan pertanyaan Anda!",
             },
           ],
         },

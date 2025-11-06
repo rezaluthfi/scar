@@ -342,9 +342,7 @@ const MapComponent = () => {
   // Check if user has seen the tutorial before - only show after map is ready
   useEffect(() => {
     if (mapReady) {
-      const hasSeenTutorial = localStorage.getItem(
-        "geoai-carbon-tutorial-seen"
-      );
+      const hasSeenTutorial = localStorage.getItem("scar-tutorial-seen");
       if (!hasSeenTutorial) {
         // Add slight delay to ensure all UI elements are rendered
         setTimeout(() => {
@@ -355,7 +353,7 @@ const MapComponent = () => {
   }, [mapReady]);
 
   const handleTutorialComplete = () => {
-    localStorage.setItem("geoai-carbon-tutorial-seen", "true");
+    localStorage.setItem("scar-tutorial-seen", "true");
     setShowTutorial(false);
   };
 
@@ -2458,7 +2456,7 @@ const MapComponent = () => {
               </div>
               <div>
                 <h3 className="font-bold text-2xl text-gray-800 leading-tight">
-                  GeoAI Carbon
+                  SCAR
                 </h3>
                 <p className="text-xs text-gray-500 font-medium">
                   Restoration Map
@@ -4798,7 +4796,7 @@ const MapComponent = () => {
                       <button
                         onClick={() =>
                           window.open(
-                            "https://github.com/rezaluthfi/geoai-carbon",
+                            "https://github.com/rezaluthfi/scar",
                             "_blank"
                           )
                         }

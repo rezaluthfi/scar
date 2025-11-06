@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="./public/icon.svg" alt="GeoAI Carbon Logo" width="200"/>
+  <img src="./public/icon.svg" alt="SCAR Logo" width="200"/>
   
-  # GeoAI System for Optimized Blue & Green Carbon Restoration
+  # SCAR — System for Optimized Blue & Green Carbon Restoration
   
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
   [![Next.js Version](https://img.shields.io/badge/Next.js-15.1-black.svg)](https://nextjs.org)
@@ -67,7 +67,7 @@ A web-based platform for analyzing carbon restoration potential across Indonesia
 This project follows modern **Next.js App Router** architecture with a component-based structure, ensuring maintainable, scalable, and performant code.
 
 ```
-geoai-carbon/
+scar/
 ├── public/                     # Static assets and data files
 │   └── data/                   # GeoJSON and JSON data files
 │       ├── indonesia_provinces_enriched.geojson
@@ -148,8 +148,8 @@ geoai-carbon/
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/rezaluthfi/geoai-carbon.git
-cd geoai-carbon
+git clone https://github.com/rezaluthfi/scar.git
+cd scar
 ```
 
 ### 2. Install Dependencies
@@ -354,7 +354,7 @@ Distributed under the MIT License. See `LICENSE` file for more information.
 - **Developer**: Reza Luthfi Akbar
 - **Email**: hello.rezaluthfi@gmail.com
 - **GitHub**: [@rezaluthfi](https://github.com/rezaluthfi)
-- **Issues**: [GitHub Issues](https://github.com/rezaluthfi/geoai-carbon/issues)
+- **Issues**: [GitHub Issues](https://github.com/rezaluthfi/scar/issues)
 
 ## 🙏 Acknowledgments
 

@@ -25,7 +25,7 @@ const Chatbot: React.FC = () => {
       {
         role: "assistant",
         content:
-          "Halo! 👋 Saya asisten virtual GeoAI Carbon. Saya siap membantu menjawab pertanyaan Anda tentang platform ini, fitur-fiturnya, data karbon, dan restorasi ekosistem. Ada yang bisa saya bantu?",
+          "Halo! 👋 Saya asisten virtual SCAR. Saya siap membantu menjawab pertanyaan Anda tentang platform ini, fitur-fiturnya, data karbon, dan restorasi ekosistem. Ada yang bisa saya bantu?",
         timestamp: new Date(),
       },
     ]);
@@ -182,7 +182,7 @@ const Chatbot: React.FC = () => {
                 </svg>
               </div>
               <div>
-                <h3 className="font-semibold text-lg">GeoAI Assistant</h3>
+                <h3 className="font-semibold text-lg">SCAR Assistant</h3>
                 <p className="text-xs text-white/80">Siap membantu Anda</p>
               </div>
             </div>
