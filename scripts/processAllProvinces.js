@@ -34,7 +34,7 @@ function processKMZ(provinceKey, provinceData, type) {
   console.log(`📦 Processing ${path.basename(source)}...`);
 
   try {
-    const kmzPath = path.join(process.cwd(), source);
+    const kmzPath = path.join(__dirname, "..", source);
 
     if (!fs.existsSync(kmzPath)) {
       console.log(`❌ File not found: ${source}`);
@@ -42,7 +42,7 @@ function processKMZ(provinceKey, provinceData, type) {
     }
 
     // Create directories if not exist
-    const tilesDir = path.join(process.cwd(), destTiles);
+    const tilesDir = path.join(__dirname, "..", destTiles);
     if (!fs.existsSync(tilesDir)) {
       fs.mkdirSync(tilesDir, { recursive: true });
     }
@@ -104,7 +104,7 @@ function processKMZ(provinceKey, provinceData, type) {
     };
 
     // Save GeoJSON
-    const geoJsonPath = path.join(process.cwd(), destGeoJSON);
+    const geoJsonPath = path.join(__dirname, "..", destGeoJSON);
     const geoJsonDir = path.dirname(geoJsonPath);
     if (!fs.existsSync(geoJsonDir)) {
       fs.mkdirSync(geoJsonDir, { recursive: true });
@@ -186,7 +186,8 @@ Object.keys(provinceMapping).forEach((provinceKey) => {
 });
 
 const statsPath = path.join(
-  process.cwd(),
+  __dirname,
+  "..",
   "public/data/provinces/carbon_stats.json"
 );
 fs.writeFileSync(statsPath, JSON.stringify(carbonStats, null, 2));

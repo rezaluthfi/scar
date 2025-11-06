@@ -32,8 +32,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_0",
-        "image": "TCS_Green_Jambi_2024_Clip_0_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_0.png"
       },
       "bbox": [
         101.1283820989256,
@@ -74,8 +74,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_1",
-        "image": "TCS_Green_Jambi_2024_Clip_0_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_1.png"
       },
       "bbox": [
         101.1283820989256,
@@ -116,8 +116,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_2",
-        "image": "TCS_Green_Jambi_2024_Clip_0_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_2.png"
       },
       "bbox": [
         101.1283820989256,
@@ -158,8 +158,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_3",
-        "image": "TCS_Green_Jambi_2024_Clip_0_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_3.png"
       },
       "bbox": [
         101.1283820989256,
@@ -200,8 +200,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_4",
-        "image": "TCS_Green_Jambi_2024_Clip_0_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_4.png"
       },
       "bbox": [
         101.1283820989256,
@@ -242,8 +242,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_5",
-        "image": "TCS_Green_Jambi_2024_Clip_0_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_5.png"
       },
       "bbox": [
         101.1283820989256,
@@ -284,8 +284,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_6",
-        "image": "TCS_Green_Jambi_2024_Clip_0_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_6.png"
       },
       "bbox": [
         101.1283820989256,
@@ -326,8 +326,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_0_7",
-        "image": "TCS_Green_Jambi_2024_Clip_0_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_0_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_0_7.png"
       },
       "bbox": [
         101.1283820989256,
@@ -368,8 +368,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_0",
-        "image": "TCS_Green_Jambi_2024_Clip_1_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_0.png"
       },
       "bbox": [
         101.4043445542071,
@@ -410,8 +410,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_1",
-        "image": "TCS_Green_Jambi_2024_Clip_1_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_1.png"
       },
       "bbox": [
         101.4043445542071,
@@ -452,8 +452,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_2",
-        "image": "TCS_Green_Jambi_2024_Clip_1_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_2.png"
       },
       "bbox": [
         101.4043445542071,
@@ -494,8 +494,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_3",
-        "image": "TCS_Green_Jambi_2024_Clip_1_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_3.png"
       },
       "bbox": [
         101.4043445542071,
@@ -536,8 +536,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_4",
-        "image": "TCS_Green_Jambi_2024_Clip_1_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_4.png"
       },
       "bbox": [
         101.4043445542071,
@@ -578,8 +578,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_5",
-        "image": "TCS_Green_Jambi_2024_Clip_1_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_5.png"
       },
       "bbox": [
         101.4043445542071,
@@ -620,8 +620,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_6",
-        "image": "TCS_Green_Jambi_2024_Clip_1_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_6.png"
       },
       "bbox": [
         101.4043445542071,
@@ -662,8 +662,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_1_7",
-        "image": "TCS_Green_Jambi_2024_Clip_1_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_1_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_1_7.png"
       },
       "bbox": [
         101.4043445542071,
@@ -704,8 +704,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_0",
-        "image": "TCS_Green_Jambi_2024_Clip_2_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_0.png"
       },
       "bbox": [
         101.6803070094886,
@@ -746,8 +746,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_1",
-        "image": "TCS_Green_Jambi_2024_Clip_2_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_1.png"
       },
       "bbox": [
         101.6803070094886,
@@ -788,8 +788,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_2",
-        "image": "TCS_Green_Jambi_2024_Clip_2_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_2.png"
       },
       "bbox": [
         101.6803070094886,
@@ -830,8 +830,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_3",
-        "image": "TCS_Green_Jambi_2024_Clip_2_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_3.png"
       },
       "bbox": [
         101.6803070094886,
@@ -872,8 +872,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_4",
-        "image": "TCS_Green_Jambi_2024_Clip_2_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_4.png"
       },
       "bbox": [
         101.6803070094886,
@@ -914,8 +914,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_5",
-        "image": "TCS_Green_Jambi_2024_Clip_2_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_5.png"
       },
       "bbox": [
         101.6803070094886,
@@ -956,8 +956,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_6",
-        "image": "TCS_Green_Jambi_2024_Clip_2_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_6.png"
       },
       "bbox": [
         101.6803070094886,
@@ -998,8 +998,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_2_7",
-        "image": "TCS_Green_Jambi_2024_Clip_2_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_2_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_2_7.png"
       },
       "bbox": [
         101.6803070094886,
@@ -1040,8 +1040,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_0",
-        "image": "TCS_Green_Jambi_2024_Clip_3_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_0.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1082,8 +1082,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_1",
-        "image": "TCS_Green_Jambi_2024_Clip_3_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_1.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1124,8 +1124,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_2",
-        "image": "TCS_Green_Jambi_2024_Clip_3_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_2.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1166,8 +1166,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_3",
-        "image": "TCS_Green_Jambi_2024_Clip_3_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_3.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1208,8 +1208,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_4",
-        "image": "TCS_Green_Jambi_2024_Clip_3_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_4.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1250,8 +1250,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_5",
-        "image": "TCS_Green_Jambi_2024_Clip_3_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_5.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1292,8 +1292,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_6",
-        "image": "TCS_Green_Jambi_2024_Clip_3_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_6.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1334,8 +1334,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_3_7",
-        "image": "TCS_Green_Jambi_2024_Clip_3_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_3_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_3_7.png"
       },
       "bbox": [
         101.9562694647702,
@@ -1376,8 +1376,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_0",
-        "image": "TCS_Green_Jambi_2024_Clip_4_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_0.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1418,8 +1418,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_1",
-        "image": "TCS_Green_Jambi_2024_Clip_4_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_1.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1460,8 +1460,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_2",
-        "image": "TCS_Green_Jambi_2024_Clip_4_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_2.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1502,8 +1502,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_3",
-        "image": "TCS_Green_Jambi_2024_Clip_4_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_3.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1544,8 +1544,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_4",
-        "image": "TCS_Green_Jambi_2024_Clip_4_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_4.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1586,8 +1586,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_5",
-        "image": "TCS_Green_Jambi_2024_Clip_4_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_5.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1628,8 +1628,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_6",
-        "image": "TCS_Green_Jambi_2024_Clip_4_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_6.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1670,8 +1670,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_4_7",
-        "image": "TCS_Green_Jambi_2024_Clip_4_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_4_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_4_7.png"
       },
       "bbox": [
         102.2322319200517,
@@ -1712,8 +1712,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_0",
-        "image": "TCS_Green_Jambi_2024_Clip_5_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_0.png"
       },
       "bbox": [
         102.5081943753332,
@@ -1754,8 +1754,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_1",
-        "image": "TCS_Green_Jambi_2024_Clip_5_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_1.png"
       },
       "bbox": [
         102.5081943753332,
@@ -1796,8 +1796,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_2",
-        "image": "TCS_Green_Jambi_2024_Clip_5_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_2.png"
       },
       "bbox": [
         102.5081943753332,
@@ -1838,8 +1838,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_3",
-        "image": "TCS_Green_Jambi_2024_Clip_5_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_3.png"
       },
       "bbox": [
         102.5081943753332,
@@ -1880,8 +1880,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_4",
-        "image": "TCS_Green_Jambi_2024_Clip_5_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_4.png"
       },
       "bbox": [
         102.5081943753332,
@@ -1922,8 +1922,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_5",
-        "image": "TCS_Green_Jambi_2024_Clip_5_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_5.png"
       },
       "bbox": [
         102.5081943753332,
@@ -1964,8 +1964,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_6",
-        "image": "TCS_Green_Jambi_2024_Clip_5_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_6.png"
       },
       "bbox": [
         102.5081943753332,
@@ -2006,8 +2006,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_5_7",
-        "image": "TCS_Green_Jambi_2024_Clip_5_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_5_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_5_7.png"
       },
       "bbox": [
         102.5081943753332,
@@ -2048,8 +2048,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_0",
-        "image": "TCS_Green_Jambi_2024_Clip_6_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_0.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2090,8 +2090,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_1",
-        "image": "TCS_Green_Jambi_2024_Clip_6_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_1.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2132,8 +2132,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_2",
-        "image": "TCS_Green_Jambi_2024_Clip_6_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_2.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2174,8 +2174,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_3",
-        "image": "TCS_Green_Jambi_2024_Clip_6_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_3.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2216,8 +2216,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_4",
-        "image": "TCS_Green_Jambi_2024_Clip_6_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_4.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2258,8 +2258,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_5",
-        "image": "TCS_Green_Jambi_2024_Clip_6_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_5.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2300,8 +2300,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_6",
-        "image": "TCS_Green_Jambi_2024_Clip_6_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_6.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2342,8 +2342,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_6_7",
-        "image": "TCS_Green_Jambi_2024_Clip_6_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_6_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_6_7.png"
       },
       "bbox": [
         102.7841568306147,
@@ -2384,8 +2384,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_0",
-        "image": "TCS_Green_Jambi_2024_Clip_7_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_0.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2426,8 +2426,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_1",
-        "image": "TCS_Green_Jambi_2024_Clip_7_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_1.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2468,8 +2468,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_2",
-        "image": "TCS_Green_Jambi_2024_Clip_7_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_2.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2510,8 +2510,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_3",
-        "image": "TCS_Green_Jambi_2024_Clip_7_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_3.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2552,8 +2552,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_4",
-        "image": "TCS_Green_Jambi_2024_Clip_7_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_4.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2594,8 +2594,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_5",
-        "image": "TCS_Green_Jambi_2024_Clip_7_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_5.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2636,8 +2636,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_6",
-        "image": "TCS_Green_Jambi_2024_Clip_7_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_6.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2678,8 +2678,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_7_7",
-        "image": "TCS_Green_Jambi_2024_Clip_7_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_7_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_7_7.png"
       },
       "bbox": [
         103.0601192858962,
@@ -2720,8 +2720,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_0",
-        "image": "TCS_Green_Jambi_2024_Clip_8_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_0.png"
       },
       "bbox": [
         103.3360817411777,
@@ -2762,8 +2762,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_1",
-        "image": "TCS_Green_Jambi_2024_Clip_8_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_1.png"
       },
       "bbox": [
         103.3360817411777,
@@ -2804,8 +2804,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_2",
-        "image": "TCS_Green_Jambi_2024_Clip_8_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_2.png"
       },
       "bbox": [
         103.3360817411777,
@@ -2846,8 +2846,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_3",
-        "image": "TCS_Green_Jambi_2024_Clip_8_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_3.png"
       },
       "bbox": [
         103.3360817411777,
@@ -2888,8 +2888,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_4",
-        "image": "TCS_Green_Jambi_2024_Clip_8_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_4.png"
       },
       "bbox": [
         103.3360817411777,
@@ -2930,8 +2930,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_5",
-        "image": "TCS_Green_Jambi_2024_Clip_8_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_5.png"
       },
       "bbox": [
         103.3360817411777,
@@ -2972,8 +2972,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_6",
-        "image": "TCS_Green_Jambi_2024_Clip_8_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_6.png"
       },
       "bbox": [
         103.3360817411777,
@@ -3014,8 +3014,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_8_7",
-        "image": "TCS_Green_Jambi_2024_Clip_8_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_8_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_8_7.png"
       },
       "bbox": [
         103.3360817411777,
@@ -3056,8 +3056,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_0",
-        "image": "TCS_Green_Jambi_2024_Clip_9_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_0.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3098,8 +3098,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_1",
-        "image": "TCS_Green_Jambi_2024_Clip_9_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_1.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3140,8 +3140,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_2",
-        "image": "TCS_Green_Jambi_2024_Clip_9_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_2.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3182,8 +3182,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_3",
-        "image": "TCS_Green_Jambi_2024_Clip_9_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_3.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3224,8 +3224,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_4",
-        "image": "TCS_Green_Jambi_2024_Clip_9_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_4.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3266,8 +3266,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_5",
-        "image": "TCS_Green_Jambi_2024_Clip_9_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_5.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3308,8 +3308,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_6",
-        "image": "TCS_Green_Jambi_2024_Clip_9_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_6.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3350,8 +3350,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_9_7",
-        "image": "TCS_Green_Jambi_2024_Clip_9_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_9_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_9_7.png"
       },
       "bbox": [
         103.6120441964593,
@@ -3392,8 +3392,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_0",
-        "image": "TCS_Green_Jambi_2024_Clip_10_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_0.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3434,8 +3434,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_1",
-        "image": "TCS_Green_Jambi_2024_Clip_10_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_1.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3476,8 +3476,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_2",
-        "image": "TCS_Green_Jambi_2024_Clip_10_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_2.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3518,8 +3518,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_3",
-        "image": "TCS_Green_Jambi_2024_Clip_10_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_3.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3560,8 +3560,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_4",
-        "image": "TCS_Green_Jambi_2024_Clip_10_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_4.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3602,8 +3602,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_5",
-        "image": "TCS_Green_Jambi_2024_Clip_10_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_5.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3644,8 +3644,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_6",
-        "image": "TCS_Green_Jambi_2024_Clip_10_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_6.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3686,8 +3686,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_10_7",
-        "image": "TCS_Green_Jambi_2024_Clip_10_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_10_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_10_7.png"
       },
       "bbox": [
         103.8880066517408,
@@ -3728,8 +3728,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_0",
-        "image": "TCS_Green_Jambi_2024_Clip_11_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_0.png"
       },
       "bbox": [
         104.1639691070223,
@@ -3770,8 +3770,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_1",
-        "image": "TCS_Green_Jambi_2024_Clip_11_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_1.png"
       },
       "bbox": [
         104.1639691070223,
@@ -3812,8 +3812,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_2",
-        "image": "TCS_Green_Jambi_2024_Clip_11_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_2.png"
       },
       "bbox": [
         104.1639691070223,
@@ -3854,8 +3854,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_3",
-        "image": "TCS_Green_Jambi_2024_Clip_11_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_3.png"
       },
       "bbox": [
         104.1639691070223,
@@ -3896,8 +3896,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_4",
-        "image": "TCS_Green_Jambi_2024_Clip_11_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_4.png"
       },
       "bbox": [
         104.1639691070223,
@@ -3938,8 +3938,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_5",
-        "image": "TCS_Green_Jambi_2024_Clip_11_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_5.png"
       },
       "bbox": [
         104.1639691070223,
@@ -3980,8 +3980,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_6",
-        "image": "TCS_Green_Jambi_2024_Clip_11_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_6.png"
       },
       "bbox": [
         104.1639691070223,
@@ -4022,8 +4022,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_11_7",
-        "image": "TCS_Green_Jambi_2024_Clip_11_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_11_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_11_7.png"
       },
       "bbox": [
         104.1639691070223,
@@ -4064,8 +4064,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_0",
-        "image": "TCS_Green_Jambi_2024_Clip_12_0.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_0",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_0.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4106,8 +4106,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_1",
-        "image": "TCS_Green_Jambi_2024_Clip_12_1.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_1",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_1.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4148,8 +4148,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_2",
-        "image": "TCS_Green_Jambi_2024_Clip_12_2.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_2",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_2.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4190,8 +4190,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_3",
-        "image": "TCS_Green_Jambi_2024_Clip_12_3.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_3",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_3.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4232,8 +4232,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_4",
-        "image": "TCS_Green_Jambi_2024_Clip_12_4.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_4",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_4.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4274,8 +4274,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_5",
-        "image": "TCS_Green_Jambi_2024_Clip_12_5.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_5",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_5.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4316,8 +4316,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_6",
-        "image": "TCS_Green_Jambi_2024_Clip_12_6.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_6",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_6.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4358,8 +4358,8 @@
       },
       "properties": {
         "@geometry-type": "groundoverlay",
-        "name": "TCS_Green_Jambi_2024_Clip_12_7",
-        "image": "TCS_Green_Jambi_2024_Clip_12_7.png"
+        "name": "TCS_Green_Jambi_2024_Clip1_12_7",
+        "image": "TCS_Green_Jambi_2024_Clip1_12_7.png"
       },
       "bbox": [
         104.4399315623038,
@@ -4374,6 +4374,6 @@
     "province": "Jambi",
     "type": "green",
     "source": "TCS_Green_Jambi_2024.kmz",
-    "processedAt": "2025-11-04T00:54:20.171Z"
+    "processedAt": "2025-11-06T08:05:30.615Z"
   }
 }

@@ -297,6 +297,9 @@ const MapComponent = () => {
     total: boolean;
   }>({ blue: false, green: false, total: false });
 
+  // Store loaded green carbon data for tree recommendations
+  const [loadedGreenCarbonData, setLoadedGreenCarbonData] = useState<any>(null);
+
   // Basemap state
   const [basemapStyle, setBasemapStyle] = useState<"streets" | "satellite">(
     "streets"
@@ -469,6 +472,8 @@ const MapComponent = () => {
         setProvinceOverlayData({
           [selectedProvince]: { blue, green, total },
         });
+        // Store green carbon data for tree recommendations
+        setLoadedGreenCarbonData(green);
         console.log(`✅ Overlay data loaded for ${selectedProvince}`);
         console.log(
           `   Blue: ${blue.features.length} tiles, Green: ${green.features.length} tiles, Total: ${total.features.length} tiles`
@@ -504,13 +509,41 @@ const MapComponent = () => {
 
     if (!features || features.length === 0) return;
 
-    // Priority 1: Check if clicked on another regency (allow switching between regencies)
+    // Priority 1: Check if clicked on heatmap for tree recommendations (highest priority)
+    const heatmapFeature = features.find(
+      (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
+    );
+
+    if (heatmapFeature && selectedRegency) {
+      if (isLoadingTrees) return;
+
+      try {
+        const treeIds = JSON.parse(heatmapFeature.properties?.trees || "[]");
+        const recommendedTrees = treeData.filter((tree) =>
+          treeIds.includes(tree.id)
+        );
+
+        if (recommendedTrees.length > 0) {
+          setPopupInfo({
+            longitude: event.lngLat.lng,
+            latitude: event.lngLat.lat,
+            trees: recommendedTrees,
+          });
+        } else {
+          setPopupInfo(null);
+        }
+      } catch (e) {
+        console.error("Failed to parse tree data:", e);
+        setPopupInfo(null);
+      }
+      return;
+    }
+
+    // Priority 2: Check if clicked on regency (allow switching between regencies or selecting new regency)
     const regencyFeature = features.find(
       (f) =>
         f.layer.id === "regency-fill-clickable" ||
-        f.layer.id === "regency-boundaries-line" ||
-        f.layer.id === "green-heatmap" ||
-        f.layer.id === "blue-heatmap"
+        f.layer.id === "regency-boundaries-line"
     );
 
     if (regencyFeature && selectedProvince) {
@@ -518,6 +551,9 @@ const MapComponent = () => {
       const regencyProvince = regencyFeature.properties?.WADMPR;
 
       if (regencyName) {
+        // Check if this is a different regency than currently selected
+        const isDifferentRegency = regencyName !== selectedRegency;
+
         // If clicking regency from different province, switch to that province first
         if (regencyProvince && regencyProvince !== selectedProvince) {
           console.log(
@@ -526,48 +562,66 @@ const MapComponent = () => {
           setSelectedProvince(regencyProvince);
         }
 
-        setSelectedRegency(regencyName);
-        setPopupInfo(null); // Close any open popup
+        // If clicking a different regency, update selection and close popup
+        if (isDifferentRegency) {
+          console.log(`📍 Selecting regency: ${regencyName}`);
+          setSelectedRegency(regencyName);
+          setPopupInfo(null); // Close any open popup
 
-        // Special handling for Agam - show restoration overlay
-        if (regencyName === "Agam") {
-          setShowAgamRestoration(true);
-        } else {
-          setShowAgamRestoration(false);
-        }
-
-        return;
-      }
-    }
-
-    // Priority 2: If regency is already selected, allow clicking heatmap for tree recommendations
-    if (selectedRegency && regencyFeature) {
-      const heatmapFeature = features.find(
-        (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
-      );
-
-      if (heatmapFeature) {
-        if (isLoadingTrees) return;
-
-        try {
-          const treeIds = JSON.parse(heatmapFeature.properties?.trees || "[]");
-          const recommendedTrees = treeData.filter((tree) =>
-            treeIds.includes(tree.id)
-          );
-
-          if (recommendedTrees.length > 0) {
-            setPopupInfo({
-              longitude: event.lngLat.lng,
-              latitude: event.lngLat.lat,
-              trees: recommendedTrees,
-            });
+          // Special handling for Agam - show restoration overlay
+          if (regencyName === "Agam") {
+            setShowAgamRestoration(true);
+            setActiveLayer("none"); // Don't show heatmap for Agam
           } else {
-            setPopupInfo(null);
+            setShowAgamRestoration(false);
+            // Let user manually select which layer to view
+            // setActiveLayer("green"); // Removed auto-activation
           }
-        } catch (e) {
-          console.error("Failed to parse tree data:", e);
-          setPopupInfo(null);
+
+          return;
         }
+
+        // If clicking the SAME regency (already selected), try to show tree recommendations
+        if (!isLoadingTrees) {
+          console.log(`🎯 Checking for tree recommendations in ${regencyName}`);
+
+          try {
+            // Get tree IDs from the regency feature properties
+            const treeIds = JSON.parse(
+              regencyFeature.properties?.trees || "[]"
+            );
+
+            if (treeIds.length > 0) {
+              const recommendedTrees = treeData.filter((tree) =>
+                treeIds.includes(tree.id)
+              );
+
+              if (recommendedTrees.length > 0) {
+                console.log(
+                  `✅ Found ${recommendedTrees.length} tree recommendations for ${regencyName}`
+                );
+                setPopupInfo({
+                  longitude: event.lngLat.lng,
+                  latitude: event.lngLat.lat,
+                  trees: recommendedTrees,
+                });
+                return;
+              } else {
+                console.log(
+                  `⚠️ Tree IDs found but trees not in database:`,
+                  treeIds
+                );
+              }
+            } else {
+              console.log(
+                `ℹ️ No tree recommendations available for ${regencyName}`
+              );
+            }
+          } catch (e) {
+            console.error("Failed to parse tree recommendations:", e);
+          }
+        }
+
         return;
       }
     }
@@ -587,6 +641,7 @@ const MapComponent = () => {
       setSelectedRegency(null); // Reset regency selection
       setShowAgamRestoration(false); // Hide Agam overlay when selecting province
       setShowRestorationLayer(false); // Hide restoration layer when zooming to province
+      setActiveLayer("none"); // Reset heatmap layer when going back to province level
 
       const geom = provinceFeature.geometry as
         | GeoJSON.Polygon
@@ -907,13 +962,19 @@ const MapComponent = () => {
           f.layer.id === "regency-fill-clickable" ||
           f.layer.id === "regency-boundaries-line"
       );
-      if (regencyFeature && selectedProvince && !selectedRegency) {
-        console.log(
-          "REGENCY HOVER DETECTED:",
-          regencyFeature.properties?.WADMKK
-        );
+      if (regencyFeature && selectedProvince) {
+        const regencyName = regencyFeature.properties?.WADMKK;
+
+        // Show pointer cursor for all regencies (both for selection and tree recommendations)
+        if (!selectedRegency || regencyName !== selectedRegency) {
+          // Hovering over different regency - show pointer for selection
+          console.log("REGENCY HOVER (selection):", regencyName);
+        } else {
+          // Hovering over same regency - show pointer for tree recommendations
+          console.log("REGENCY HOVER (tree recommendations):", regencyName);
+        }
+
         map.getCanvas().style.cursor = "pointer";
-        // Optionally highlight the regency boundary
         setHoveredProvinceId(null);
         return;
       }
@@ -1759,6 +1820,47 @@ const MapComponent = () => {
               </div>
             </div>
 
+            {/* Tree Recommendations Hint - for non-Agam regencies */}
+            {selectedRegency !== "Agam" && (
+              <div className="bg-gradient-to-r from-emerald-50 via-green-50 to-teal-50 p-4 rounded-xl border-2 border-green-200 shadow-sm animate-pulse-slow">
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-md">
+                    <svg
+                      className="w-5 h-5 text-white"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+                      />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-bold text-sm text-gray-800 mb-1.5">
+                      🌳 Rekomendasi Pohon Tersedia!
+                    </h4>
+                    <p className="text-xs text-gray-700 leading-relaxed mb-2">
+                      <span className="font-semibold text-green-700">
+                        Klik di area peta
+                      </span>{" "}
+                      untuk melihat rekomendasi jenis pohon yang cocok untuk
+                      restorasi di lokasi tersebut.
+                    </p>
+                    {activeLayer === "none" && (
+                      <div className="text-[11px] text-gray-600 bg-white/70 px-2 py-1 rounded border border-green-300">
+                        💡 <span className="font-semibold">Tip:</span> Aktifkan
+                        layer Green/Blue untuk visualisasi lebih detail
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Restoration Potential */}
             {selectedRegency === "Agam" && showAgamRestoration && (
               <div className="bg-linear-to-br from-green-50 to-green-100 p-4 rounded-xl border border-green-200">
@@ -1798,6 +1900,7 @@ const MapComponent = () => {
               onClick={() => {
                 setSelectedRegency(null);
                 setShowAgamRestoration(false);
+                setActiveLayer("none"); // Reset heatmap when going back to province
               }}
               className="w-full px-5 py-3 rounded-xl font-semibold text-sm bg-linear-to-r from-gray-600 to-gray-500 text-white hover:from-gray-700 hover:to-gray-600 shadow-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
             >
