@@ -137,6 +137,15 @@ body {
   animation: pulse-slow 2s ease-in-out infinite;
 }
 
+/* Animation delays for landing page */
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+.delay-2000 {
+  animation-delay: 2s;
+}
+
 /* Prevent body overflow */
 html,
 body {
