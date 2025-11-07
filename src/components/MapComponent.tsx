@@ -2120,9 +2120,9 @@ const MapComponent = () => {
 
             {/* Tree Recommendations Hint - for non-Agam regencies */}
             {selectedRegency !== "Agam" && (
-              <div className="bg-gradient-to-r from-emerald-50 via-green-50 to-teal-50 p-4 rounded-xl border-2 border-green-200 shadow-sm animate-pulse-slow">
+              <div className="bg-linear-to-r from-emerald-50 via-green-50 to-teal-50 p-4 rounded-xl border-2 border-green-200 shadow-sm animate-pulse-slow">
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-md">
+                  <div className="shrink-0 w-10 h-10 bg-linear-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-md">
                     <svg
                       className="w-5 h-5 text-white"
                       fill="none"
@@ -2522,7 +2522,7 @@ const MapComponent = () => {
                 "Sumatera Selatan",
                 "Sumatera Utara",
               ].includes(selectedProvince) && (
-                <div className="bg-gradient-to-r from-green-50 to-blue-50 p-3 rounded-lg border-2 border-green-200">
+                <div className="bg-linear-to-r from-green-50 to-blue-50 p-3 rounded-lg border-2 border-green-200">
                   <div className="flex items-start gap-2">
                     <svg
                       className="w-5 h-5 text-green-600 shrink-0 mt-0.5"

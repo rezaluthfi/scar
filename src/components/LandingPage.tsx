@@ -358,7 +358,7 @@ const LandingPage: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="fixed inset-0 z-50 bg-linear-to-br from-slate-900 via-blue-950 to-emerald-950 overflow-auto"
+      className="fixed inset-0 z-50 bg-linear-to-br from-slate-900 via-blue-950 to-emerald-950 overflow-auto custom-scrollbar"
     >
       {/* Animated Background Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -828,6 +828,43 @@ const LandingPage: React.FC = () => {
           </ScrollReveal>
         </div>
       </div>
+
+      {/* Custom Scrollbar Styles */}
+      <style jsx global>{`
+        /* Custom Scrollbar for Landing Page */
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 12px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+          border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: linear-gradient(180deg, #3b82f6 0%, #06b6d4 100%);
+          border-radius: 10px;
+          border: 2px solid #1e293b;
+          transition: all 0.3s ease;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: linear-gradient(180deg, #2563eb 0%, #0891b2 100%);
+          border: 1px solid #1e293b;
+          box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:active {
+          background: linear-gradient(180deg, #1d4ed8 0%, #0e7490 100%);
+          box-shadow: 0 0 15px rgba(6, 182, 212, 0.7);
+        }
+
+        /* Firefox scrollbar */
+        .custom-scrollbar {
+          scrollbar-width: thin;
+          scrollbar-color: #3b82f6 #1e293b;
+        }
+      `}</style>
     </motion.div>
   );
 };

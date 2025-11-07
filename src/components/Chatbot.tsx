@@ -25,7 +25,7 @@ const Chatbot: React.FC = () => {
       {
         role: "assistant",
         content:
-          "Halo! 👋 Saya asisten virtual SCAR. Saya siap membantu menjawab pertanyaan Anda tentang platform ini, fitur-fiturnya, data karbon, dan restorasi ekosistem. Ada yang bisa saya bantu?",
+          "Halo! 👋 Saya asisten virtual SCAR. Saya siap membantu Anda memahami platform restorasi karbon ini.\nAda yang bisa saya bantu jelaskan?",
         timestamp: new Date(),
       },
     ]);
@@ -306,13 +306,14 @@ const Chatbot: React.FC = () => {
               </button>
             </div>
             <p className="text-xs text-gray-500 mt-2 text-center">
-              Tanyakan tentang fitur, data karbon, atau restorasi ekosistem
+              Tanyakan tentang fitur, data karbon, tutupan lahan, atau tutorial
+              platform
             </p>
           </div>
         </div>
       )}
 
-      <style jsx>{`
+      <style jsx global>{`
         @keyframes slideUp {
           from {
             opacity: 0;
