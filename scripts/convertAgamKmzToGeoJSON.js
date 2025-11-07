@@ -4,8 +4,8 @@ const AdmZip = require("adm-zip");
 const { DOMParser } = require("@xmldom/xmldom");
 const toGeoJSON = require("@tmcw/togeojson");
 
-// Path to KMZ file
-const kmzPath = path.join(__dirname, "..", "Agam.tif_LayerToKML.kmz");
+// Path to KMZ file (updated with fixed version)
+const kmzPath = path.join(__dirname, "..", "Agam_KesesuaianRestorasiFix.kmz");
 const outputPath = path.join(
   __dirname,
   "..",
@@ -45,10 +45,12 @@ try {
 
   // Add metadata
   geoJSON.metadata = {
-    name: "Kabupaten Agam - Potensi Restorasi",
-    source: "Agam.tif_LayerToKML.kmz",
+    name: "Kabupaten Agam - Kesesuaian Restorasi (Data Terkoreksi)",
+    source: "Agam_KesesuaianRestorasiFix.kmz",
     converted: new Date().toISOString(),
-    description: "Data riil potensi restorasi untuk Kabupaten Agam",
+    description:
+      "Data riil kesesuaian restorasi untuk Kabupaten Agam (versi terkoreksi)",
+    version: "2.0-fixed",
   };
 
   console.log("GeoJSON features:", geoJSON.features.length);
