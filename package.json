@@ -12,6 +12,7 @@
     "@google/generative-ai": "^0.24.1",
     "framer-motion": "^12.23.24",
     "geolib": "^3.3.4",
+    "geotiff": "^2.1.4-beta.0",
     "lucide-react": "^0.552.0",
     "mapbox-gl": "^3.15.0",
     "maplibre-gl": "^5.9.0",
