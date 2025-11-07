@@ -37,7 +37,7 @@ body {
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
   border-radius: 10px;
-  margin: 8px 0;
+  margin: 32px 0;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
@@ -47,6 +47,14 @@ body {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(to bottom, #059669, #047857);
+}
+
+/* Line clamp utilities */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Custom Popup Styling */
