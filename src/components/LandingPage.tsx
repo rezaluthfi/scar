@@ -34,7 +34,7 @@ const content = {
       },
       {
         title: "Carbon Stock Data",
-        desc: "Contains estimated totals of stored carbon distribution used as primary inputs for spatial analysis and AI modeling.",
+        desc: "Contains estimated totals of stored carbon distribution used as primary inputs for spatial analysis and modeling.",
       },
       {
         title: "Tree Recommendations",
@@ -52,7 +52,7 @@ const content = {
     stats: [
       { value: "154", label: "Regencies Covered" },
       { value: "10", label: "Provinces" },
-      { value: "BPS 2024", label: "Verified Source" },
+      { value: "6", label: "Key Features" },
     ],
     about: {
       title: "About This Platform",
@@ -60,6 +60,124 @@ const content = {
         "SCAR (Sumatra Carbon Assessment & Restoration) is a geospatial intelligence platform developed to support climate action implementation and to contribute toward the Sustainable Development Goals (SDGs).",
         "SCAR leverages Artificial Intelligence (AI) and a comprehensive collection of geospatial datasets to provide actionable insights for carbon stock management and forest restoration planning.",
         "SCAR integrates multi-source data to produce accurate Carbon Stock assessments, focusing on green carbon (terrestrial forests) and blue carbon (coastal and wetland ecosystems) across Sumatra's diverse landscapes.",
+      ],
+    },
+    sdgs: {
+      title: "Contributing to UN Sustainable Development Goals",
+      description:
+        "SCAR directly supports three key UN Sustainable Development Goals through comprehensive climate action, marine conservation, and terrestrial ecosystem restoration.",
+      goals: [
+        {
+          number: 13,
+          title: "Climate Action",
+          description:
+            "Take urgent action to combat climate change and its impacts through carbon stock monitoring and climate adaptation strategies.",
+          detailedDescription:
+            "SCAR contributes to SDG 13 by providing comprehensive carbon stock monitoring across Sumatra's diverse ecosystems. The platform enables evidence-based climate action through real-time data visualization, carbon sequestration assessment, and climate adaptation planning. By quantifying both green and blue carbon stocks, SCAR empowers stakeholders to make informed decisions in climate mitigation strategies and helps track progress toward national and international climate commitments.",
+        },
+        {
+          number: 14,
+          title: "Life Below Water",
+          description:
+            "Conserve and sustainably use oceans, seas, and marine resources by assessing blue carbon in coastal and wetland ecosystems.",
+          detailedDescription:
+            "Through blue carbon assessment, SCAR supports SDG 14 by mapping and monitoring carbon stocks in coastal ecosystems including mangroves, seagrass beds, and tidal marshes. These coastal 'blue carbon' ecosystems are among the most efficient carbon sinks on Earth. The platform provides critical data for marine spatial planning, coastal zone management, and the conservation of marine biodiversity, ensuring sustainable use of ocean resources while protecting vital carbon reservoirs.",
+        },
+        {
+          number: 15,
+          title: "Life on Land",
+          description:
+            "Protect, restore, and promote sustainable use of terrestrial ecosystems through forest carbon assessment and restoration planning.",
+          detailedDescription:
+            "SCAR advances SDG 15 by providing detailed assessments of terrestrial carbon stocks across Sumatra's forests and identifying priority areas for restoration. The platform supports sustainable forest management, biodiversity conservation, and land degradation neutrality through AI-powered tree species recommendations and restoration potential mapping. By integrating multi-source geospatial data, SCAR helps stakeholders implement effective conservation strategies and monitor the health of terrestrial ecosystems.",
+        },
+      ],
+    },
+    materials: {
+      title: "Educational Materials",
+      description:
+        "Master fundamental concepts about carbon, ecosystem restoration, and sustainable development through our comprehensive learning materials.",
+      items: [
+        {
+          id: 1,
+          title: "Learn About Carbon",
+          subtitle: "Understanding Carbon in Depth",
+          content: [
+            "Carbon is an element that has existed since the beginning of Earth's formation. Carbon exists in every living and non-living matter in the air as carbon dioxide gas. Carbon has become a fundamental element in Earth's climate regulation that circulates through complex biogeochemical cycles. The balance of its cycle is very sensitive to disturbances from human activities. Therefore, the carbon sequestration process becomes very important as a buffer to reduce carbon accumulation in the atmosphere.",
+            "Carbon sequestration is the process of absorbing and storing carbon from the atmosphere into natural reservoirs, such as plant biomass, soil, wetlands, and marine sediments. Vegetation captures carbon dioxide through photosynthesis and converts it into organic matter stored in plant tissues and transferred to the soil through decomposition processes. Tropical forest areas, peatlands, and mangroves have very high sequestration capacity because of their ability to store carbon for long periods. However, this capacity can decrease significantly due to vegetation land degradation and land use change.",
+            "Carbon storage categories in ecosystems are classified into Green Carbon and Blue Carbon based on the ecological domain where carbon is isolated. Green Carbon accumulates in terrestrial ecosystems, such as forests and peatlands. Conversely, Blue Carbon is bound in coastal ecosystems, such as mangroves and seagrass beds. All carbon reserves stored in biomass or sediments from both ecological domains are quantified as carbon stock. In essence, forests, soil, oceans and atmosphere all store carbon that moves dynamically between these storage places over time.",
+          ],
+          image: "/images/materi/img-materi-1.jpg",
+          imagePosition: 2, // setelah paragraf kedua
+        },
+        {
+          id: 2,
+          title: "Learn About Restoration",
+          subtitle: "Lorem ipsum dolor sit amet",
+          content: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+          ],
+          image: null,
+          imagePosition: null,
+        },
+        {
+          id: 3,
+          title: "Learn About SDGs",
+          subtitle: "Lorem ipsum dolor sit amet",
+          content: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+          ],
+          image: null,
+          imagePosition: null,
+        },
+      ],
+    },
+    articles: {
+      title: "Latest Articles",
+      description:
+        "Read our latest research and insights about carbon, deforestation, and climate change in Sumatra.",
+      items: [
+        {
+          id: 1,
+          title:
+            "Carbon Conditions in Sumatra: From Carbon Sink to Emission Source",
+          subtitle: "In-Depth Analysis of Sumatra's Carbon Crisis",
+          category: "Carbon",
+          excerpt:
+            "Sumatra plays a crucial role in global carbon balance. Its tropical forests and peatlands serve as natural carbon sinks with enormous capacity...",
+          image: "/images/articles/img-article-1.jpg",
+          imageCredit: "Source: pinterest.com (Gunung Leuser National Park)",
+          date: "2025-11-07",
+          readTime: "8 min read",
+        },
+        {
+          id: 2,
+          title: "Deforestation in Sumatra",
+          subtitle: "Lorem ipsum dolor sit amet",
+          category: "Deforestation",
+          excerpt:
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
+          image: null,
+          imageCredit: null,
+          date: "2025-01-10",
+          readTime: "6 min read",
+        },
+        {
+          id: 3,
+          title: "Climate Change Impact",
+          subtitle: "Lorem ipsum dolor sit amet",
+          category: "Climate Change",
+          excerpt:
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
+          image: null,
+          imageCredit: null,
+          date: "2025-01-05",
+          readTime: "7 min read",
+        },
       ],
     },
     cta: "Explore the Map",
@@ -86,7 +204,7 @@ const content = {
           "BPS (Statistics Indonesia)",
           "Kemendagri RI",
           "Ministry of Environment",
-          "Sentinel Satellite Data",
+          "Sentinel 2A - European Space Agency",
         ],
       },
       contact: {
@@ -124,7 +242,7 @@ const content = {
       },
       {
         title: "Carbon Stock Data",
-        desc: "Berisi total estimasi distribusi cadangan karbon yang tersimpan dan digunakan sebagai input utama untuk analisis spasial dan pemodelan AI.",
+        desc: "Berisi total estimasi distribusi cadangan karbon yang tersimpan dan digunakan sebagai input utama untuk analisis spasial dan pemodelan.",
       },
       {
         title: "Tree Recommendations",
@@ -142,7 +260,7 @@ const content = {
     stats: [
       { value: "154", label: "Kabupaten/Kota" },
       { value: "10", label: "Provinsi" },
-      { value: "BPS 2024", label: "Sumber Terverifikasi" },
+      { value: "6", label: "Fitur Unggulan" },
     ],
     about: {
       title: "Tentang Platform Ini",
@@ -150,6 +268,124 @@ const content = {
         "SCAR (Sumatra Carbon Assessment & Restoration) merupakan platform kecerdasan geospasial yang dikembangkan untuk mendukung implementasi aksi iklim dan mencapai point Sustainable Development Goals (SDGs).",
         "SCAR memanfaatkan teknologi Kecerdasan Buatan (AI) dan himpunan data geospasial yang komprehensif untuk menyediakan wawasan yang dapat ditindaklanjuti (actionable insights) dalam pengelolaan stok karbon dan restorasi hutan.",
         "SCAR mengintegrasikan data multi source guna menghasilkan penilaian Cadangan Karbon yang akurat. SCAR berfokus pada Karbon Hijau (hutan darat) dan Karbon Biru (ekosistem pesisir dan lahan basah) di seluruh keragaman bentang alam Pulau Sumatera.",
+      ],
+    },
+    sdgs: {
+      title: "Berkontribusi pada Tujuan Pembangunan Berkelanjutan PBB",
+      description:
+        "SCAR secara langsung mendukung tiga Tujuan Pembangunan Berkelanjutan PBB melalui aksi iklim komprehensif, konservasi laut, dan restorasi ekosistem darat.",
+      goals: [
+        {
+          number: 13,
+          title: "Aksi Iklim",
+          description:
+            "Mengambil tindakan mendesak untuk memerangi perubahan iklim dan dampaknya melalui pemantauan stok karbon dan strategi adaptasi iklim.",
+          detailedDescription:
+            "SCAR berkontribusi pada SDG 13 dengan menyediakan pemantauan stok karbon komprehensif di berbagai ekosistem Sumatera. Platform ini memungkinkan aksi iklim berbasis bukti melalui visualisasi data real-time, penilaian penyerapan karbon, dan perencanaan adaptasi iklim. Dengan mengkuantifikasi stok karbon hijau dan biru, SCAR memberdayakan pemangku kepentingan untuk membuat keputusan yang tepat dalam strategi mitigasi iklim dan membantu melacak kemajuan menuju komitmen iklim nasional dan internasional.",
+        },
+        {
+          number: 14,
+          title: "Kehidupan di Bawah Air",
+          description:
+            "Melestarikan dan menggunakan secara berkelanjutan samudra, laut, dan sumber daya kelautan melalui penilaian karbon biru di ekosistem pesisir dan lahan basah.",
+          detailedDescription:
+            "Melalui penilaian karbon biru, SCAR mendukung SDG 14 dengan memetakan dan memantau stok karbon di ekosistem pesisir termasuk mangrove, padang lamun, dan rawa pasang surut. Ekosistem pesisir 'karbon biru' ini merupakan penyerap karbon paling efisien di Bumi. Platform ini menyediakan data kritis untuk perencanaan tata ruang laut, pengelolaan zona pesisir, dan konservasi keanekaragaman hayati laut, memastikan pemanfaatan berkelanjutan sumber daya laut sambil melindungi reservoir karbon vital.",
+        },
+        {
+          number: 15,
+          title: "Kehidupan di Darat",
+          description:
+            "Melindungi, memulihkan, dan mempromosikan penggunaan berkelanjutan ekosistem darat melalui penilaian karbon hutan dan perencanaan restorasi.",
+          detailedDescription:
+            "SCAR memajukan SDG 15 dengan menyediakan penilaian terperinci stok karbon terestrial di hutan Sumatera dan mengidentifikasi area prioritas untuk restorasi. Platform ini mendukung pengelolaan hutan berkelanjutan, konservasi keanekaragaman hayati, dan netralitas degradasi lahan melalui rekomendasi spesies pohon berbasis AI dan pemetaan potensi restorasi. Dengan mengintegrasikan data geospasial multi-sumber, SCAR membantu pemangku kepentingan menerapkan strategi konservasi efektif dan memantau kesehatan ekosistem darat.",
+        },
+      ],
+    },
+    materials: {
+      title: "Materi Edukasi",
+      description:
+        "Kuasi konsep-konsep fundamental tentang karbon, restorasi ekosistem, dan pembangunan berkelanjutan melalui materi pembelajaran komprehensif kami.",
+      items: [
+        {
+          id: 1,
+          title: "Pelajari Tentang Karbon",
+          subtitle: "Mengenal Lebih Dalam Karbon",
+          content: [
+            "Karbon merupakan unsur yang telah ada sejak awal mula pembentukan Bumi. Karbon terdapat pada setiap materi hidup maupun mati yang berada di udara dalam wujud gas karbondioksida. Karbon telah menjadi elemen fundamental dalam regulasi iklim bumi yang beredar melalui siklus biogeokimia yang kompleks. Keseimbangan siklusnya sangat sensitif terhadap gangguan aktivitas manusia. Oleh karena itu, proses sekuestrasi karbon menjadi sangat penting sebagai penyangga untuk mengurangi akumulasi karbon di atmosfer.",
+            "Sekuestrasi karbon merupakan proses penyerapan dan penyimpanan karbon dari atmosfer ke dalam reservoir alami, seperti biomassa tumbuhan, tanah, lahan basah, dan sedimen laut. Vegetasi menangkap karbon dioksida melalui proses fotosintesis dan mengubahnya menjadi materi organik yang tersimpan dalam jaringan tumbuhan dan dialirkan ke dalam tanah melalui proses dekomposisi. Wilayah hutan tropis, gambut, dan mangrove memiliki kapasitas sekuestrasi yang sangat tinggi karena kemampuan menyimpan karbon dalam jangka waktu panjang. Namun, kapasitas tersebut dapat menurun secara signifikan akibat degradasi dan alih fungsi lahan vegetasi.",
+            "Kategori penyimpanan karbon pada ekosistem diklasifikasikan menjadi Green Carbon dan Blue Carbon yang didasarkan pada domain ekologis tempat karbon diisolasi. Green Carbon terakumulasi di ekosistem daratan, seperti hutan dan lahan gambut. Sebaliknya, Blue Carbon diikat dalam ekosistem pesisir, seperti mangrove dan padang lamun. Seluruh cadangan karbon yang tersimpan dalam biomassa maupun sedimen dari kedua domain ekologis tersebut dikuantifikasi sebagai stok karbon (carbon stock). Sejatinya hutan, tanah, laut dan atmosfer semuanya menyimpan karbon yang berpindah secara dinamis diantara tempat-tempat penyimpanan tersebut sepanjang waktu.",
+          ],
+          image: "/images/materi/img-materi-1.jpg",
+          imagePosition: 2, // setelah paragraf kedua
+        },
+        {
+          id: 2,
+          title: "Pelajari Tentang Restorasi",
+          subtitle: "Lorem ipsum dolor sit amet",
+          content: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+          ],
+          image: null,
+          imagePosition: null,
+        },
+        {
+          id: 3,
+          title: "Pelajari Tentang SDGs",
+          subtitle: "Lorem ipsum dolor sit amet",
+          content: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+          ],
+          image: null,
+          imagePosition: null,
+        },
+      ],
+    },
+    articles: {
+      title: "Artikel Terbaru",
+      description:
+        "Baca riset dan wawasan terbaru kami tentang karbon, deforestasi, dan perubahan iklim di Sumatera.",
+      items: [
+        {
+          id: 1,
+          title:
+            "Kondisi Karbon Pulau Sumatra: dari Penyimpan Menjadi Penyumbang Emisi",
+          subtitle: "Analisis Mendalam Krisis Karbon di Pulau Sumatra",
+          category: "Karbon",
+          excerpt:
+            "Pulau Sumatra merupakan salah satu wilayah dengan peran penting dalam keseimbangan emisi karbon global. Ekosistem hutan tropis dan lahan gambutnya berfungsi sebagai penyimpan karbon alami dengan kapasitas yang sangat besar...",
+          image: "/images/articles/img-article-1.jpg",
+          imageCredit: "Sumber: pinterest.com (taman nasional gunung leuser)",
+          date: "2025-11-07",
+          readTime: "8 menit baca",
+        },
+        {
+          id: 2,
+          title: "Deforestasi di Sumatera",
+          subtitle: "Lorem ipsum dolor sit amet",
+          category: "Deforestasi",
+          excerpt:
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
+          image: null,
+          imageCredit: null,
+          date: "2025-01-10",
+          readTime: "6 menit baca",
+        },
+        {
+          id: 3,
+          title: "Dampak Perubahan Iklim",
+          subtitle: "Lorem ipsum dolor sit amet",
+          category: "Perubahan Iklim",
+          excerpt:
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
+          image: null,
+          imageCredit: null,
+          date: "2025-01-05",
+          readTime: "7 menit baca",
+        },
       ],
     },
     cta: "Jelajahi Peta",
@@ -176,7 +412,7 @@ const content = {
           "BPS (Badan Pusat Statistik)",
           "Kemendagri RI",
           "Kementerian Lingkungan Hidup",
-          "Data Satelit Sentinel",
+          "Sentinel 2A - European Space Agency",
         ],
       },
       contact: {
@@ -291,11 +527,50 @@ const icons = {
 const LandingPage: React.FC = () => {
   const router = useRouter();
   const [language, setLanguage] = useState<Language>("en");
+  const [mounted, setMounted] = useState<boolean>(false);
+  const [selectedSDG, setSelectedSDG] = useState<number | null>(null);
+  const [particles, setParticles] = useState<
+    Array<{
+      id: number;
+      x: number;
+      y: number;
+      size: number;
+      color: string;
+      duration: number;
+      delay: number;
+    }>
+  >([]);
+  const [shapes, setShapes] = useState<
+    Array<{
+      id: number;
+      x: number;
+      y: number;
+      size: number;
+      color: string;
+      shape: number;
+      rotationDuration: number;
+      moveDuration: number;
+      delay: number;
+    }>
+  >([]);
+  const [orbs, setOrbs] = useState<
+    Array<{
+      id: number;
+      x: number;
+      y: number;
+      size: number;
+      duration: number;
+      delay: number;
+    }>
+  >([]);
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
 
   const currentContent = content[language];
+  // Extract expansion inside parentheses from title, fallback to subtitle
+  const _expMatch = currentContent.title.match(/\((.*)\)/);
+  const expansion = _expMatch ? _expMatch[1] : currentContent.subtitle;
 
   const handleEnterMap = () => {
     router.push("/map");
@@ -303,6 +578,7 @@ const LandingPage: React.FC = () => {
 
   const handleLanguageChange = (lang: Language) => {
     setLanguage(lang);
+    localStorage.setItem("language", lang);
     console.log("Language changed to:", lang);
   };
 
@@ -311,6 +587,16 @@ const LandingPage: React.FC = () => {
     if (mapSection) {
       mapSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  };
+
+  const handleMaterialClick = (id: number) => {
+    // Navigate to material page
+    router.push(`/materials/${id}`);
+  };
+
+  const handleArticleClick = (id: number) => {
+    // Navigate to article page
+    router.push(`/articles/${id}`);
   };
 
   const getFeatureIcon = (index: number) => {
@@ -329,6 +615,60 @@ const LandingPage: React.FC = () => {
     // Fallback to map icon if index out of range
     return iconList[index] ?? icons.map;
   };
+
+  // Prevent hydration mismatch: only render motion-related content after client mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Initialize animated particles on client side
+  useEffect(() => {
+    const newParticles = Array.from({ length: 30 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 1.5 + 0.5,
+      color:
+        i % 4 === 0
+          ? "emerald"
+          : i % 4 === 1
+          ? "blue"
+          : i % 4 === 2
+          ? "cyan"
+          : "teal",
+      duration: Math.random() * 15 + 10,
+      delay: Math.random() * 5,
+    }));
+    setParticles(newParticles);
+
+    const newShapes = Array.from({ length: 8 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 20 + 10,
+      color: i % 3 === 0 ? "emerald" : i % 3 === 1 ? "blue" : "cyan",
+      shape: i % 4,
+      rotationDuration: Math.random() * 20 + 15,
+      moveDuration: Math.random() * 25 + 20,
+      delay: Math.random() * 5,
+    }));
+    setShapes(newShapes);
+
+    const newOrbs = Array.from({ length: 5 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 40 + 20,
+      duration: Math.random() * 30 + 25,
+      delay: Math.random() * 10,
+    }));
+    setOrbs(newOrbs);
+  }, []);
+
+  if (!mounted) {
+    // Render a minimal placeholder until client hydration to avoid SSR/CSR markup mismatch
+    return <div style={{ minHeight: "100vh", background: "transparent" }} />;
+  }
 
   // Scroll animation wrapper component
   const ScrollReveal = ({
@@ -359,9 +699,13 @@ const LandingPage: React.FC = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="fixed inset-0 z-50 bg-linear-to-br from-slate-900 via-blue-950 to-emerald-950 overflow-auto custom-scrollbar"
+      suppressHydrationWarning
     >
       {/* Animated Background Particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none"
+        suppressHydrationWarning
+      >
         <motion.div
           className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
           animate={{
@@ -418,6 +762,115 @@ const LandingPage: React.FC = () => {
           }}
           style={{ bottom: "-12rem", right: "25%", opacity }}
         />
+      </div>
+
+      {/* Enhanced Floating Particles - Hero Section Only */}
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none"
+        style={{ height: "100vh" }}
+      >
+        {/* Small floating particles */}
+        {particles.map((particle) => (
+          <motion.div
+            key={`particle-${particle.id}`}
+            className={`absolute rounded-full bg-${particle.color}-400/20`}
+            style={{
+              width: `${particle.size}px`,
+              height: `${particle.size}px`,
+            }}
+            animate={{
+              x: [0, Math.random() * 200 - 100, 0],
+              y: [0, Math.random() * 200 - 100, 0],
+              opacity: [0, 0.6, 0],
+              scale: [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: particle.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: particle.delay,
+            }}
+            initial={{
+              left: `${particle.x}%`,
+              top: `${particle.y}%`,
+            }}
+          />
+        ))}
+
+        {/* Geometric shapes */}
+        {shapes.map((shape) => (
+          <motion.div
+            key={`shape-${shape.id}`}
+            className={`absolute bg-${shape.color}-500/10 border border-${shape.color}-400/20`}
+            style={{
+              width: `${shape.size}px`,
+              height: `${shape.size}px`,
+              clipPath:
+                shape.shape === 0
+                  ? "polygon(50% 0%, 0% 100%, 100% 100%)"
+                  : shape.shape === 1
+                  ? "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)"
+                  : shape.shape === 2
+                  ? "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)"
+                  : "polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)",
+            }}
+            animate={{
+              rotate: [0, 360],
+              x: [0, Math.random() * 200 - 100, 0],
+              y: [0, Math.random() * 200 - 100, 0],
+            }}
+            transition={{
+              rotate: {
+                duration: shape.rotationDuration,
+                repeat: Infinity,
+                ease: "linear",
+              },
+              x: {
+                duration: shape.moveDuration,
+                repeat: Infinity,
+                ease: "easeInOut",
+              },
+              y: {
+                duration: shape.moveDuration,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: shape.delay,
+              },
+            }}
+            initial={{
+              left: `${shape.x}%`,
+              top: `${shape.y}%`,
+            }}
+          />
+        ))}
+
+        {/* Floating orbs with glow */}
+        {orbs.map((orb) => (
+          <motion.div
+            key={`orb-${orb.id}`}
+            className="absolute rounded-full bg-linear-to-r from-emerald-400/20 to-blue-400/20 blur-sm"
+            style={{
+              width: `${orb.size}px`,
+              height: `${orb.size}px`,
+            }}
+            animate={{
+              x: [0, Math.random() * 300 - 150, 0],
+              y: [0, Math.random() * 300 - 150, 0],
+              scale: [0.8, 1.2, 0.8],
+              opacity: [0.3, 0.7, 0.3],
+            }}
+            transition={{
+              duration: orb.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: orb.delay,
+            }}
+            initial={{
+              left: `${orb.x}%`,
+              top: `${orb.y}%`,
+            }}
+          />
+        ))}
       </div>
 
       {/* Language Selector */}
@@ -504,12 +957,14 @@ const LandingPage: React.FC = () => {
               </div>
             </motion.div>
 
-            <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-400 via-cyan-300 to-emerald-400 mb-4 tracking-tight">
-              {currentContent.title}
-            </h1>
-            <p className="text-xl md:text-2xl text-blue-200 font-light mb-6">
-              {currentContent.subtitle}
-            </p>
+            <div className="mb-4">
+              <h1 className="text-7xl md:text-9xl font-extrabold text-transparent bg-clip-text bg-linear-to-r from-blue-400 via-cyan-300 to-emerald-400 tracking-tight leading-tight">
+                SCAR
+              </h1>
+              <p className="text-2xl md:text-3xl text-blue-100 font-bold mt-4 tracking-wide">
+                ({expansion})
+              </p>
+            </div>
             <p className="text-base md:text-lg text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
               {currentContent.description}
             </p>
@@ -613,8 +1068,8 @@ const LandingPage: React.FC = () => {
 
           {/* Map Preview Section */}
           <ScrollReveal delay={0.2}>
-            <div id="map-preview" className="mb-16">
-              <div className="text-center mb-8">
+            <div id="map-preview" className="mb-24">
+              <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
                   {currentContent.tryMap}
                 </h2>
@@ -661,7 +1116,7 @@ const LandingPage: React.FC = () => {
 
           {/* Mission Section */}
           <ScrollReveal delay={0.1}>
-            <div className="bg-linear-to-br from-blue-500/10 to-emerald-500/10 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-white/10 mb-16">
+            <div className="bg-linear-to-br from-blue-500/10 to-emerald-500/10 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-white/10 mb-24">
               <p className="text-cyan-300 text-sm font-semibold mb-2 text-center uppercase tracking-wide">
                 {currentContent.tagline}
               </p>
@@ -676,11 +1131,28 @@ const LandingPage: React.FC = () => {
 
           {/* Features Grid */}
           <ScrollReveal delay={0.2}>
-            <div className="mb-16">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
-                  {currentContent.featuresTitle}
-                </h2>
+            <div className="mb-24">
+              <div className="text-center mb-12">
+                <div className="inline-flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 text-blue-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 10V3L4 14h7v7l9-11h-7z"
+                      />
+                    </svg>
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white">
+                    {currentContent.featuresTitle}
+                  </h2>
+                </div>
               </div>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {currentContent.features.map((feature, index) => (
@@ -727,10 +1199,29 @@ const LandingPage: React.FC = () => {
 
           {/* About Section */}
           <ScrollReveal delay={0.1}>
-            <div className="bg-linear-to-br from-emerald-500/10 to-blue-500/10 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-white/10 mb-16">
-              <h2 className="text-3xl font-bold text-white mb-6 text-center">
-                {currentContent.about.title}
-              </h2>
+            <div className="bg-linear-to-br from-emerald-500/10 to-blue-500/10 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-white/10 mb-24">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 text-emerald-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <h2 className="text-3xl font-bold text-white">
+                    {currentContent.about.title}
+                  </h2>
+                </div>
+              </div>
               <div className="space-y-4 max-w-4xl mx-auto">
                 {currentContent.about.paragraphs.map((paragraph, index) => (
                   <p
@@ -739,6 +1230,419 @@ const LandingPage: React.FC = () => {
                   >
                     {paragraph}
                   </p>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* SDGs Section */}
+          <ScrollReveal delay={0.1}>
+            <div className="mb-24">
+              <div className="text-center mb-12">
+                <div className="inline-flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 text-cyan-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white">
+                    {currentContent.sdgs.title}
+                  </h2>
+                </div>
+                <p className="text-white/70 text-base md:text-lg max-w-3xl mx-auto">
+                  {currentContent.sdgs.description}
+                </p>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6">
+                {currentContent.sdgs.goals.map((goal, index) => (
+                  <motion.div
+                    key={goal.number}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    whileHover={{ y: -8, scale: 1.02 }}
+                    onClick={() => setSelectedSDG(goal.number)}
+                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-cyan-400/30 transition-all duration-300 cursor-pointer"
+                  >
+                    <div className="relative h-48 overflow-hidden">
+                      <img
+                        src={`/images/sdgs/sdg-${goal.number}.png`}
+                        alt={`SDG ${goal.number}: ${goal.title}`}
+                        className="w-full h-full object-contain p-4 transform group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-10 h-10 rounded-full bg-linear-to-br from-cyan-400 to-blue-500 flex items-center justify-center font-bold text-white text-lg">
+                          {goal.number}
+                        </div>
+                        <h3 className="text-xl font-bold text-white">
+                          {goal.title}
+                        </h3>
+                      </div>
+                      <p className="text-white/70 text-sm leading-relaxed mb-3">
+                        {goal.description}
+                      </p>
+                      <div className="flex items-center gap-2 text-cyan-400 text-sm font-semibold group-hover:gap-3 transition-all">
+                        <span>Learn More</span>
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* SDG Modal */}
+          {selectedSDG && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedSDG(null)}
+              className="fixed inset-0 bg-black/80 backdrop-blur-sm z-100 flex items-center justify-center p-4"
+            >
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.9, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-linear-to-br from-slate-900 to-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] border-2 border-cyan-400/30 shadow-2xl"
+              >
+                {/* Close button */}
+                <button
+                  onClick={() => setSelectedSDG(null)}
+                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                >
+                  <svg
+                    className="w-6 h-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+
+                <div className="p-8 pt-12 pb-12 overflow-y-auto max-h-[calc(90vh-4rem)] custom-scrollbar">
+                  {/* SDG Image */}
+                  <div className="mb-8 flex justify-center">
+                    <img
+                      src={`/images/sdgs/sdg-${selectedSDG}.png`}
+                      alt={`SDG ${selectedSDG}`}
+                      className="max-w-md w-full h-auto rounded-2xl shadow-2xl"
+                    />
+                  </div>
+
+                  {/* SDG Content */}
+                  {currentContent.sdgs.goals
+                    .filter((g) => g.number === selectedSDG)
+                    .map((goal) => (
+                      <div key={goal.number}>
+                        <div className="flex items-center gap-4 mb-6">
+                          <div className="w-16 h-16 rounded-full bg-linear-to-br from-cyan-400 to-blue-500 flex items-center justify-center font-bold text-white text-2xl shadow-lg">
+                            {goal.number}
+                          </div>
+                          <div>
+                            <h3 className="text-3xl font-bold text-white mb-1">
+                              {goal.title}
+                            </h3>
+                            <p className="text-cyan-400 text-sm font-semibold">
+                              UN Sustainable Development Goal
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-6">
+                          <div>
+                            <h4 className="text-lg font-semibold text-white mb-3">
+                              Overview
+                            </h4>
+                            <p className="text-white/80 leading-relaxed">
+                              {goal.description}
+                            </p>
+                          </div>
+
+                          <div>
+                            <h4 className="text-lg font-semibold text-white mb-3">
+                              How SCAR Contributes
+                            </h4>
+                            <p className="text-white/80 leading-relaxed">
+                              {goal.detailedDescription}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+
+          {/* Educational Materials Section */}
+          <ScrollReveal delay={0.1}>
+            <div className="mb-24">
+              <div className="text-center mb-12">
+                <div className="inline-flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 text-blue-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                      />
+                    </svg>
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white">
+                    {currentContent.materials.title}
+                  </h2>
+                </div>
+                <p className="text-white/70 text-base md:text-lg max-w-3xl mx-auto">
+                  {currentContent.materials.description}
+                </p>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                {currentContent.materials.items.map((material, index) => (
+                  <motion.div
+                    key={`material-${material.id}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    whileHover={{ y: -8, scale: 1.02 }}
+                    onClick={() => handleMaterialClick(material.id)}
+                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-blue-400/30 transition-all duration-300 cursor-pointer"
+                  >
+                    {/* Material Image */}
+                    <div className="relative h-48 overflow-hidden">
+                      {material.image ? (
+                        <img
+                          src={material.image}
+                          alt={`Ilustrasi ${material.title}`}
+                          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-linear-to-br from-blue-400/20 to-blue-500/20 flex items-center justify-center">
+                          <svg
+                            className="w-16 h-16 text-blue-400/60"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.5}
+                              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                            />
+                          </svg>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                      <div className="absolute top-4 left-4">
+                        <div className="w-10 h-10 rounded-full bg-linear-to-br from-blue-400 to-blue-500 flex items-center justify-center font-bold text-white text-lg shadow-lg">
+                          {material.id}
+                        </div>
+                      </div>
+                      {/* Type Badge */}
+                      <div className="absolute top-4 right-4">
+                        <div className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/90 text-white">
+                          Educational Material
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Material Content */}
+                    <div className="p-6">
+                      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">
+                        {material.title}
+                      </h3>
+                      <p className="text-blue-400 text-sm font-semibold mb-3">
+                        {material.subtitle}
+                      </p>
+                      <p className="text-white/70 text-sm leading-relaxed mb-4 line-clamp-3">
+                        {material.content[0]}
+                      </p>
+
+                      {/* Read More Button */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-blue-400 text-sm font-semibold group-hover:gap-3 transition-all">
+                          <span>Read Full Material</span>
+                          <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M9 5l7 7-7 7"
+                            />
+                          </svg>
+                        </div>
+                        <div className="text-white/50 text-xs">
+                          {material.content.length} sections
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Articles Section */}
+          <ScrollReveal delay={0.1}>
+            <div className="mb-24">
+              <div className="text-center mb-12">
+                <div className="inline-flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 text-emerald-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+                      />
+                    </svg>
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white">
+                    {currentContent.articles.title}
+                  </h2>
+                </div>
+                <p className="text-white/70 text-base md:text-lg max-w-3xl mx-auto">
+                  {currentContent.articles.description}
+                </p>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                {currentContent.articles.items.map((article, index) => (
+                  <motion.div
+                    key={`article-${article.id}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    whileHover={{ y: -8, scale: 1.02 }}
+                    onClick={() => handleArticleClick(article.id)}
+                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-emerald-400/30 transition-all duration-300 cursor-pointer"
+                  >
+                    {/* Article Image */}
+                    <div className="relative h-48 overflow-hidden">
+                      {article.image ? (
+                        <img
+                          src={article.image}
+                          alt={`Ilustrasi ${article.title}`}
+                          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-linear-to-br from-emerald-400/20 to-emerald-500/20 flex items-center justify-center">
+                          <svg
+                            className="w-16 h-16 text-emerald-400/60"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.5}
+                              d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+                            />
+                          </svg>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                      <div className="absolute top-4 left-4">
+                        <div className="w-10 h-10 rounded-full bg-linear-to-br from-emerald-400 to-emerald-500 flex items-center justify-center font-bold text-white text-lg shadow-lg">
+                          {article.id}
+                        </div>
+                      </div>
+                      {/* Category Badge */}
+                      <div className="absolute top-4 right-4">
+                        <div className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/90 text-white">
+                          {article.category}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Article Content */}
+                    <div className="p-6">
+                      <div className="flex items-center gap-2 text-white/50 text-xs mb-3">
+                        <span>{article.date}</span>
+                        <span>•</span>
+                        <span>{article.readTime}</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-emerald-400 text-sm font-semibold mb-3">
+                        {article.subtitle}
+                      </p>
+                      <p className="text-white/70 text-sm leading-relaxed mb-4 line-clamp-3">
+                        {article.excerpt}
+                      </p>
+
+                      {/* Read More Button */}
+                      <div className="flex items-center gap-2 text-emerald-400 text-sm font-semibold group-hover:gap-3 transition-all">
+                        <span>Read Full Article</span>
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
