@@ -28,6 +28,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import OnboardingTutorial from "./OnboardingTutorial";
+import { agamTiffReader } from "@/utils/tiffReader";
 
 // Interface untuk settings
 interface MapSettings {
@@ -319,6 +320,15 @@ const MapComponent = () => {
     useState<boolean>(false);
   const [agamBoundaryData, setAgamBoundaryData] = useState<any>(null);
 
+  // Agam tree prediction state
+  const [isTiffLoaded, setIsTiffLoaded] = useState<boolean>(false);
+  const [treePredictionPopup, setTreePredictionPopup] = useState<{
+    show: boolean;
+    longitude: number;
+    latitude: number;
+    prediction: any;
+  } | null>(null);
+
   // Regency stats data
   const [regencyStats, setRegencyStats] = useState<any>(null);
 
@@ -445,6 +455,26 @@ const MapComponent = () => {
       });
   }, []);
 
+  // Load Agam TIFF prediction data
+  useEffect(() => {
+    const loadTiff = async () => {
+      try {
+        console.log("🔄 Loading Agam TIFF prediction data...");
+        await agamTiffReader.initialize(
+          "/data/agam_prediction.tif",
+          "/data/agam_prediction_metadata.json"
+        );
+        setIsTiffLoaded(true);
+        console.log("✅ Agam TIFF prediction data loaded successfully");
+      } catch (error) {
+        console.error("❌ Error loading Agam TIFF:", error);
+        setIsTiffLoaded(false);
+      }
+    };
+
+    loadTiff();
+  }, []);
+
   // Load regency statistics
   useEffect(() => {
     fetch("/data/regencies/regency_stats.json")
@@ -549,6 +579,29 @@ const MapComponent = () => {
       );
     }
     console.log("======================");
+
+    // Priority 0: Check for Agam tree prediction (if Agam is selected and TIFF is loaded)
+    if (selectedRegency === "Agam" && isTiffLoaded && showAgamRestoration) {
+      const { lng, lat } = event.lngLat;
+
+      // Check if click is within Agam TIFF bounds
+      if (agamTiffReader.isWithinBounds(lng, lat)) {
+        const prediction = agamTiffReader.getTreePrediction(lng, lat);
+
+        if (prediction) {
+          console.log("🌳 Tree prediction at clicked location:", prediction);
+          setTreePredictionPopup({
+            show: true,
+            longitude: lng,
+            latitude: lat,
+            prediction: prediction,
+          });
+          return;
+        } else {
+          console.log("No prediction data at this location");
+        }
+      }
+    }
 
     if (!features || features.length === 0) return;
 
@@ -2338,35 +2391,6 @@ const MapComponent = () => {
                 </div>
                 <div className="text-[10px] text-purple-600 mt-1">TonC/Ha</div>
               </div>
-
-              {/* Potensi Restorasi */}
-              <div className="bg-linear-to-br from-amber-50 to-amber-100 p-4 rounded-xl border border-amber-200">
-                <div className="flex items-center gap-2 mb-2">
-                  <svg
-                    className="w-4 h-4 text-amber-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                    />
-                  </svg>
-                  <h4 className="font-semibold text-xs text-amber-800">
-                    Potensi Restorasi
-                  </h4>
-                </div>
-                <div className="text-2xl font-bold text-amber-700">
-                  {
-                    getProvinceCarbonData(selectedProvince)
-                      .restoration_potential
-                  }
-                </div>
-                <div className="text-[10px] text-amber-600 mt-1">Ribu Ha</div>
-              </div>
             </div>
 
             {/* Carbon Overlay Controls - All 10 Provinces with Real Data */}
@@ -2844,55 +2868,6 @@ const MapComponent = () => {
                     </svg>
                   )}
                   {showProvinceBlueCarbon ? "Aktif:" : ""} Blue Carbon
-                </button>
-
-                {/* Restoration Button */}
-                <button
-                  onClick={() => {
-                    if (!showRestorationLayer) {
-                      setShowRestorationLayer(true);
-                      setShowCarbonStock(false);
-                      setShowProvinceGreenCarbon(false);
-                      setShowProvinceBlueCarbon(false);
-                      setShowAgamRestoration(false);
-                    } else {
-                      setShowRestorationLayer(false);
-                    }
-                  }}
-                  className={`w-full px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 ${
-                    showRestorationLayer
-                      ? "bg-linear-to-r from-orange-500 to-amber-500 text-white"
-                      : "bg-white text-orange-600 border border-orange-200 hover:bg-orange-50"
-                  }`}
-                >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                    />
-                  </svg>
-                  {showRestorationLayer && (
-                    <svg
-                      className="w-4 h-4"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  )}
-                  {showRestorationLayer ? "Sedang Aktif:" : ""} Potensi
-                  Restorasi 2025
                 </button>
 
                 {/* Province Analysis Hint */}
@@ -4523,6 +4498,62 @@ const MapComponent = () => {
                       </div>
                     </div>
                   ))}
+                </div>
+              </div>
+            </Popup>
+          )}
+
+          {/* Tree Prediction Popup for Agam */}
+          {treePredictionPopup?.show && (
+            <Popup
+              longitude={treePredictionPopup.longitude}
+              latitude={treePredictionPopup.latitude}
+              onClose={() => setTreePredictionPopup(null)}
+              closeOnClick={false}
+              anchor="bottom"
+              className="custom-popup"
+            >
+              <div className="p-4 max-w-sm bg-white rounded-lg shadow-xl">
+                {/* Header */}
+                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200">
+                  <div className="w-8 h-8 bg-linear-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
+                    <TreeDeciduous className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base text-gray-800">
+                      Prediksi Spesies Pohon
+                    </h4>
+                    <p className="text-xs text-gray-500">
+                      Kawasan Restorasi Agam
+                    </p>
+                  </div>
+                </div>
+
+                {/* Tree Prediction - Same format as tree recommendations */}
+                <div className="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
+                  <div className="group p-3 bg-linear-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300">
+                    <div className="flex items-start gap-2">
+                      <div
+                        className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white"
+                        style={{
+                          backgroundColor: treePredictionPopup.prediction.color,
+                        }}
+                      >
+                        {treePredictionPopup.prediction.value}
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-semibold text-sm text-gray-800 group-hover:text-green-700 transition-colors">
+                          {treePredictionPopup.prediction.name}
+                        </p>
+                        <p className="text-xs italic text-gray-500 mt-0.5">
+                          {treePredictionPopup.prediction.scientificName}
+                        </p>
+                        <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                          {treePredictionPopup.prediction.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </Popup>
