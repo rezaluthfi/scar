@@ -1704,10 +1704,13 @@ const MapComponent = () => {
               : "transform -translate-x-1/2"
           }`}
         >
-          <div className="backdrop-blur-lg bg-white/95 rounded-xl shadow-lg border border-gray-200 px-2 py-2">
+          <div
+            className="backdrop-blur-lg bg-white/95 rounded-xl shadow-lg border border-gray-200 px-2 py-2"
+            data-tour="toolbar"
+          >
             <div className="flex items-center gap-1">
               {/* Search Button/Field */}
-              <div className="relative">
+              <div className="relative" data-tour="search-box">
                 <input
                   type="text"
                   value={searchQuery}
@@ -1782,6 +1785,7 @@ const MapComponent = () => {
 
               {/* Fullscreen Button */}
               <button
+                data-tour="fullscreen-button"
                 onClick={toggleFullscreen}
                 className="group relative px-4 py-2.5 rounded-lg hover:bg-gray-100 transition-all duration-200"
                 title="Tampilan Penuh"
@@ -2752,7 +2756,7 @@ const MapComponent = () => {
               </div>
 
               {/* Action Buttons - Clear primary actions */}
-              <div className="space-y-2">
+              <div className="space-y-2" data-tour="layer-buttons">
                 {/* Carbon Stock Toggle Button */}
                 <button
                   onClick={() => {
@@ -3341,6 +3345,7 @@ const MapComponent = () => {
                     angle={-45}
                     textAnchor="end"
                     height={60}
+                    tick={{ fill: "#374151" }}
                   />
                   <YAxis
                     stroke="#6b7280"
@@ -3354,6 +3359,7 @@ const MapComponent = () => {
                       borderRadius: "8px",
                       fontSize: "12px",
                     }}
+                    labelStyle={{ color: "#1f2937", fontWeight: "bold" }}
                     formatter={(value: number) => [
                       `${value.toLocaleString()} ha`,
                       "Deforestasi",

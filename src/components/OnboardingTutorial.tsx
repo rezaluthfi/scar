@@ -16,6 +16,7 @@ interface TourStep {
   highlightPulse?: boolean;
   waitForAction?: boolean; // Auto-advance when user performs the action
   actionSelector?: string; // Element to watch for clicks
+  disableMapClick?: boolean; // Disable map click interaction on this step
 }
 
 const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
@@ -29,17 +30,38 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   const steps: TourStep[] = [
     {
       target: "body",
-      title: "Selamat Datang di SCAR!",
+      title: "Selamat Datang di SCAR! 🌏",
       description:
-        "Platform analisis restorasi karbon yang menampilkan data temporal 2021-2025 untuk kabupaten/kota. Mari kita mulai tur interaktif singkat untuk membantu Anda menjelajahi fitur-fitur yang tersedia.",
+        "Sumatra Carbon Analysis & Restoration - Platform pemetaan dan analisis karbon Pulau Sumatera. Mari kita mulai tur singkat untuk mengenal fitur-fitur yang tersedia.",
       position: "bottom",
-      action: "Klik 'Lanjut' untuk memulai tur interaktif",
+      action: "Klik 'Lanjut' untuk memulai tur",
     },
     {
       target: ".map-container",
-      title: "Peta Interaktif Indonesia",
+      title: "Peta Interaktif Pulau Sumatera",
       description:
-        "Ini adalah peta Indonesia dengan 38 provinsi. Mari kita mulai dengan analisis tingkat provinsi - klik salah satu provinsi di peta untuk melihat data kabupaten di provinsi tersebut.",
+        "Ini adalah peta interaktif Pulau Sumatera dengan 10 provinsi. Anda dapat zoom, pan, dan eksplorasi peta sesuai kebutuhan. Pada step selanjutnya, Anda akan belajar memilih jenis data karbon.",
+      position: "left",
+      action: "Jelajahi peta dengan zoom/pan, lalu klik 'Lanjut'",
+      highlightPulse: false,
+      disableMapClick: true, // Disable province click on this step
+    },
+    {
+      target: '[data-tour="layer-buttons"]',
+      title: "Pilih Jenis Data Karbon",
+      description:
+        "Pilih jenis data yang ingin ditampilkan: (1) Stok Karbon Rerata - distribusi keseluruhan, (2) Green Carbon - karbon terestrial (hutan), (3) Blue Carbon - karbon pesisir (mangrove, lamun). Klik salah satu untuk mengaktifkan overlay di peta.",
+      position: "right",
+      action: "Klik salah satu tombol untuk melihat data",
+      highlightPulse: true,
+      waitForAction: true,
+      actionSelector: '[data-tour="layer-buttons"] button',
+    },
+    {
+      target: ".map-container",
+      title: "Klik Provinsi untuk Detail",
+      description:
+        "Sempurna! Sekarang Anda bisa melihat distribusi karbon di peta. Untuk melihat data detail tingkat kabupaten/kota, klik pada provinsi yang ingin Anda analisis. Setiap provinsi memiliki data lengkap per kabupaten.",
       position: "left",
       action: "Klik salah satu provinsi di peta",
       highlightPulse: true,
@@ -47,21 +69,10 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       actionSelector: "canvas.maplibregl-canvas",
     },
     {
-      target: '[data-tour="layer-buttons"]',
-      title: "Pilih Jenis Karbon",
-      description:
-        "Bagus! Sekarang pilih jenis layer karbon. Green Carbon untuk hutan dan vegetasi terestrial, Blue Carbon untuk ekosistem pesisir seperti mangrove dan lamun.",
-      position: "right",
-      action: "Klik tombol 'Green Carbon' atau 'Blue Carbon'",
-      highlightPulse: true,
-      waitForAction: true,
-      actionSelector: '[data-tour="layer-buttons"] button',
-    },
-    {
       target: '[data-tour="stats-button"]',
-      title: "Panel Statistik & Temporal",
+      title: "Panel Statistik Provinsi",
       description:
-        "Sempurna! Sekarang buka panel statistik untuk melihat grafik distribusi, top 10 kabupaten, dan data temporal 2021-2025. Anda juga bisa ekspor data ke JSON/CSV.",
+        "Setelah memilih provinsi, Anda dapat membuka panel statistik untuk melihat data detail: (1) Jumlah Kabupaten/Kota, (2) Grafik pie chart Jenis Tutupan Lahan dengan persentase per kategori. Klik tombol ini untuk membuka panel.",
       position: "right",
       action: "Klik 'Lihat Statistik' untuk membuka panel",
       highlightPulse: true,
@@ -70,42 +81,29 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     },
     {
       target: ".statistics-panel",
-      title: "Panel Data Lengkap",
+      title: "Analisis Tutupan Lahan",
       description:
-        "Panel ini memiliki 2 tab: (1) Statistik - grafik distribusi dan top kabupaten, (2) Temporal - data 5 tahun terakhir dengan pemilih tahun. Gunakan tombol ekspor untuk download data.",
+        "Panel statistik menampilkan: (1) Total Kabupaten/Kota di provinsi, (2) Grafik interaktif Jenis Tutupan Lahan dengan 11 kategori, (3) Persentase detail setiap kategori. Hover pada grafik untuk melihat informasi lebih detail.",
       position: "left",
-      action: "Jelajahi tab dan grafik, lalu klik 'Lanjut'",
+      action: "Jelajahi data, lalu klik 'Lanjut'",
       highlightPulse: false,
     },
     {
       target: '[data-tour="reset-button"]',
-      title: "Reset Tampilan",
+      title: "Kembali ke Peta Sumatera",
       description:
-        "Tombol Reset untuk kembali ke tampilan awal dan menghapus pilihan provinsi. Ini berguna ketika Anda ingin menganalisis provinsi lain atau melihat data nasional.",
+        "Gunakan tombol 'Kembali ke Peta Sumatera' untuk reset tampilan dan menghapus pilihan provinsi. Tombol ini berguna ketika ingin menganalisis provinsi lain atau melihat gambaran keseluruhan Pulau Sumatera.",
       position: "right",
-      action: "Klik 'Reset' untuk kembali ke tampilan awal",
+      action: "Anda bisa klik tombol ini dan 'Lanjut'",
       highlightPulse: true,
-      waitForAction: true,
-      actionSelector: '[data-tour="reset-button"]',
     },
     {
-      target: '[data-tour="national-button"]',
-      title: "Data Temporal Nasional",
+      target: '[data-tour="toolbar"]',
+      title: "Toolbar Fitur Lengkap! 🎉",
       description:
-        "Lihat data temporal 5 tahun (2021-2025) untuk seluruh Indonesia. Pilih tahun dan jenis karbon (Green/Blue), lalu lihat perubahan langsung di peta untuk 518 kabupaten.",
-      position: "right",
-      action: "Klik tombol 'Data Temporal' untuk mencoba fitur ini",
-      highlightPulse: true,
-      waitForAction: true,
-      actionSelector: '[data-tour="national-button"]',
-    },
-    {
-      target: ".map-container",
-      title: "Tutorial Selesai! 🎉",
-      description:
-        "Anda sudah menguasai semua fitur utama SCAR! Sekarang Anda bisa: (1) Pilih provinsi untuk analisis detail, (2) Lihat data temporal nasional, (3) Ekspor data & peta, (4) Coba fitur Potensi Restorasi 2025. Selamat menganalisis!",
-      position: "left",
-      action: "Klik 'Selesai' untuk mulai menggunakan aplikasi",
+        "Toolbar ini menyediakan berbagai fitur: (1) Pencarian Kabupaten - cari lokasi dengan cepat, (2) Layar Penuh - mode fullscreen untuk fokus analisis, (3) Bagikan - bagikan peta via link/embed, (4) Pengaturan - mengatur view basemap, (5) Bantuan - dokumentasi dan panduan. Selamat menganalisis!",
+      position: "bottom",
+      action: "Klik 'Selesai' untuk mulai eksplorasi",
       highlightPulse: false,
     },
   ];
@@ -117,6 +115,24 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
 
     // Re-update position after a short delay to ensure DOM is ready
     const timer = setTimeout(updateTooltipPosition, 100);
+
+    // Auto-close statistics panel when reaching Step 8 (toolbar step)
+    if (currentStep === 7) {
+      // Step 8 - close panel if visible
+      const statsPanel = document.querySelector(".statistics-panel");
+      if (statsPanel) {
+        // Find and click the toggle panel button to hide it
+        const toggleButton = document.querySelector(
+          'button[title="Sembunyikan Panel"]'
+        );
+        if (toggleButton instanceof HTMLElement) {
+          setTimeout(() => {
+            toggleButton.click();
+            console.log("Auto-closed statistics panel for Step 8");
+          }, 300);
+        }
+      }
+    }
 
     window.addEventListener("resize", updateTooltipPosition);
     return () => {
@@ -131,14 +147,44 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
     // Reset action completed when moving to new step
     setActionCompleted(false);
 
+    // Disable map clicks if specified (e.g., Step 2)
+    if (currentStepData.disableMapClick) {
+      const preventMapClick = (e: Event) => {
+        const target = e.target as HTMLElement;
+        // Check if click is on the map canvas
+        if (
+          target.classList.contains("maplibregl-canvas") ||
+          target.closest(".maplibregl-canvas")
+        ) {
+          e.stopPropagation();
+          e.preventDefault();
+          console.log("Map click prevented in tutorial step", currentStep + 1);
+        }
+      };
+
+      // Only prevent click events, not mousedown (needed for drag/pan)
+      document.addEventListener("click", preventMapClick, true);
+
+      return () => {
+        document.removeEventListener("click", preventMapClick, true);
+      };
+    }
+
     // Setup event listener for interactive steps
     if (currentStepData.waitForAction && currentStepData.actionSelector) {
       const handleAction = (e: Event) => {
         const target = e.target as HTMLElement;
         const selector = currentStepData.actionSelector!;
 
+        console.log("Click detected:", {
+          target: target.tagName,
+          targetClass: target.className,
+          selector: selector,
+        });
+
         // Check if clicked element matches the selector
         if (target.matches(selector) || target.closest(selector)) {
+          console.log("Action completed! Selector matched:", selector);
           setActionCompleted(true);
           // Auto-advance after a short delay
           setTimeout(() => {
@@ -177,15 +223,142 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       return;
     }
 
+    // Scroll target into view if needed (for sidebar elements that might need scrolling)
+    if (
+      currentStepData.target === '[data-tour="stats-button"]' ||
+      currentStepData.target === '[data-tour="reset-button"]'
+    ) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Wait for scroll animation to complete before positioning tooltip
+      setTimeout(() => {
+        const rect = target.getBoundingClientRect();
+        const tooltipWidth = 384;
+        const tooltipHeight = 350;
+
+        // Position tooltip to the right of sidebar element
+        let top = rect.top + rect.height / 2;
+        let left = rect.right + 30;
+
+        // Ensure doesn't go off right side
+        if (left + tooltipWidth > window.innerWidth - 20) {
+          left = window.innerWidth - tooltipWidth - 20;
+        }
+
+        // Ensure doesn't go off bottom
+        if (top + tooltipHeight / 2 > window.innerHeight - 20) {
+          top = window.innerHeight - tooltipHeight / 2 - 20;
+        }
+
+        // Ensure doesn't go off top
+        if (top - tooltipHeight / 2 < 20) {
+          top = tooltipHeight / 2 + 20;
+        }
+
+        setTooltipPosition({ top, left });
+      }, 500);
+      return;
+    }
+
     const rect = target.getBoundingClientRect();
+    const tooltipWidth = 384; // max-w-sm = 384px (24rem)
+    const tooltipHeight = 350; // Approximate height with content
     let top = 0;
     let left = 0;
 
     // Special handling for map-container (full screen element)
     if (currentStepData.target === ".map-container") {
-      // Position tooltip on the left side of the screen
-      top = window.innerHeight / 2;
-      left = 50; // Fixed left position
+      // Check if sidebar is visible (expanded)
+      const sidebar = document.querySelector(".absolute.top-6.left-6");
+      const sidebarWidth = sidebar ? sidebar.getBoundingClientRect().width : 0;
+
+      // Position tooltip on the LEFT side, avoiding sidebar
+      if (currentStep === 1) {
+        // Step 2 - position higher, not too close to bottom
+        top = window.innerHeight / 2 - 50; // Slightly above center
+        left = sidebarWidth + 30;
+      } else if (currentStep === 3) {
+        // Step 4 - position lower to avoid "Klik provinsi mana saja" hint
+        top = window.innerHeight - tooltipHeight - 80;
+        left = sidebarWidth + 30;
+      } else {
+        // Other map steps - center vertically
+        top = window.innerHeight / 2;
+        left = Math.max(280, sidebarWidth + 30);
+      }
+
+      setTooltipPosition({ top, left });
+      return;
+    }
+
+    // Special handling for layer-buttons (doesn't need scroll)
+    if (currentStepData.target === '[data-tour="layer-buttons"]') {
+      // Position tooltip to the right of sidebar element
+      top = rect.top + rect.height / 2;
+      left = rect.right + 30;
+
+      // Ensure doesn't go off right side
+      if (left + tooltipWidth > window.innerWidth - 20) {
+        left = window.innerWidth - tooltipWidth - 20;
+      }
+
+      // Ensure doesn't go off bottom
+      if (top + tooltipHeight / 2 > window.innerHeight - 20) {
+        top = window.innerHeight - tooltipHeight / 2 - 20;
+      }
+
+      // Ensure doesn't go off top
+      if (top - tooltipHeight / 2 < 20) {
+        top = tooltipHeight / 2 + 20;
+      }
+
+      setTooltipPosition({ top, left });
+      return;
+    }
+
+    // Special handling for statistics panel (right side)
+    if (currentStepData.target === ".statistics-panel") {
+      // Position tooltip to the left of panel, centered vertically on panel
+      top = rect.top + rect.height / 2;
+      left = rect.left - 30;
+
+      // Ensure doesn't go off left side
+      if (left - tooltipWidth < 20) {
+        // Position below panel instead
+        top = rect.bottom + 20;
+        left = rect.left + rect.width / 2;
+      }
+
+      // Ensure doesn't go off bottom
+      if (top + tooltipHeight / 2 > window.innerHeight - 20) {
+        top = window.innerHeight - tooltipHeight / 2 - 20;
+      }
+
+      // Ensure doesn't go off top
+      if (top - tooltipHeight / 2 < 20) {
+        top = tooltipHeight / 2 + 20;
+      }
+
+      setTooltipPosition({ top, left });
+      return;
+    }
+
+    // Special handling for toolbar (final step)
+    if (currentStepData.target === '[data-tour="toolbar"]') {
+      // Position tooltip below toolbar, centered
+      top = rect.bottom + 20;
+      left = rect.left + rect.width / 2;
+
+      // Ensure doesn't go off right side
+      if (left + tooltipWidth / 2 > window.innerWidth - 20) {
+        left = window.innerWidth - tooltipWidth / 2 - 20;
+      }
+
+      // Ensure doesn't go off left side
+      if (left - tooltipWidth / 2 < 20) {
+        left = tooltipWidth / 2 + 20;
+      }
+
       setTooltipPosition({ top, left });
       return;
     }
@@ -207,6 +380,23 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
         top = rect.top + rect.height / 2;
         left = rect.right + 20;
         break;
+    }
+
+    // Final boundary checks - prevent tooltip from going off-screen
+    // Horizontal boundaries
+    if (left + tooltipWidth / 2 > window.innerWidth - 20) {
+      left = window.innerWidth - tooltipWidth / 2 - 20;
+    }
+    if (left - tooltipWidth / 2 < 20) {
+      left = tooltipWidth / 2 + 20;
+    }
+
+    // Vertical boundaries
+    if (top + tooltipHeight > window.innerHeight - 20) {
+      top = window.innerHeight - tooltipHeight - 20;
+    }
+    if (top < 20) {
+      top = 20;
     }
 
     setTooltipPosition({ top, left });
@@ -238,11 +428,22 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
 
     // For map-container, highlight a center portion instead of full screen
     if (currentStepData.target === ".map-container") {
-      const highlightWidth = Math.min(800, rect.width * 0.7);
+      // Check if sidebar is visible and expanded
+      const sidebar = document.querySelector(".absolute.top-6.left-6");
+      const sidebarRect = sidebar?.getBoundingClientRect();
+      const sidebarWidth = sidebarRect ? sidebarRect.width : 0;
+
+      // Calculate available space for highlight (excluding sidebar)
+      const availableLeft =
+        sidebarWidth > 0 && sidebarRect ? sidebarRect.right + 20 : rect.left;
+      const availableWidth = rect.width - (availableLeft - rect.left);
+
+      const highlightWidth = Math.min(800, availableWidth * 0.8);
       const highlightHeight = Math.min(600, rect.height * 0.7);
+
       return {
         top: rect.top + (rect.height - highlightHeight) / 2,
-        left: rect.left + (rect.width - highlightWidth) / 2,
+        left: availableLeft + (availableWidth - highlightWidth) / 2,
         width: highlightWidth,
         height: highlightHeight,
       };
@@ -258,12 +459,10 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       };
     }
 
-    // For buttons (national, stats, reset, export), extend highlight area
+    // For buttons (stats, reset), extend highlight area
     if (
-      currentStepData.target === '[data-tour="national-button"]' ||
       currentStepData.target === '[data-tour="stats-button"]' ||
-      currentStepData.target === '[data-tour="reset-button"]' ||
-      currentStepData.target === '[data-tour="export-button"]'
+      currentStepData.target === '[data-tour="reset-button"]'
     ) {
       return {
         top: rect.top - 12,
@@ -273,13 +472,25 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       };
     }
 
-    // For layer buttons container
+    // For layer buttons container - handle sidebar expanded state
     if (currentStepData.target === '[data-tour="layer-buttons"]') {
+      // In step 3, sidebar might be expanded after province click in step 2
+      // Make sure highlight covers the actual element position
       return {
         top: rect.top - 12,
         left: rect.left - 12,
         width: rect.width + 24,
         height: rect.height + 24,
+      };
+    }
+
+    // For toolbar (final step)
+    if (currentStepData.target === '[data-tour="toolbar"]') {
+      return {
+        top: rect.top - 8,
+        left: rect.left - 8,
+        width: rect.width + 16,
+        height: rect.height + 16,
       };
     }
 
@@ -293,17 +504,45 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   };
 
   const getTooltipClass = () => {
-    const baseClass =
-      "absolute z-[10002] transform transition-all duration-300";
+    const baseClass = "absolute transform transition-all duration-300";
 
     // For welcome screen, center it
     if (currentStepData.target === "body") {
       return `${baseClass} -translate-x-1/2 -translate-y-1/2`;
     }
 
-    // For map-container, position on left without translation
+    // For map-container, no translation (absolute positioning)
     if (currentStepData.target === ".map-container") {
+      return `${baseClass}`;
+    }
+
+    // For sidebar elements (layer buttons, stats, reset), no horizontal translation
+    if (
+      currentStepData.target === '[data-tour="layer-buttons"]' ||
+      currentStepData.target === '[data-tour="stats-button"]' ||
+      currentStepData.target === '[data-tour="reset-button"]'
+    ) {
       return `${baseClass} -translate-y-1/2`;
+    }
+
+    // For statistics panel (right side), check if we need left or bottom positioning
+    if (currentStepData.target === ".statistics-panel") {
+      const target = document.querySelector(currentStepData.target);
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        const tooltipWidth = 384;
+
+        // If not enough space on left, position below (no translation)
+        if (rect.left - 30 - tooltipWidth < 20) {
+          return `${baseClass} -translate-x-1/2`;
+        }
+      }
+      return `${baseClass} -translate-x-full -translate-y-1/2`;
+    }
+
+    // For toolbar (final step), center horizontally below
+    if (currentStepData.target === '[data-tour="toolbar"]') {
+      return `${baseClass} -translate-x-1/2`;
     }
 
     switch (currentStepData.position) {
@@ -323,49 +562,64 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   return (
     <>
       {/* Dark Overlay with hole for highlighted element */}
-      <div className="fixed inset-0 z-10000 animate-fadeIn pointer-events-none">
+      <div className="fixed inset-0 z-50 animate-fadeIn pointer-events-none">
         {currentStepData.target === "body" ? (
           // Full overlay for welcome screen
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm pointer-events-none"></div>
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm pointer-events-auto"></div>
         ) : (
           // Four-panel overlay creating a hole for the highlighted element
           <>
             {(() => {
               const style = getHighlightStyle();
+              // If no valid style (element not found), don't render overlay
+              if (!style.width || !style.height) {
+                return (
+                  <div className="absolute inset-0 bg-black/70 backdrop-blur-sm pointer-events-none"></div>
+                );
+              }
               return (
                 <>
-                  {/* Top panel */}
+                  {/* Top panel - BLOCKS clicks */}
                   <div
-                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
+                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm pointer-events-auto cursor-not-allowed"
                     style={{
                       top: 0,
                       height: `${style.top}px`,
                     }}
+                    onClick={(e) => e.stopPropagation()}
                   />
-                  {/* Bottom panel */}
+                  {/* Bottom panel - BLOCKS clicks */}
                   <div
-                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
+                    className="absolute left-0 right-0 bg-black/70 backdrop-blur-sm pointer-events-auto cursor-not-allowed"
                     style={{
                       top: `${(style.top || 0) + (style.height || 0)}px`,
                       bottom: 0,
                     }}
+                    onClick={(e) => e.stopPropagation()}
                   />
-                  {/* Left panel */}
+                  {/* Left panel - BLOCKS clicks */}
                   <div
-                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
+                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm pointer-events-auto cursor-not-allowed"
                     style={{
                       left: 0,
                       width: `${style.left}px`,
                     }}
+                    onClick={(e) => e.stopPropagation()}
                   />
-                  {/* Right panel */}
+                  {/* Right panel - BLOCKS clicks */}
                   <div
-                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm pointer-events-auto"
+                    className="absolute top-0 bottom-0 bg-black/70 backdrop-blur-sm pointer-events-auto cursor-not-allowed"
                     style={{
                       left: `${(style.left || 0) + (style.width || 0)}px`,
                       right: 0,
                     }}
+                    onClick={(e) => e.stopPropagation()}
                   />
+
+                  {/* IMPORTANT: Highlighted area - ALLOWS clicks to pass through */}
+                  {/* This transparent div sits on top of the highlighted element */}
+                  {/* pointer-events-none makes it invisible to clicks */}
+                  <div className="absolute pointer-events-none" style={style} />
                 </>
               );
             })()}
@@ -373,44 +627,53 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
         )}
 
         {/* Highlight border for the cutout */}
-        {currentStepData.target !== "body" && (
-          <div
-            className={`absolute border-4 rounded-lg transition-all duration-500 pointer-events-none ${
-              currentStepData.highlightPulse && !actionCompleted
-                ? "border-blue-400 animate-pulse"
-                : actionCompleted
-                ? "border-green-400"
-                : "border-blue-400"
-            }`}
-            style={getHighlightStyle()}
-          >
-            {/* Click hint for map step - only show when waiting for action */}
-            {currentStepData.target === ".map-container" &&
-              currentStepData.waitForAction &&
-              !actionCompleted && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="bg-blue-500 text-white px-6 py-3 rounded-full shadow-lg animate-bounce flex items-center gap-2">
-                    <svg
-                      className="w-6 h-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
-                      />
-                    </svg>
-                    <span className="font-semibold">
-                      Klik provinsi mana saja!
-                    </span>
-                  </div>
+        {currentStepData.target !== "body" &&
+          (() => {
+            const style = getHighlightStyle();
+            if (!style.width || !style.height) return null;
+
+            return (
+              <>
+                {/* Visual border - pointer-events-none allows clicks through */}
+                <div
+                  className={`absolute border-4 rounded-lg transition-all duration-500 pointer-events-none ${
+                    currentStepData.highlightPulse && !actionCompleted
+                      ? "border-blue-400 animate-pulse"
+                      : actionCompleted
+                      ? "border-green-400"
+                      : "border-blue-400"
+                  }`}
+                  style={style}
+                >
+                  {/* Click hint for map step - only show when waiting for action */}
+                  {currentStepData.target === ".map-container" &&
+                    currentStepData.waitForAction &&
+                    !actionCompleted && (
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div className="bg-blue-500 text-white px-6 py-3 rounded-full shadow-lg animate-bounce flex items-center gap-2">
+                          <svg
+                            className="w-6 h-6"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+                            />
+                          </svg>
+                          <span className="font-semibold">
+                            Klik provinsi mana saja!
+                          </span>
+                        </div>
+                      </div>
+                    )}
                 </div>
-              )}
-          </div>
-        )}
+              </>
+            );
+          })()}
       </div>
 
       {/* Tooltip */}
@@ -419,6 +682,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
         style={{
           top: `${tooltipPosition.top}px`,
           left: `${tooltipPosition.left}px`,
+          zIndex: 10000,
         }}
       >
         <div className="bg-white rounded-xl shadow-2xl max-w-sm border-2 border-blue-400 overflow-hidden">
