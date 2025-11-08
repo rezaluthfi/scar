@@ -39,39 +39,52 @@ const content = {
         },
         {
           id: 2,
-          title: "Deforestation in Sumatra",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Dynamics of Deforestation in Indonesia: Trends, Causes, and Ecological Implications",
+          subtitle:
+            "Comprehensive Analysis of Indonesia's Deforestation Crisis",
           category: "Deforestation",
           author: "SCAR Research Team",
-          date: "January 10, 2025",
-          readTime: "6 min read",
-          image: null,
-          imageCredit: null,
+          date: "November 8, 2025",
+          readTime: "10 min read",
+          image: "/images/articles/img-article-2.jpg",
+          imageCredit: "Source: freepik.com (tree stumps surrounded)",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+            "Changes in forest cover in Indonesia show a significant decline over the past two decades. According to Global Forest Watch analysis (University of Maryland / WRI), from 2001 to 2024 Indonesia lost approximately 32 million hectares of tree cover (≈20% of 2000 cover) with about 1.0 Gt CO₂e emissions from primary forest loss in recent years. National statistical data also records net deforestation in various provinces throughout the last decade showing a declining rate in recent years but still indicating regional deforestation hotspots.",
+            "The main causes of deforestation in Indonesia are multiple and interrelated, such as conversion of forests for large-scale plantations (especially palm oil and pulp-paper industry), mining (including nickel), logging, and fires as well as small to medium-scale land-use change. Empirical studies examining land-use change patterns and spatial causes found that plantation expansion and mining infrastructure development are dominant contributors to selective deforestation events, while fires mainly worsen damage in peatlands and during El Niño conditions.",
+            "The ecological and climate impacts of deforestation are enormous, namely loss of habitat for endemic species (including orangutans, Sumatran tigers, and mangrove ecosystems), degradation of water and soil quality, and large-scale carbon release especially from peatland conversion which proportionally contributes high emissions per hectare. Landscape restoration studies and scientific reviews confirm that forest degradation and fragmentation accelerate biodiversity decline and reduce ecosystem functions important for climate resilience and local community ecosystem services.",
+            "Official reports from the Ministry of Environment and Forestry (KLHK) and national policy documents show efforts to reduce the rate of forest cover loss and achieve FOLU Net Sink targets. However, challenges remain significant namely calculation accuracy (differences in forest/cover class definitions), permit violations, illegal land-use change, and the need for policy synergy in mining and agribusiness sectors. For long-term effectiveness, a combination of strengthened satellite-based/ground-truth monitoring, supply chain transparency for commodities, and economic incentive mechanisms for conservation is required.",
           ],
-          references: [],
+          references: [
+            "Global Forest Watch. (2023). Indonesia Deforestation Rates & Statistics. Www.globalforestwatch.org. https://www.globalforestwatch.org/dashboards/country/IDN/",
+            "Indonesia, B.-S. (2024, January 15). Deforestation Rate (Netto) in Indonesia, Inside and Outside Forest Area 2013-2022 (Ha/year) - Statistical Data. Www.bps.go.id. https://www.bps.go.id/en/statistics-table/1/MjA4MSMx/deforestation-rate--netto--in-indonesia--inside-and-outside-forest-area-2013-2022--ha-year-.html",
+            "Indrajaya, Y., Yuwati, T. W., Lestari, S., Winarno, B., Narendra, B. H., Nugroho, H. Y. S. H., Rachmanadi, D., Pratiwi, Turjaman, M., Adi, R. N., Savitri, E., Putra, P. B., Santosa, P. B., Nugroho, N. P., Cahyono, S. A., Wahyuningtyas, R. S., Prayudyaningsih, R., Halwany, W., Siarudin, M., & Widiyanto, A. (2022). Tropical Forest Landscape Restoration in Indonesia: A Review. Land, 11(3), 328. https://doi.org/10.3390/land11030328",
+            "Perdinan, Tjahjono, R. E. P., Infrawan, D. Y. D., Aprilia, S., Adi, R. F., Basit, R. A., Wibowo, A., Kardono, & Wijanarko, K. (2023). Translation of International Frameworks and National Policies on Climate Change, Land Degradation, and Biodiversity to Develop Integrated Risk Assessment for Watershed Management in Indonesia. Watershed Ecology and the Environment. https://doi.org/10.1016/j.wsee.2023.10.001",
+          ],
         },
         {
           id: 3,
-          title: "Climate Change Impact",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Indonesia's Vulnerability to Climate Change: Threats and Mitigation Strategies",
+          subtitle:
+            "Comprehensive Analysis of Climate Change Impacts and Adaptation Measures",
           category: "Climate Change",
           author: "SCAR Research Team",
-          date: "January 5, 2025",
-          readTime: "7 min read",
-          image: null,
-          imageCredit: null,
+          date: "November 10, 2025",
+          readTime: "9 min read",
+          image: "/images/articles/img-article-3.jpg",
+          imageCredit: "Source: freepik.com",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+            "Climate change has become a multidimensional challenge for Indonesia with far-reaching consequences from upstream to downstream sectors. As a tropical archipelagic country with diverse ecosystems and a large population, Indonesia faces high vulnerability to global climate conditions. Increasing average temperatures, changing rainfall patterns, and increased frequency of extreme weather events such as floods and droughts have become increasingly evident impacts.",
+            "Global climate change poses serious threats to various important sectors in Indonesia. In the agricultural sector, uncertainty in seasonal patterns disrupts planting cycles that can trigger crop failures and directly impact food security and farmers' livelihoods. In coastal areas, rising sea levels due to global ice melting, which is further exacerbated by land subsidence, especially in major cities like Jakarta and Semarang. In addition, marine ecosystems are experiencing significant pressure. Increasing sea surface temperatures have triggered widespread coral bleaching phenomena that threaten marine biodiversity and reduce the potential of national fisheries resources. With the complexity of the impacts occurring, Indonesia requires more planned, integrated, and sustainable climate change adaptation and mitigation strategies. Strengthening the capacity of government, private sector, and society becomes key in reducing risks and ensuring national development continues without sacrificing the environment.",
+            "To curb the rate of climate change, various efforts need to be carried out consistently. Ecosystem restoration such as forest rehabilitation, mangrove replanting, and protection of watersheds plays an important role in increasing carbon absorption and maintaining environmental balance. In addition, the transition to renewable energy, such as solar, wind, and geothermal power, becomes a strategic step to reduce dependence on fossil fuels. In the urban sector, the application of environmentally friendly transportation, recycling-based waste management, and reduction of single-use plastic use also help reduce greenhouse gas emissions. At the individual level, lifestyle changes such as energy saving, consumption of sustainable local products, and more environmentally conscious eating patterns also make significant contributions. All these efforts will only be effective if supported by strong policies, continuous public education, and broad collaboration between parties.",
           ],
-          references: [],
+          references: [
+            "Aldrian, E., Pengkajian, B., & Teknologi, P. (2011). Adaptasi dan Mitigasi Perubahan Iklim di Indonesia.",
+            "Muh Aris Marfai. (2017). Pemodelan Spasial Bahaya Banjir Rob Berdasarkan Skenario Perubahan Iklim Dan Dampaknya Di Pesisir Pekalongan. INA-Rxiv (OSF Preprints). https://doi.org/10.31227/osf.io/wzter",
+            "Handoko, E. Y., Yuwono, & Ariani, R. (2020). Analisis Kenaikan Muka Air Laut Indonesia Tahun 1993-2018 Menggunakan Data Altimetri. Geoid, 15(1), 58. https://doi.org/10.12962/j24423998.v15i1.3958",
+            "Surmaini, E., Supriatin, L. S., & Sarvina, Y. (2023). Dampak Perubahan Iklim pada Sektor Prioritas. Teknologi Dan Kearifan Lokal Untuk Adaptasi Perubahan Iklim. https://doi.org/10.55981/brin.901.c716",
+          ],
         },
       ],
     },
@@ -113,39 +126,51 @@ const content = {
         },
         {
           id: 2,
-          title: "Deforestasi di Sumatera",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Dinamika Deforestasi di Indonesia: Tren, Penyebab, dan Implikasi Ekologis",
+          subtitle: "Analisis Komprehensif Krisis Deforestasi Indonesia",
           category: "Deforestasi",
           author: "Tim Riset SCAR",
-          date: "10 Januari 2025",
-          readTime: "6 menit baca",
-          image: null,
-          imageCredit: null,
+          date: "8 November 2025",
+          readTime: "10 menit baca",
+          image: "/images/articles/img-article-2.jpg",
+          imageCredit: "Sumber: freepik.com (tree stumps surrounded)",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+            "Perubahan tutupan hutan di Indonesia menunjukkan penurunan yang signifikan selama dua dekade terakhir. Menurut analisis Global Forest Watch (University of Maryland / WRI), dari tahun 2001 hingga 2024 Indonesia kehilangan sekitar 32 juta hektar tutupan pohon (≈20% dari tutupan tahun 2000) dengan emisi sekitar 1.0 Gt CO₂e dari kehilangan hutan primer dalam beberapa tahun terakhir. Data statistik nasional juga mencatat deforestasi netto di berbagai provinsi sepanjang dekade terakhir menunjukkan penurunan laju dalam beberapa tahun terakhir namun masih menunjukkan hotspot deforestasi regional.",
+            "Penyebab utama deforestasi di Indonesia bersifat multipel dan saling terkait, seperti konversi hutan untuk perkebunan skala besar (terutama kelapa sawit dan pulp-kertas), pertambangan (termasuk nikel), penebangan kayu, dan kebakaran serta perubahan penggunaan lahan skala kecil hingga menengah. Kajian empiris yang meneliti pola perubahan penggunaan lahan dan penyebab spasial menemukan bahwa ekspansi perkebunan dan pengembangan infrastruktur pertambangan merupakan kontributor dominan terhadap kejadian deforestasi selektif, sementara kebakaran terutama memperburuk kerusakan di lahan gambut dan selama kondisi El Niño.",
+            "Dampak ekologis dan iklim dari deforestasi sangat besar, yaitu kehilangan habitat bagi spesies endemik (termasuk orangutan, harimau sumatra, dan ekosistem mangrove), degradasi kualitas air dan tanah, serta pelepasan karbon berskala besar terutama dari konversi lahan gambut yang secara proporsional berkontribusi tinggi emisi per hektar. Kajian restorasi lanskap dan tinjauan ilmiah mengkonfirmasi bahwa degradasi hutan dan fragmentasi mempercepat penurunan keanekaragaman hayati dan mengurangi fungsi ekosistem penting untuk ketahanan iklim dan jasa ekosistem masyarakat lokal.",
+            "Laporan resmi dari Kementerian Lingkungan Hidup dan Kehutanan (KLHK) dan dokumen kebijakan nasional menunjukkan upaya untuk mengurangi laju kehilangan tutupan hutan dan mencapai target FOLU Net Sink. Namun tantangan tetap signifikan yaitu akurasi perhitungan (perbedaan definisi kelas hutan/tutupan), pelanggaran izin, perubahan penggunaan lahan ilegal, dan kebutuhan sinergi kebijakan di sektor pertambangan dan agribisnis. Untuk efektivitas jangka panjang, diperlukan kombinasi penguatan pemantauan berbasis satelit/ground-truth, transparansi rantai pasok komoditas, dan mekanisme insentif ekonomi untuk konservasi.",
           ],
-          references: [],
+          references: [
+            "Global Forest Watch. (2023). Indonesia Deforestation Rates & Statistics. Www.globalforestwatch.org. https://www.globalforestwatch.org/dashboards/country/IDN/",
+            "Indonesia, B.-S. (2024, January 15). Deforestation Rate (Netto) in Indonesia, Inside and Outside Forest Area 2013-2022 (Ha/year) - Statistical Data. Www.bps.go.id. https://www.bps.go.id/en/statistics-table/1/MjA4MSMx/deforestation-rate--netto--in-indonesia--inside-and-outside-forest-area-2013-2022--ha-year-.html",
+            "Indrajaya, Y., Yuwati, T. W., Lestari, S., Winarno, B., Narendra, B. H., Nugroho, H. Y. S. H., Rachmanadi, D., Pratiwi, Turjaman, M., Adi, R. N., Savitri, E., Putra, P. B., Santosa, P. B., Nugroho, N. P., Cahyono, S. A., Wahyuningtyas, R. S., Prayudyaningsih, R., Halwany, W., Siarudin, M., & Widiyanto, A. (2022). Tropical Forest Landscape Restoration in Indonesia: A Review. Land, 11(3), 328. https://doi.org/10.3390/land11030328",
+            "Perdinan, Tjahjono, R. E. P., Infrawan, D. Y. D., Aprilia, S., Adi, R. F., Basit, R. A., Wibowo, A., Kardono, & Wijanarko, K. (2023). Translation of International Frameworks and National Policies on Climate Change, Land Degradation, and Biodiversity to Develop Integrated Risk Assessment for Watershed Management in Indonesia. Watershed Ecology and the Environment. https://doi.org/10.1016/j.wsee.2023.10.001",
+          ],
         },
         {
           id: 3,
-          title: "Dampak Perubahan Iklim",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Kerentanan Indonesia terhadap Perubahan Iklim: Ancaman dan Strategi Mitigasi",
+          subtitle:
+            "Analisis Komprehensif Dampak Perubahan Iklim dan Langkah Adaptasi",
           category: "Perubahan Iklim",
           author: "Tim Riset SCAR",
-          date: "5 Januari 2025",
-          readTime: "7 menit baca",
-          image: null,
-          imageCredit: null,
+          date: "10 November 2025",
+          readTime: "9 menit baca",
+          image: "/images/articles/img-article-3.jpg",
+          imageCredit: "Sumber: freepik.com",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+            "Perubahan iklim telah menjadi tantangan multidimensi bagi Indonesia dengan konsekuensi yang meluas mulai dari sektor hulu hingga hilir. Sebagai negara kepulauan tropis yang memiliki keragaman ekosistem dan jumlah penduduk yang besar, Indonesia menghadapi kerentanan tinggi terhadap perubahan kondisi iklim global. Peningkatan suhu rata-rata, perubahan pola curah hujan, dan peningkatan frekuensi kejadian cuaca ekstrem seperti banjir dan kekeringan menjadi dampak yang kian nyata.",
+            "Perubahan iklim global memberikan ancaman serius bagi berbagai sektor penting di Indonesia. Pada sektor pertanian, ketidakpastian pola musim mengakibatkan terganggunya siklus tanam yang berpotensi memicu gagal panen dan berdampak langsung terhadap ketahanan pangan serta sumber penghasilan petani. Di wilayah pesisir, kenaikan muka air laut akibat pencairan es global yang semakin diperburuk oleh penurunan permukaan tanah (land subsidence), terutama di kota-kota besar seperti Jakarta dan Semarang. Selain itu, ekosistem laut turut mengalami tekanan signifikan. Peningkatan suhu permukaan laut telah memicu fenomena pemutihan karang (coral bleaching) secara luas yang mengancam keanekaragaman hayati laut dan menurunkan potensi sumber daya perikanan nasional. Dengan kompleksitas dampak yang terjadi, Indonesia memerlukan strategi adaptasi dan mitigasi perubahan iklim yang lebih terencana, terintegrasi, dan berkelanjutan. Penguatan kapasitas pemerintah, sektor swasta, dan masyarakat menjadi kunci dalam mengurangi risiko dan memastikan pembangunan nasional tetap berlanjut tanpa mengorbankan lingkungan.",
+            "Untuk menekan laju perubahan iklim, berbagai upaya perlu dilakukan secara konsisten. Restorasi ekosistem seperti rehabilitasi hutan, penanaman kembali mangrove, dan perlindungan daerah aliran sungai memiliki peran penting dalam meningkatkan penyerapan karbon dan menjaga keseimbangan lingkungan. Selain itu, peralihan menuju energi terbarukan, seperti tenaga surya, angin, dan panas bumi menjadi langkah strategis untuk mengurangi ketergantungan pada bahan bakar fosil. Di sektor perkotaan, penerapan transportasi ramah lingkungan, pengelolaan sampah berbasis daur ulang, dan pengurangan penggunaan plastik sekali pakai turut membantu menurunkan emisi gas rumah kaca. Pada tingkat individu, perubahan gaya hidup seperti penghematan energi, konsumsi produk lokal berkelanjutan, dan pola makan yang lebih sadar lingkungan juga memberikan kontribusi signifikan. Keseluruhan upaya tersebut hanya akan efektif apabila didukung oleh kebijakan yang kuat, edukasi publik yang berkelanjutan, dan kolaborasi antar pihak secara luas.",
           ],
-          references: [],
+          references: [
+            "Aldrian, E., Pengkajian, B., & Teknologi, P. (2011). Adaptasi dan Mitigasi Perubahan Iklim di Indonesia.",
+            "Muh Aris Marfai. (2017). Pemodelan Spasial Bahaya Banjir Rob Berdasarkan Skenario Perubahan Iklim Dan Dampaknya Di Pesisir Pekalongan. INA-Rxiv (OSF Preprints). https://doi.org/10.31227/osf.io/wzter",
+            "Handoko, E. Y., Yuwono, & Ariani, R. (2020). Analisis Kenaikan Muka Air Laut Indonesia Tahun 1993-2018 Menggunakan Data Altimetri. Geoid, 15(1), 58. https://doi.org/10.12962/j24423998.v15i1.3958",
+            "Surmaini, E., Supriatin, L. S., & Sarvina, Y. (2023). Dampak Perubahan Iklim pada Sektor Prioritas. Teknologi Dan Kearifan Lokal Untuk Adaptasi Perubahan Iklim. https://doi.org/10.55981/brin.901.c716",
+          ],
         },
       ],
     },
@@ -163,6 +188,8 @@ export default function ArticlePage() {
   const router = useRouter();
   const [language, setLanguage] = useState<Language>("en");
   const [article, setArticle] = useState<any>(null);
+  // Track initial load so we don't flash 'not found' before lookup completes
+  const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
     // Get language from localStorage or default to 'en'
@@ -180,6 +207,7 @@ export default function ArticlePage() {
       (item) => item.id === articleId
     );
     setArticle(foundArticle);
+    setIsInitializing(false); // finished initial lookup
 
     // Create a custom event listener for language changes within the same page
     const handleLanguageChange = () => {
@@ -199,6 +227,11 @@ export default function ArticlePage() {
 
     return () => clearInterval(intervalId);
   }, [params.id]);
+
+  // While we're initializing, don't render NotFound or the full page
+  if (isInitializing) {
+    return null;
+  }
 
   if (!article) {
     return (
@@ -230,7 +263,11 @@ export default function ArticlePage() {
       <div className="bg-slate-800 border-b border-slate-700 shrink-0">
         <div className="max-w-4xl mx-auto px-6 py-4">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => {
+              // Mark that we're returning from article page
+              sessionStorage.setItem("returning_from_article", "true");
+              router.push("/");
+            }}
             className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -240,7 +277,7 @@ export default function ArticlePage() {
       </div>
 
       {/* Content - Scrollable */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto custom-scrollbar">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -333,19 +370,19 @@ export default function ArticlePage() {
             )}
 
             {/* Navigation Buttons */}
-            <div className="flex justify-between items-center mt-16 pt-8 border-t border-slate-700">
-              <div className="flex-1">
+            <div className="flex justify-between items-center mt-16 pt-8 border-t border-slate-700 gap-4">
+              <div className="flex-1 min-w-0">
                 {prevId && (
                   <button
                     onClick={() => router.push(`/articles/${prevId}`)}
-                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer w-full"
                   >
-                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                    <div className="text-left">
+                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform shrink-0" />
+                    <div className="text-left min-w-0 flex-1">
                       <div className="text-xs text-white/60 mb-1">
                         {content[language].previous}
                       </div>
-                      <div className="font-medium text-sm">
+                      <div className="font-medium text-sm truncate">
                         {content[language].articles.items[prevId - 1].title}
                       </div>
                     </div>
@@ -353,21 +390,21 @@ export default function ArticlePage() {
                 )}
               </div>
 
-              <div className="flex-1 flex justify-end">
+              <div className="flex-1 min-w-0 flex justify-end">
                 {nextId && (
                   <button
                     onClick={() => router.push(`/articles/${nextId}`)}
-                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer w-full"
                   >
-                    <div className="text-right">
+                    <div className="text-right min-w-0 flex-1">
                       <div className="text-xs text-white/60 mb-1">
                         {content[language].next}
                       </div>
-                      <div className="font-medium text-sm">
+                      <div className="font-medium text-sm truncate">
                         {content[language].articles.items[nextId - 1].title}
                       </div>
                     </div>
-                    <ArrowLeft className="w-5 h-5 rotate-180 group-hover:translate-x-1 transition-transform" />
+                    <ArrowLeft className="w-5 h-5 rotate-180 group-hover:translate-x-1 transition-transform shrink-0" />
                   </button>
                 )}
               </div>

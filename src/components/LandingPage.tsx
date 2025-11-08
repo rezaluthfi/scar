@@ -113,26 +113,28 @@ const content = {
         {
           id: 2,
           title: "Learn About Restoration",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Restoration for the Future",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Restoration or ecosystem recovery is the effort to help nature repair itself. Essentially, ecosystems have a natural ability to regenerate. Even without active human intervention, a degraded forest can recover over time. However, passive restoration only succeeds when human disturbances—such as logging, encroachment, or land-use conversion—are absent. Active restoration involves replanting vegetation and applying scientific techniques to accelerate natural succession. The core principle is simple: restoration aims to return degraded ecosystems to a healthy, functional state.",
+            "When ecosystems recover, the resulting environmental quality improves. Wildlife can occupy suitable habitats, reducing potential human–wildlife conflict. The risk of zoonotic disease spread also decreases because disease-carrying organisms remain in their natural habitats. In other words, healthy ecosystems are critical not only for biodiversity but also for human health and safety.",
+            "Without restoration, environmental degradation continues and its impacts widen. Lost vegetation can no longer hold water and soil, increasing susceptibility to floods, landslides, and soil degradation. Biodiversity declines as habitats become unable to support plants and animals. These changes also affect the climate and raise carbon emissions to the atmosphere. In the long term, these damages directly impact human well-being, from reduced clean water supplies and lost food and medicine sources to increased vulnerability to environmental disasters. Let's optimize restoration potential through collaboration and concrete action.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-2.jpg",
+          imagePosition: 1,
+          imageCredit: null,
         },
         {
           id: 3,
           title: "Learn About SDGs",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Sustainable Development Goals (SDGs)",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Sustainable Development Goals (SDGs) are the global development agenda launched by the United Nations to promote human well-being while preserving the environment. The SDGs guide countries toward equitable, inclusive, and sustainable development through cross-sector and international cooperation. This agenda informs policy and action so that economic progress, social stability, and environmental protection advance together for current and future generations.",
+            "17 SDG goals include targets such as No Poverty, Zero Hunger, Good Health and Well-being, Quality Education, Gender Equality, Clean Water and Sanitation, Affordable Clean Energy, Decent Work and Economic Growth, Industry/Innovation/Infrastructure, Reduced Inequalities, Sustainable Cities and Communities, Responsible Consumption and Production, Climate Action, Life Below Water, Life on Land, Peace/Justice/Strong Institutions, and Partnerships for the Goals.",
+            "Achieving the SDGs requires integrated action across sectors and scales — from local restoration and conservation to national policy and international collaboration. SCAR contributes to several SDGs by providing spatial data, carbon assessments, and restoration guidance that help align environmental management with sustainable development objectives.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-3.jpg",
+          imagePosition: 1,
+          imageCredit: null,
         },
       ],
     },
@@ -156,27 +158,31 @@ const content = {
         },
         {
           id: 2,
-          title: "Deforestation in Sumatra",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Dynamics of Deforestation in Indonesia: Trends, Causes, and Ecological Implications",
+          subtitle:
+            "Comprehensive Analysis of Indonesia's Deforestation Crisis",
           category: "Deforestation",
           excerpt:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
-          image: null,
-          imageCredit: null,
-          date: "2025-01-10",
-          readTime: "6 min read",
+            "Indonesia's forest cover has shown significant decline over the past two decades. According to Global Forest Watch analysis, from 2001 to 2024 Indonesia lost approximately 32 million hectares of tree cover... with major causes including large-scale plantation conversion, mining, logging, and land-use change.",
+          image: "/images/articles/img-article-2.jpg",
+          imageCredit: "Source: freepik.com (tree stumps surrounded)",
+          date: "2025-11-08",
+          readTime: "10 min read",
         },
         {
           id: 3,
-          title: "Climate Change Impact",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Indonesia's Vulnerability to Climate Change: Threats and Mitigation Strategies",
+          subtitle:
+            "Comprehensive Analysis of Climate Change Impacts and Adaptation Measures",
           category: "Climate Change",
           excerpt:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
-          image: null,
-          imageCredit: null,
-          date: "2025-01-05",
-          readTime: "7 min read",
+            "Climate change has become a multidimensional challenge for Indonesia with far-reaching consequences from upstream to downstream sectors. As a tropical archipelagic country with diverse ecosystems and a large population, Indonesia faces high vulnerability to global climate conditions...",
+          image: "/images/articles/img-article-3.jpg",
+          imageCredit: "Source: freepik.com",
+          date: "2025-11-10",
+          readTime: "9 min read",
         },
       ],
     },
@@ -321,26 +327,28 @@ const content = {
         {
           id: 2,
           title: "Pelajari Tentang Restorasi",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Restorasi untuk Masa Depan",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Restorasi atau pemulihan ekosistem adalah upaya untuk membantu alam memperbaiki diri. Pada dasarnya, ekosistem memiliki kemampuan alami untuk beregenerasi. Tanpa intervensi sekalipun, hutan yang rusak sebenarnya dapat pulih kembali. Namun, proses pemulihan secara alami (restorasi pasif) hanya dapat berlangsung jika tidak ada gangguan manusia, seperti penebangan, perambahan lahan, atau perubahan fungsi kawasan hutan. Sementara itu, restorasi aktif dilakukan melalui penanaman kembali vegetasi serta penerapan berbagai kajian ilmiah dan teknik penanaman untuk mempercepat proses suksesi alami. Prinsip dasarnya sederhana, yaitu restorasi bertujuan mengembalikan kondisi ekosistem yang terdegradasi agar kembali sehat dan berfungsi kembali seperti awal.",
+            "Ketika ekosistem pulih, kualitas lingkungan yang dihasilkan juga meningkat. Satwa liar dapat hidup di habitat yang sesuai sehingga mengurangi potensi konflik dengan manusia. Selain itu, risiko muncul dan menyebarnya penyakit zoonosis juga menurun karena organisme pembawa penyakit tetap berada di habitat alaminya. Dengan kata lain, ekosistem yang sehat bukan hanya penting bagi keanekaragaman hayati, tetapi juga bagi kesehatan dan keselamatan manusia.",
+            "Tanpa adanya restorasi, kerusakan lingkungan akan berlangsung secara terus-menerus dan membawa dampak yang semakin luas. Vegetasi yang hilang tidak dapat lagi menahan air dan tanah sehingga rawan memicu banjir, longsor, dan penurunan kualitas tanah. Keanekaragaman hayati akan terus menurun karena habitat alami tidak lagi mampu mendukung kehidupan satwa dan tumbuhan. Perubahannya juga memengaruhi iklim dan meningkatkan emisi karbon ke atmosfer. Dalam jangka panjang, kerusakan tersebut berpengaruh langsung pada kualitas hidup manusia, mulai dari berkurangnya sumber air bersih, hilangnya sumber pangan dan obat-obatan alami hingga meningkatnya kerentanan terhadap bencana lingkungan. Mari kita optimalkan potensi restorasi dengan kolaborasi dan tindakan nyata.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-2.jpg",
+          imagePosition: 1,
+          imageCredit: null,
         },
         {
           id: 3,
           title: "Pelajari Tentang SDGs",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Sustainable Development Goals (SDGs)",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Sustainable Development Goals (SDGs) merupakan agenda pembangunan global yang dicanangkan oleh Perserikatan Bangsa-Bangsa untuk mendorong terciptanya kesejahteraan manusia sekaligus menjaga kelestarian lingkungan. SDGs bertujuan untuk mengarahkan negara-negara di dunia menuju pembangunan yang berkeadilan, inklusif, dan berkelanjutan melalui kerja sama lintas sektor dan lintas negara. Agenda ini menjadi panduan dalam pengambilan kebijakan dan tindakan agar kemajuan ekonomi, stabilitas sosial, dan perlindungan lingkungan dapat berjalan seimbang untuk generasi sekarang maupun yang akan datang.",
+            "17 Tujuan SDGs meliputi upaya seperti Tanpa Kemiskinan, Tanpa Kelaparan, Kesehatan dan Kesejahteraan, Pendidikan Berkualitas, Kesetaraan Gender, Air Bersih dan Sanitasi Layak, Energi Bersih dan Terjangkau, Pekerjaan Layak dan Pertumbuhan Ekonomi, Industri/Inovasi/Infrastruktur, Berkurangnya Kesenjangan, Kota dan Permukiman Berkelanjutan, Konsumsi dan Produksi Berkelanjutan, Penanganan Perubahan Iklim, Ekosistem Laut, Ekosistem Daratan, Perdamaian/Keadilan/Institusi Kuat, dan Kemitraan untuk Tujuan Bersama.",
+            "Pencapaian SDGs membutuhkan aksi terintegrasi di berbagai sektor dan skala—dari restorasi dan konservasi lokal hingga kebijakan nasional dan kerja sama internasional. SCAR berkontribusi pada beberapa SDGs dengan menyediakan data spasial, penilaian karbon, dan panduan restorasi yang membantu menyelaraskan pengelolaan lingkungan dengan tujuan pembangunan berkelanjutan.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-3.jpg",
+          imagePosition: 1,
+          imageCredit: null,
         },
       ],
     },
@@ -364,27 +372,30 @@ const content = {
         },
         {
           id: 2,
-          title: "Deforestasi di Sumatera",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Dinamika Deforestasi di Indonesia: Tren, Penyebab, dan Implikasi Ekologis",
+          subtitle: "Analisis Komprehensif Krisis Deforestasi Indonesia",
           category: "Deforestasi",
           excerpt:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
-          image: null,
-          imageCredit: null,
-          date: "2025-01-10",
-          readTime: "6 menit baca",
+            "Perubahan tutupan hutan di Indonesia menunjukkan penurunan yang signifikan selama dua dekade terakhir. Menurut analisis Global Forest Watch, dari 2001 sampai 2024 Indonesia kehilangan sekitar 32 juta ha tutupan pohon... dengan penyebab utama termasuk konversi hutan untuk perkebunan skala besar, pertambangan, pembalakan, dan alih guna lahan.",
+          image: "/images/articles/img-article-2.jpg",
+          imageCredit: "Sumber: freepik.com (tree stumps surrounded)",
+          date: "2025-11-08",
+          readTime: "10 menit baca",
         },
         {
           id: 3,
-          title: "Dampak Perubahan Iklim",
-          subtitle: "Lorem ipsum dolor sit amet",
+          title:
+            "Kerentanan Indonesia terhadap Perubahan Iklim: Ancaman dan Strategi Mitigasi",
+          subtitle:
+            "Analisis Komprehensif Dampak Perubahan Iklim dan Langkah Adaptasi",
           category: "Perubahan Iklim",
           excerpt:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...",
-          image: null,
-          imageCredit: null,
-          date: "2025-01-05",
-          readTime: "7 menit baca",
+            "Perubahan iklim telah menjadi tantangan multidimensi bagi Indonesia dengan konsekuensi yang meluas mulai dari sektor hulu hingga hilir. Sebagai negara kepulauan tropis yang memiliki keragaman ekosistem dan jumlah penduduk yang besar, Indonesia menghadapi kerentanan tinggi terhadap perubahan kondisi iklim global...",
+          image: "/images/articles/img-article-3.jpg",
+          imageCredit: "Sumber: freepik.com",
+          date: "2025-11-10",
+          readTime: "9 menit baca",
         },
       ],
     },
@@ -525,6 +536,90 @@ const icons = {
 };
 
 const LandingPage: React.FC = () => {
+  const [isFirefox, setIsFirefox] = useState(false);
+
+  useEffect(() => {
+    // Detect Firefox browser
+    const isFirefoxBrowser =
+      typeof navigator !== "undefined" &&
+      navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
+    setIsFirefox(isFirefoxBrowser);
+
+    // Add Firefox class to body for CSS targeting
+    if (isFirefoxBrowser) {
+      document.body.classList.add("firefox-browser");
+    }
+  }, []);
+
+  useEffect(() => {
+    // Check if returning from article/material page
+    const savedScrollPosition = localStorage.getItem("scar_scroll_position");
+    const savedSection = localStorage.getItem("scar_current_section");
+    const returningFromArticle = sessionStorage.getItem(
+      "returning_from_article"
+    );
+    const returningFromMaterial = sessionStorage.getItem(
+      "returning_from_material"
+    );
+
+    if (
+      returningFromArticle ||
+      returningFromMaterial ||
+      (savedScrollPosition && savedSection)
+    ) {
+      // Small delay to ensure page is fully rendered
+      setTimeout(() => {
+        // Prioritize explicit returning flags (set by content pages' back buttons)
+        if (returningFromArticle) {
+          // If we have a saved scroll position for articles, use it; otherwise scroll to the articles section
+          if (savedScrollPosition && savedSection === "articles") {
+            window.scrollTo({
+              top: parseInt(savedScrollPosition),
+              behavior: "smooth",
+            });
+          } else {
+            const articlesSection = document.getElementById("articles-section");
+            if (articlesSection) {
+              articlesSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }
+        } else if (returningFromMaterial) {
+          // If we have a saved scroll position for materials, use it; otherwise scroll to the materials section
+          if (savedScrollPosition && savedSection === "materials") {
+            window.scrollTo({
+              top: parseInt(savedScrollPosition),
+              behavior: "smooth",
+            });
+          } else {
+            const materialsSection =
+              document.getElementById("materials-section");
+            if (materialsSection) {
+              materialsSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }
+        } else if (savedScrollPosition && savedSection) {
+          // Generic fallback: restore exact saved position if present
+          window.scrollTo({
+            top: parseInt(savedScrollPosition),
+            behavior: "smooth",
+          });
+        }
+
+        // Clear saved position after restoring
+        localStorage.removeItem("scar_scroll_position");
+        localStorage.removeItem("scar_current_section");
+        sessionStorage.removeItem("returning_from_article");
+        sessionStorage.removeItem("returning_from_material");
+      }, 100);
+    }
+  }, []);
+
   const router = useRouter();
   const [language, setLanguage] = useState<Language>("en");
   const [mounted, setMounted] = useState<boolean>(false);
@@ -590,13 +685,41 @@ const LandingPage: React.FC = () => {
   };
 
   const handleMaterialClick = (id: number) => {
+    // Save current scroll position and section before navigating
+    const scrollY = window.scrollY;
+    const currentSection = getCurrentSection();
+
+    localStorage.setItem("scar_scroll_position", scrollY.toString());
+    localStorage.setItem("scar_current_section", currentSection);
+
     // Navigate to material page
     router.push(`/materials/${id}`);
   };
 
   const handleArticleClick = (id: number) => {
+    // Save current scroll position and section before navigating
+    const scrollY = window.scrollY;
+    const currentSection = getCurrentSection();
+
+    localStorage.setItem("scar_scroll_position", scrollY.toString());
+    localStorage.setItem("scar_current_section", currentSection);
+
     // Navigate to article page
     router.push(`/articles/${id}`);
+  };
+
+  const getCurrentSection = () => {
+    const scrollY = window.scrollY;
+    const windowHeight = window.innerHeight;
+
+    // Define section boundaries (approximate)
+    if (scrollY < windowHeight * 0.5) return "hero";
+    if (scrollY < windowHeight * 1.5) return "features";
+    if (scrollY < windowHeight * 2.5) return "stats";
+    if (scrollY < windowHeight * 3.5) return "about";
+    if (scrollY < windowHeight * 4.5) return "sdgs";
+    if (scrollY < windowHeight * 5.5) return "materials";
+    return "articles";
   };
 
   const getFeatureIcon = (index: number) => {
@@ -1201,8 +1324,8 @@ const LandingPage: React.FC = () => {
           <ScrollReveal delay={0.1}>
             <div className="bg-linear-to-br from-emerald-500/10 to-blue-500/10 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-white/10 mb-24">
               <div className="text-center mb-8">
-                <div className="inline-flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                <div className="flex flex-col sm:inline-flex sm:items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto sm:mx-0">
                     <svg
                       className="w-4 h-4 text-emerald-400"
                       fill="none"
@@ -1217,7 +1340,7 @@ const LandingPage: React.FC = () => {
                       />
                     </svg>
                   </div>
-                  <h2 className="text-3xl font-bold text-white">
+                  <h2 className="text-3xl font-bold text-white text-center sm:text-left">
                     {currentContent.about.title}
                   </h2>
                 </div>
@@ -1239,8 +1362,8 @@ const LandingPage: React.FC = () => {
           <ScrollReveal delay={0.1}>
             <div className="mb-24">
               <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                <div className="flex flex-col sm:inline-flex sm:items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center mx-auto sm:mx-0">
                     <svg
                       className="w-4 h-4 text-cyan-400"
                       fill="none"
@@ -1255,7 +1378,7 @@ const LandingPage: React.FC = () => {
                       />
                     </svg>
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-white">
+                  <h2 className="text-3xl md:text-4xl font-bold text-white text-center sm:text-left">
                     {currentContent.sdgs.title}
                   </h2>
                 </div>
@@ -1273,7 +1396,7 @@ const LandingPage: React.FC = () => {
                     transition={{ delay: index * 0.1 }}
                     whileHover={{ y: -8, scale: 1.02 }}
                     onClick={() => setSelectedSDG(goal.number)}
-                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-cyan-400/30 transition-all duration-300 cursor-pointer"
+                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-cyan-400/30 transition-all duration-300 cursor-pointer firefox-card-fix firefox-animate-in"
                   >
                     <div className="relative h-48 overflow-hidden">
                       <img
@@ -1331,7 +1454,7 @@ const LandingPage: React.FC = () => {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-linear-to-br from-slate-900 to-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] border-2 border-cyan-400/30 shadow-2xl"
+                className="relative bg-linear-to-br from-slate-900 to-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] border-2 border-cyan-400/30 shadow-2xl"
               >
                 {/* Close button */}
                 <button
@@ -1410,7 +1533,7 @@ const LandingPage: React.FC = () => {
 
           {/* Educational Materials Section */}
           <ScrollReveal delay={0.1}>
-            <div className="mb-24">
+            <div id="materials-section" className="mb-24">
               <div className="text-center mb-12">
                 <div className="inline-flex items-center gap-3 mb-4">
                   <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
@@ -1437,100 +1560,126 @@ const LandingPage: React.FC = () => {
                 </p>
               </div>
               <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                {currentContent.materials.items.map((material, index) => (
-                  <motion.div
-                    key={`material-${material.id}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ y: -8, scale: 1.02 }}
-                    onClick={() => handleMaterialClick(material.id)}
-                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-blue-400/30 transition-all duration-300 cursor-pointer"
-                  >
-                    {/* Material Image */}
-                    <div className="relative h-48 overflow-hidden">
-                      {material.image ? (
-                        <img
-                          src={material.image}
-                          alt={`Ilustrasi ${material.title}`}
-                          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-linear-to-br from-blue-400/20 to-blue-500/20 flex items-center justify-center">
-                          <svg
-                            className="w-16 h-16 text-blue-400/60"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.5}
-                              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                            />
-                          </svg>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
-                      <div className="absolute top-4 left-4">
-                        <div className="w-10 h-10 rounded-full bg-linear-to-br from-blue-400 to-blue-500 flex items-center justify-center font-bold text-white text-lg shadow-lg">
-                          {material.id}
-                        </div>
-                      </div>
-                      {/* Type Badge */}
-                      <div className="absolute top-4 right-4">
-                        <div className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/90 text-white">
-                          Educational Material
-                        </div>
-                      </div>
-                    </div>
+                {currentContent.materials.items.map((material, index) => {
+                  const cardExcerpt =
+                    (material as any).excerpt ||
+                    (material.content && material.content.length > 0
+                      ? material.content[0]
+                      : "");
 
-                    {/* Material Content */}
-                    <div className="p-6">
-                      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">
-                        {material.title}
-                      </h3>
-                      <p className="text-blue-400 text-sm font-semibold mb-3">
-                        {material.subtitle}
-                      </p>
-                      <p className="text-white/70 text-sm leading-relaxed mb-4 line-clamp-3">
-                        {material.content[0]}
-                      </p>
+                  const shortExcerpt =
+                    cardExcerpt.length > 140
+                      ? cardExcerpt.slice(0, 137) + "..."
+                      : cardExcerpt;
 
-                      {/* Read More Button */}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-blue-400 text-sm font-semibold group-hover:gap-3 transition-all">
-                          <span>Read Full Material</span>
-                          <svg
-                            className="w-4 h-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M9 5l7 7-7 7"
-                            />
-                          </svg>
+                  return (
+                    <motion.div
+                      key={`material-${material.id}`}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 }}
+                      whileHover={{ y: -8, scale: 1.02 }}
+                      onClick={() => handleMaterialClick(material.id)}
+                      className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-blue-400/30 transition-all duration-300 cursor-pointer firefox-card-fix firefox-animate-in"
+                    >
+                      {/* Material Image */}
+                      <div className="relative h-48 overflow-hidden">
+                        {material.image ? (
+                          <img
+                            src={material.image}
+                            alt={`Ilustrasi ${material.title}`}
+                            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                            onError={(e) => {
+                              // hide broken image so the gradient placeholder remains visible
+                              (
+                                e.currentTarget as HTMLImageElement
+                              ).style.display = "none";
+                              // optional: log for debugging
+                              // console.warn(`Material image failed to load: ${material.image}`);
+                            }}
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-linear-to-br from-blue-400/20 to-blue-500/20 flex items-center justify-center">
+                            <svg
+                              className="w-16 h-16 text-blue-400/60"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={1.5}
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                              />
+                            </svg>
+                          </div>
+                        )}
+                        <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                        {(material as any).imageCredit && (
+                          <div className="absolute left-4 bottom-3 text-xs text-white/80 bg-black/30 px-2 py-1 rounded">
+                            {(material as any).imageCredit}
+                          </div>
+                        )}
+                        <div className="absolute top-4 left-4">
+                          <div className="w-10 h-10 rounded-full bg-linear-to-br from-blue-400 to-blue-500 flex items-center justify-center font-bold text-white text-lg shadow-lg">
+                            {material.id}
+                          </div>
                         </div>
-                        <div className="text-white/50 text-xs">
-                          {material.content.length} sections
+                        {/* Type Badge */}
+                        <div className="absolute top-4 right-4">
+                          <div className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/90 text-white">
+                            Educational Material
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+
+                      {/* Material Content */}
+                      <div className="p-6">
+                        <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">
+                          {material.title}
+                        </h3>
+                        <p className="text-blue-400 text-sm font-semibold mb-3">
+                          {material.subtitle}
+                        </p>
+                        <p className="text-white/70 text-sm leading-relaxed mb-4 line-clamp-3">
+                          {shortExcerpt}
+                        </p>
+
+                        {/* Read More Button */}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 text-blue-400 text-sm font-semibold group-hover:gap-3 transition-all">
+                            <span>Read Full Material</span>
+                            <svg
+                              className="w-4 h-4"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M9 5l7 7-7 7"
+                              />
+                            </svg>
+                          </div>
+                          <div className="text-white/50 text-xs">
+                            {material.content.length} sections
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
           </ScrollReveal>
 
           {/* Articles Section */}
           <ScrollReveal delay={0.1}>
-            <div className="mb-24">
+            <div id="articles-section" className="mb-24">
               <div className="text-center mb-12">
                 <div className="inline-flex items-center gap-3 mb-4">
                   <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
@@ -1566,7 +1715,7 @@ const LandingPage: React.FC = () => {
                     transition={{ delay: index * 0.1 }}
                     whileHover={{ y: -8, scale: 1.02 }}
                     onClick={() => handleArticleClick(article.id)}
-                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-emerald-400/30 transition-all duration-300 cursor-pointer"
+                    className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden group hover:border-emerald-400/30 transition-all duration-300 cursor-pointer firefox-card-fix firefox-animate-in"
                   >
                     {/* Article Image */}
                     <div className="relative h-48 overflow-hidden">

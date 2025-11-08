@@ -5,6 +5,44 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 
+// Shimmer Loading Component for Materials
+const MaterialShimmer = () => (
+  <div className="min-h-screen bg-slate-900">
+    {/* Header Shimmer */}
+    <div className="relative h-96 bg-slate-800 animate-pulse">
+      <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+      <div className="absolute bottom-8 left-8 right-8">
+        <div className="h-4 bg-slate-700 rounded w-24 mb-4"></div>
+        <div className="h-8 bg-slate-700 rounded w-3/4 mb-2"></div>
+        <div className="h-6 bg-slate-700 rounded w-1/2"></div>
+      </div>
+    </div>
+
+    {/* Content Shimmer */}
+    <div className="max-w-4xl mx-auto px-8 py-12">
+      {/* Material content shimmer */}
+      <div className="space-y-8">
+        <div className="space-y-6">
+          <div className="h-4 bg-slate-700 rounded w-full"></div>
+          <div className="h-4 bg-slate-700 rounded w-11/12"></div>
+          <div className="h-4 bg-slate-700 rounded w-full"></div>
+          <div className="h-4 bg-slate-700 rounded w-4/5"></div>
+        </div>
+
+        {/* Image placeholder */}
+        <div className="h-64 bg-slate-700 rounded-lg animate-pulse"></div>
+
+        <div className="space-y-6">
+          <div className="h-4 bg-slate-700 rounded w-full"></div>
+          <div className="h-4 bg-slate-700 rounded w-10/12"></div>
+          <div className="h-4 bg-slate-700 rounded w-full"></div>
+          <div className="h-4 bg-slate-700 rounded w-3/4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 type Language = "en" | "id";
 
 const content = {
@@ -25,30 +63,33 @@ const content = {
           ],
           image: "/images/materi/img-materi-1.jpg",
           imagePosition: 2, // setelah paragraf kedua
+          imageCredit: "Source: freepik.com (beautiful landscape)",
         },
         {
           id: 2,
           title: "Learn About Restoration",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Restoration for the Future",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Restoration or ecosystem recovery is the effort to help nature repair itself. Essentially, ecosystems have a natural ability to regenerate. Even without active human intervention, a degraded forest can recover over time. However, passive restoration only succeeds when human disturbances—such as logging, encroachment, or land-use conversion—are absent. Active restoration involves replanting vegetation and applying scientific techniques to accelerate natural succession. The core principle is simple: restoration aims to return degraded ecosystems to a healthy, functional state.",
+            "When ecosystems recover, the resulting environmental quality improves. Wildlife can occupy suitable habitats, reducing potential human–wildlife conflict. The risk of zoonotic disease spread also decreases because disease-carrying organisms remain in their natural habitats. In other words, healthy ecosystems are critical not only for biodiversity but also for human health and safety.",
+            "Without restoration, environmental degradation continues and its impacts widen. Lost vegetation can no longer hold water and soil, increasing susceptibility to floods, landslides, and soil degradation. Biodiversity declines as habitats become unable to support plants and animals. These changes also affect the climate and raise carbon emissions to the atmosphere. In the long term, these damages directly impact human well-being, from reduced clean water supplies and lost food and medicine sources to increased vulnerability to environmental disasters. Let's optimize restoration potential through collaboration and concrete action.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-2.jpg",
+          imagePosition: 1, // after first paragraph
+          imageCredit: "Source: freepik.com (tree stumps surrounded)",
         },
         {
           id: 3,
           title: "Learn About SDGs",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Sustainable Development Goals (SDGs)",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Sustainable Development Goals (SDGs) are the global development agenda launched by the United Nations to promote human well-being while preserving the environment. The SDGs guide countries toward equitable, inclusive, and sustainable development through cross-sector and international cooperation. This agenda informs policy and action so that economic progress, social stability, and environmental protection advance together for current and future generations.",
+            "17 SDG goals include targets such as No Poverty, Zero Hunger, Good Health and Well-being, Quality Education, Gender Equality, Clean Water and Sanitation, Affordable Clean Energy, Decent Work and Economic Growth, Industry/Innovation/Infrastructure, Reduced Inequalities, Sustainable Cities and Communities, Responsible Consumption and Production, Climate Action, Life Below Water, Life on Land, Peace/Justice/Strong Institutions, and Partnerships for the Goals.",
+            "Achieving the SDGs requires integrated action across sectors and scales — from local restoration and conservation to national policy and international collaboration. SCAR contributes to several SDGs by providing spatial data, carbon assessments, and restoration guidance that help align environmental management with sustainable development objectives.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-3.jpg",
+          imagePosition: 1,
+          imageCredit: null,
         },
       ],
     },
@@ -75,30 +116,33 @@ const content = {
           ],
           image: "/images/materi/img-materi-1.jpg",
           imagePosition: 2, // setelah paragraf kedua
+          imageCredit: "Sumber: freepik.com (beautiful landscape)",
         },
         {
           id: 2,
           title: "Pelajari Tentang Restorasi",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Restorasi untuk Masa Depan",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Restorasi atau pemulihan ekosistem adalah upaya untuk membantu alam memperbaiki diri. Pada dasarnya, ekosistem memiliki kemampuan alami untuk beregenerasi. Tanpa intervensi sekalipun, hutan yang rusak sebenarnya dapat pulih kembali. Namun, proses pemulihan secara alami (restorasi pasif) hanya dapat berlangsung jika tidak ada gangguan manusia, seperti penebangan, perambahan lahan, atau perubahan fungsi kawasan hutan. Sementara itu, restorasi aktif dilakukan melalui penanaman kembali vegetasi serta penerapan berbagai kajian ilmiah dan teknik penanaman untuk mempercepat proses suksesi alami. Prinsip dasarnya sederhana, yaitu restorasi bertujuan mengembalikan kondisi ekosistem yang terdegradasi agar kembali sehat dan berfungsi kembali seperti awal.",
+            "Ketika ekosistem pulih, kualitas lingkungan yang dihasilkan juga meningkat. Satwa liar dapat hidup di habitat yang sesuai sehingga mengurangi potensi konflik dengan manusia. Selain itu, risiko muncul dan menyebarnya penyakit zoonosis juga menurun karena organisme pembawa penyakit tetap berada di habitat alaminya. Dengan kata lain, ekosistem yang sehat bukan hanya penting bagi keanekaragaman hayati, tetapi juga bagi kesehatan dan keselamatan manusia.",
+            "Tanpa adanya restorasi, kerusakan lingkungan akan berlangsung secara terus-menerus dan membawa dampak yang semakin luas. Vegetasi yang hilang tidak dapat lagi menahan air dan tanah sehingga rawan memicu banjir, longsor, dan penurunan kualitas tanah. Keanekaragaman hayati akan terus menurun karena habitat alami tidak lagi mampu mendukung kehidupan satwa dan tumbuhan. Perubahannya juga memengaruhi iklim dan meningkatkan emisi karbon ke atmosfer. Dalam jangka panjang, kerusakan tersebut berpengaruh langsung pada kualitas hidup manusia, mulai dari berkurangnya sumber air bersih, hilangnya sumber pangan dan obat-obatan alami hingga meningkatnya kerentanan terhadap bencana lingkungan. Mari kita optimalkan potensi restorasi dengan kolaborasi dan tindakan nyata.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-2.jpg",
+          imagePosition: 1,
+          imageCredit: "Sumber: freepik.com (tree stumps surrounded)",
         },
         {
           id: 3,
           title: "Pelajari Tentang SDGs",
-          subtitle: "Lorem ipsum dolor sit amet",
+          subtitle: "Sustainable Development Goals (SDGs)",
           content: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+            "Sustainable Development Goals (SDGs) merupakan agenda pembangunan global yang dicanangkan oleh Perserikatan Bangsa-Bangsa untuk mendorong terciptanya kesejahteraan manusia sekaligus menjaga kelestarian lingkungan. SDGs bertujuan untuk mengarahkan negara-negara di dunia menuju pembangunan yang berkeadilan, inklusif, dan berkelanjutan melalui kerja sama lintas sektor dan lintas negara. Agenda ini menjadi panduan dalam pengambilan kebijakan dan tindakan agar kemajuan ekonomi, stabilitas sosial, dan perlindungan lingkungan dapat berjalan seimbang untuk generasi sekarang maupun yang akan datang.",
+            "17 Tujuan SDGs meliputi upaya seperti Tanpa Kemiskinan, Tanpa Kelaparan, Kesehatan dan Kesejahteraan, Pendidikan Berkualitas, Kesetaraan Gender, Air Bersih dan Sanitasi Layak, Energi Bersih dan Terjangkau, Pekerjaan Layak dan Pertumbuhan Ekonomi, Industri/Inovasi/Infrastruktur, Berkurangnya Kesenjangan, Kota dan Permukiman Berkelanjutan, Konsumsi dan Produksi Berkelanjutan, Penanganan Perubahan Iklim, Ekosistem Laut, Ekosistem Daratan, Perdamaian/Keadilan/Institusi Kuat, dan Kemitraan untuk Tujuan Bersama.",
+            "Pencapaian SDGs membutuhkan aksi terintegrasi di berbagai sektor dan skala—dari restorasi dan konservasi lokal hingga kebijakan nasional dan kerja sama internasional. SCAR berkontribusi pada beberapa SDGs dengan menyediakan data spasial, penilaian karbon, dan panduan restorasi yang membantu menyelaraskan pengelolaan lingkungan dengan tujuan pembangunan berkelanjutan.",
           ],
-          image: null,
-          imagePosition: null,
+          image: "/images/materi/img-materi-3.jpg",
+          imagePosition: 1,
+          imageCredit: null,
         },
       ],
     },
@@ -115,6 +159,8 @@ export default function MaterialPage() {
   const router = useRouter();
   const [language, setLanguage] = useState<Language>("en");
   const [material, setMaterial] = useState<any>(null);
+  // Track initial load so we don't flash 'not found' before lookup completes
+  const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
     // Get language from localStorage or default to 'en'
@@ -132,6 +178,7 @@ export default function MaterialPage() {
       (item) => item.id === materialId
     );
     setMaterial(foundMaterial);
+    setIsInitializing(false); // finished initial lookup
 
     // Create a custom event listener for language changes within the same page
     const handleLanguageChange = () => {
@@ -151,6 +198,11 @@ export default function MaterialPage() {
 
     return () => clearInterval(intervalId);
   }, [params.id]);
+
+  // While initializing, render nothing (prevents transient Not Found UI)
+  if (isInitializing) {
+    return null;
+  }
 
   if (!material) {
     return (
@@ -191,7 +243,16 @@ export default function MaterialPage() {
               src={material.image}
               alt={`Ilustrasi ${material.title}`}
               className="w-full max-w-2xl mx-auto rounded-lg shadow-2xl object-cover"
+              onError={(e) => {
+                // hide broken detail image so fallback background stays
+                (e.currentTarget as HTMLImageElement).style.display = "none";
+              }}
             />
+            {material.imageCredit && (
+              <div className="text-xs text-white/60 mt-2 text-center">
+                {material.imageCredit}
+              </div>
+            )}
           </motion.div>
         )}
       </div>
@@ -209,7 +270,11 @@ export default function MaterialPage() {
       <div className="bg-slate-800 border-b border-slate-700 shrink-0">
         <div className="max-w-4xl mx-auto px-6 py-4">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => {
+              // Mark that we're returning from material page
+              sessionStorage.setItem("returning_from_material", "true");
+              router.push("/");
+            }}
             className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -219,7 +284,7 @@ export default function MaterialPage() {
       </div>
 
       {/* Content - Scrollable */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto custom-scrollbar">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -243,19 +308,19 @@ export default function MaterialPage() {
             </div>
 
             {/* Navigation Buttons */}
-            <div className="flex justify-between items-center mt-16 pt-8 border-t border-slate-700">
-              <div className="flex-1">
+            <div className="flex justify-between items-center mt-16 pt-8 border-t border-slate-700 gap-4">
+              <div className="flex-1 min-w-0">
                 {prevId && (
                   <button
                     onClick={() => router.push(`/materials/${prevId}`)}
-                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer w-full"
                   >
-                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                    <div className="text-left">
+                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform shrink-0" />
+                    <div className="text-left min-w-0 flex-1">
                       <div className="text-xs text-white/60 mb-1">
                         {content[language].previous}
                       </div>
-                      <div className="font-medium text-sm">
+                      <div className="font-medium text-sm truncate">
                         {content[language].materials.items[prevId - 1].title}
                       </div>
                     </div>
@@ -263,21 +328,21 @@ export default function MaterialPage() {
                 )}
               </div>
 
-              <div className="flex-1 flex justify-end">
+              <div className="flex-1 min-w-0 flex justify-end">
                 {nextId && (
                   <button
                     onClick={() => router.push(`/materials/${nextId}`)}
-                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+                    className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer w-full"
                   >
-                    <div className="text-right">
+                    <div className="text-right min-w-0 flex-1">
                       <div className="text-xs text-white/60 mb-1">
                         {content[language].next}
                       </div>
-                      <div className="font-medium text-sm">
+                      <div className="font-medium text-sm truncate">
                         {content[language].materials.items[nextId - 1].title}
                       </div>
                     </div>
-                    <ArrowLeft className="w-5 h-5 rotate-180 group-hover:translate-x-1 transition-transform" />
+                    <ArrowLeft className="w-5 h-5 rotate-180 group-hover:translate-x-1 transition-transform shrink-0" />
                   </button>
                 )}
               </div>
