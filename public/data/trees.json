@@ -1,44 +1,206 @@
-[
+﻿[
   {
     "id": "mahoni",
     "local_name": "Mahoni",
     "scientific_name": "Swietenia macrophylla",
-    "description": "Pohon kayu keras yang cocok untuk reforestasi, mampu menyerap karbon dalam jumlah signifikan."
+    "description": "Mahoni (Swietenia macrophylla), tumbuh di berbagai jenis tanah dengan pertumbuhan sedang, baik untuk reforestasi dan penyerapan karbon dalam jumlah signifikan."
   },
   {
     "id": "sengon",
     "local_name": "Sengon",
     "scientific_name": "Albizia chinensis",
-    "description": "Pohon yang tumbuh cepat, sangat baik untuk restorasi lahan kritis dan penyerapan karbon awal."
+    "description": "Sengon (Albizia chinensis), tumbuh di tanah berpasir hingga lempung dengan pertumbuhan cepat, sangat baik untuk restorasi lahan kritis dan penyerapan karbon awal."
   },
   {
     "id": "jati",
     "local_name": "Jati",
     "scientific_name": "Tectona grandis",
-    "description": "Pohon penghasil kayu berkualitas tinggi, memiliki daya tahan yang baik pada berbagai jenis tanah."
+    "description": "Jati (Tectona grandis), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, memiliki daya tahan yang baik pada berbagai jenis tanah untuk penghasil kayu berkualitas tinggi."
   },
   {
     "id": "meranti_merah",
     "local_name": "Meranti Merah",
     "scientific_name": "Shorea leprosula",
-    "description": "Spesies pohon hutan hujan tropis yang penting untuk restorasi ekosistem dan penyerapan karbon skala besar."
+    "description": "Meranti merah (Shorea leprosula), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, penting untuk restorasi ekosistem hutan hujan tropis dan penyerapan karbon skala besar."
   },
   {
     "id": "bakau_rhizophora",
     "local_name": "Bakau (Rhizophora)",
     "scientific_name": "Rhizophora apiculata",
-    "description": "Spesies mangrove kunci untuk restorasi pesisir (karbon biru) dan melindungi dari abrasi."
+    "description": "Bakau (Rhizophora apiculata), tumbuh di sedimen pesisir bersalinitas tinggi dengan pertumbuhan sedang, spesies mangrove kunci untuk restorasi pesisir (karbon biru) dan melindungi dari abrasi."
   },
   {
     "id": "cemara_laut",
     "local_name": "Cemara Laut",
     "scientific_name": "Casuarina equisetifolia",
-    "description": "Tumbuhan pionir di lahan pesisir berpasir, efektif sebagai pemecah angin dan penahan abrasi."
+    "description": "Cemara Laut (Casuarina equisetifolia), tumbuh di tanah pesisir berpasir/lempung dengan pertumbuhan cepat dan toleransi salinitas tinggi, efektif sebagai pemecah angin dan penahan abrasi pantai."
   },
   {
     "id": "nipah",
     "local_name": "Nipah",
     "scientific_name": "Nypa fruticans",
-    "description": "Palma yang tumbuh di area mangrove, penting untuk stabilisasi lumpur dan ekosistem karbon biru."
+    "description": "Nipah (Nypa fruticans), tumbuh di area mangrove dan rawa dengan pertumbuhan sedang, penting untuk stabilisasi lumpur dan ekosistem karbon biru."
+  },
+  {
+    "id": "bakau",
+    "local_name": "Bakau",
+    "scientific_name": "Rhizophora spp.",
+    "description": "Bakau (Rhizophora spp.), tumbuh di sedimen pesisir bersalinitas tinggi dengan pertumbuhan sedang, baik untuk restorasi ekosistem Blue Carbon dan melindungi dari abrasi."
+  },
+  {
+    "id": "balam_merah",
+    "local_name": "Balam merah",
+    "scientific_name": "Palaquium gutta",
+    "description": "Balam merah (Palaquium gutta), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai tinggi."
+  },
+  {
+    "id": "balau_sumatera",
+    "local_name": "Balau Sumatera",
+    "scientific_name": "Shorea balangeran",
+    "description": "Balau Sumatera (Shorea balangeran), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan rawa gambut."
+  },
+  {
+    "id": "castanopsis",
+    "local_name": "Castanopsis",
+    "scientific_name": "Castanopsis argentea",
+    "description": "Castanopsis (Castanopsis argentea), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan pegunungan."
+  },
+  {
+    "id": "gelam",
+    "local_name": "Gelam",
+    "scientific_name": "Melaleuca cajuputi Powell",
+    "description": "Gelam (Melaleuca cajuputi Powell), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
+  },
+  {
+    "id": "gelam_rawa",
+    "local_name": "Gelam rawa",
+    "scientific_name": "Melaleuca cajuputi",
+    "description": "Gelam rawa (Melaleuca cajuputi), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
+  },
+  {
+    "id": "geronggang",
+    "local_name": "Geronggang",
+    "scientific_name": "Cratoxylum arborescens",
+    "description": "Geronggang (Cratoxylum arborescens), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan rawa mineral."
+  },
+  {
+    "id": "geronggang_bukit",
+    "local_name": "Geronggang Bukit",
+    "scientific_name": "Cratoxylum formosum",
+    "description": "Geronggang Bukit (Cratoxylum formosum), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan dataran berbukit."
+  },
+  {
+    "id": "kapur",
+    "local_name": "Kapur",
+    "scientific_name": "Dryobalanops aromatica",
+    "description": "Kapur (Dryobalanops aromatica), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan dataran rendah lembap."
+  },
+  {
+    "id": "kayu_bawang_bengkulu",
+    "local_name": "Kayu Bawang Bengkulu",
+    "scientific_name": "Dysoxylum mollissimum Blume",
+    "description": "Kayu Bawang Bengkulu (Dysoxylum mollissimum Blume), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan rawa dan gambut lembab."
+  },
+  {
+    "id": "kelat_hutan",
+    "local_name": "Kelat hutan",
+    "scientific_name": "Syzygium polycephaloides",
+    "description": "Kelat hutan (Syzygium polycephaloides), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk peneduh dan peningkatan tutupan vegetasi."
+  },
+  {
+    "id": "keruing",
+    "local_name": "Keruing",
+    "scientific_name": "Dipterocarpus grandiflorus",
+    "description": "Keruing (Dipterocarpus grandiflorus), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan."
+  },
+  {
+    "id": "keruing_gunung",
+    "local_name": "Keruing gunung",
+    "scientific_name": "Dipterocarpus retusus Blume",
+    "description": "Keruing gunung (Dipterocarpus retusus Blume), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk pemulihan hutan bukit dan lereng."
+  },
+  {
+    "id": "ketapang_laut",
+    "local_name": "Ketapang Laut",
+    "scientific_name": "Terminalia catappa L.",
+    "description": "Ketapang Laut (Terminalia catappa L.), tumbuh di tanah pesisir berpasir dengan pertumbuhan sedang dan tajuk rindang, baik untuk peneduh alami dan rehabilitasi lahan pesisir kering."
+  },
+  {
+    "id": "kulim",
+    "local_name": "Kulim",
+    "scientific_name": "Scorodocarpus borneensis",
+    "description": "Kulim (Scorodocarpus borneensis), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan rawa gambut tua."
+  },
+  {
+    "id": "macaranga",
+    "local_name": "Macaranga",
+    "scientific_name": "Macaranga gigentea",
+    "description": "Macaranga (Macaranga gigentea), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk vegetasi pionir tahap awal restorasi."
+  },
+  {
+    "id": "mengkudu_hutan",
+    "local_name": "Mengkudu hutan",
+    "scientific_name": "Morinda citrifolia L.",
+    "description": "Mengkudu hutan (Morinda citrifolia L.), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk rehabilitasi lahan terdegradasi basah."
+  },
+  {
+    "id": "mersawa_merah",
+    "local_name": "Mersawa merah",
+    "scientific_name": "Anisoptera spp",
+    "description": "Mersawa merah (Anisoptera spp), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan dataran rendah."
+  },
+  {
+    "id": "pandan_laut",
+    "local_name": "Pandan Laut",
+    "scientific_name": "Pandanus tectorius",
+    "description": "Pandan Laut (Pandanus tectorius), tumbuh di substrat berpasir pesisir dengan pertumbuhan sedang dan sistem akar tunjang kuat, baik untuk penahan abrasi garis pantai terdepan dan perlindungan mitigasi tsunami."
+  },
+  {
+    "id": "pasang_batu",
+    "local_name": "Pasang Batu",
+    "scientific_name": "Quercus gemelliflora",
+    "description": "Pasang Batu (Quercus gemelliflora), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk pemulihan hutan pegunungan."
+  },
+  {
+    "id": "petai",
+    "local_name": "Petai",
+    "scientific_name": "Parkia speciosa",
+    "description": "Petai (Parkia speciosa), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh."
+  },
+  {
+    "id": "pulai",
+    "local_name": "Pulai",
+    "scientific_name": "Alstonia scholaris",
+    "description": "Pulai (Alstonia scholaris), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk pemulihan lahan terdegradasi."
+  },
+  {
+    "id": "pulai_rawa",
+    "local_name": "Pulai rawa",
+    "scientific_name": "Alstonia pneumatophora",
+    "description": "Pulai rawa (Alstonia pneumatophora), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk restorasi hutan rawa gambut."
+  },
+  {
+    "id": "ramin",
+    "local_name": "Ramin",
+    "scientific_name": "Gonystylus bancanus",
+    "description": "Ramin (Gonystylus bancanus), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai konservasi tinggi."
+  },
+  {
+    "id": "resak",
+    "local_name": "Resak",
+    "scientific_name": "Vatica rassak",
+    "description": "Resak (Vatica rassak), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk pemulihan tutupan hutan dataran rendah."
+  },
+  {
+    "id": "sungkai",
+    "local_name": "Sungkai",
+    "scientific_name": "Peronema canescens",
+    "description": "Sungkai (Peronema canescens), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh awal restorasi."
+  },
+  {
+    "id": "terap_bukit",
+    "local_name": "Terap bukit",
+    "scientific_name": "Artocarpus elasticus",
+    "description": "Terap bukit (Artocarpus elasticus), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk vegetasi pionir restorasi perbukitan."
   }
 ]

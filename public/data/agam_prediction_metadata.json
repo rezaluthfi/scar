@@ -21,29 +21,8 @@
     "max": 255,
     "mean": 134.83458308759515,
     "uniqueValues": [
-      0,
-      1,
-      2,
-      3,
-      5,
-      6,
-      7,
-      8,
-      10,
-      11,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      21,
-      22,
-      23,
-      26,
-      27,
-      28,
-      255
+      0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 18, 21, 22, 23, 26,
+      27, 28, 255
     ]
   },
   "description": "Prediksi jenis pohon untuk kawasan Agam berdasarkan analisis geospasial",
@@ -53,203 +32,203 @@
       "name": "Bakau",
       "scientificName": "Rhizophora spp.",
       "color": "#8B4513",
-      "description": "Pohon mangrove yang tumbuh di daerah pantai dan muara sungai, penting untuk ekosistem pesisir"
+      "description": "Bakau (Rhizophora spp.), tumbuh di Sedimen Pesisir Bersalinitas Tinggi dengan adaptasi ekstrem terhadap pasang surut, baik untuk mitigasi abrasi dan restorasi ekosistem Blue Carbon."
     },
     "1": {
       "value": 1,
       "name": "Balam merah",
-      "scientificName": "Palaquium rostratum",
+      "scientificName": "Palaquium gutta",
       "color": "#CD5C5C",
-      "description": "Pohon hutan tropis penghasil getah, kayu keras untuk konstruksi"
+      "description": "Balam merah (Palaquium gutta), tumbuh di tanah Kambisol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai tinggi."
     },
     "2": {
       "value": 2,
       "name": "Balau Sumatera",
       "scientificName": "Shorea balangeran",
       "color": "#D2691E",
-      "description": "Pohon meranti yang tumbuh di dataran rendah Sumatera, kayu konstruksi berkualitas"
+      "description": "Balau Sumatera (Shorea balangeran), tumbuh di tanah Histosol Distrik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa gambut."
     },
     "3": {
       "value": 3,
       "name": "Castanopsis",
-      "scientificName": "Castanopsis spp.",
+      "scientificName": "Castanopsis argentea",
       "color": "#A0522D",
-      "description": "Pohon berangan hutan dengan buah mirip kastanye, habitat fauna"
+      "description": "Castanopsis (Castanopsis argentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan sedang, baik untuk restorasi hutan pegunungan."
     },
     "4": {
       "value": 4,
       "name": "Cemara Laut",
-      "scientificName": "Casuarina equisetifolia",
+      "scientificName": "Casuarina equisetifolia L.",
       "color": "#2E8B57",
-      "description": "Pohon pantai tahan angin dan garam, untuk reboisasi dan penahan abrasi"
+      "description": "Cemara Laut (Casuarina equisetifolia L.), tumbuh di Tanah Pesisir Berpasir/Lempung dengan pertumbuhan cepat dan toleransi salinitas tinggi, baik untuk penghijauan lahan kritis dan pencegahan abrasi pantai."
     },
     "5": {
       "value": 5,
       "name": "Gelam",
-      "scientificName": "Melaleuca cajuputi",
+      "scientificName": "Melaleuca cajuputi Powell",
       "color": "#20B2AA",
-      "description": "Pohon penghasil minyak kayu putih, tumbuh di lahan basah"
+      "description": "Gelam (Melaleuca cajuputi Powell), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
     },
     "6": {
       "value": 6,
       "name": "Gelam rawa",
-      "scientificName": "Melaleuca leucadendra",
+      "scientificName": "Melaleuca cajuputi",
       "color": "#3CB371",
-      "description": "Varian gelam yang tumbuh di rawa-rawa dan lahan gambut"
+      "description": "Gelam rawa (Melaleuca cajuputi), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
     },
     "7": {
       "value": 7,
       "name": "Geronggang",
-      "scientificName": "Cratoxylum spp.",
+      "scientificName": "Cratoxylum arborescens",
       "color": "#556B2F",
-      "description": "Pohon pionir di lahan terbuka, cepat tumbuh untuk rehabilitasi lahan"
+      "description": "Geronggang (Cratoxylum arborescens), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa mineral."
     },
     "8": {
       "value": 8,
       "name": "Geronggang Bukit",
       "scientificName": "Cratoxylum formosum",
       "color": "#6B8E23",
-      "description": "Varian geronggang yang tumbuh di dataran tinggi"
+      "description": "Geronggang Bukit (Cratoxylum formosum), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan dataran berbukit."
     },
     "9": {
       "value": 9,
       "name": "Kapur",
-      "scientificName": "Dryobalanops spp.",
+      "scientificName": "Dryobalanops aromatica",
       "color": "#708090",
-      "description": "Pohon kapur Sumatera penghasil kamper, kayu berkualitas tinggi"
+      "description": "Kapur (Dryobalanops aromatica), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan dataran rendah lembap."
     },
     "10": {
       "value": 10,
       "name": "Kayu Bawang Bengkulu",
-      "scientificName": "Durio carinatus",
+      "scientificName": "Dysoxylum mollissimum Blume",
       "color": "#8B7355",
-      "description": "Pohon endemik Sumatera, buah dimakan satwa liar"
+      "description": "Kayu Bawang Bengkulu (Dysoxylum mollissimum Blume), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa dan gambut lembab."
     },
     "11": {
       "value": 11,
       "name": "Kelat hutan",
-      "scientificName": "Eugenia spp.",
+      "scientificName": "Syzygium polycephaloides",
       "color": "#5F9EA0",
-      "description": "Pohon hutan dengan buah kecil, sumber pakan burung"
+      "description": "Kelat hutan (Syzygium polycephaloides), tumbuh di tanah Kambisol Humik dengan pertumbuhan sedang, baik untuk peneduh dan peningkatan tutupan vegetasi."
     },
     "12": {
       "value": 12,
       "name": "Keruing",
-      "scientificName": "Dipterocarpus spp.",
+      "scientificName": "Dipterocarpus grandiflorus",
       "color": "#8B4726",
-      "description": "Pohon dipterocarp besar penghasil resin, kayu konstruksi"
+      "description": "Keruing (Dipterocarpus grandiflorus), tumbuh di tanah Latosol dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan."
     },
     "13": {
       "value": 13,
       "name": "Keruing gunung",
-      "scientificName": "Dipterocarpus grandiflorus",
+      "scientificName": "Dipterocarpus retusus Blume",
       "color": "#654321",
-      "description": "Varian keruing di dataran tinggi, kayu keras tahan lama"
+      "description": "Keruing gunung (Dipterocarpus retusus Blume), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk pemulihan hutan bukit dan lereng."
     },
     "14": {
       "value": 14,
       "name": "Ketapang Laut",
-      "scientificName": "Terminalia catappa",
+      "scientificName": "Terminalia catappa L.",
       "color": "#DAA520",
-      "description": "Pohon pantai dengan kanopi lebar, peneduh alami pesisir"
+      "description": "Ketapang Laut (Terminalia catappa L.), tumbuh di Tanah Pesisir Berpasir dengan tajuk rindang dan berdaya tahan tinggi terhadap kering, baik untuk peneduh alami dan rehabilitasi lahan pesisir kering."
     },
     "15": {
       "value": 15,
       "name": "Kulim",
       "scientificName": "Scorodocarpus borneensis",
       "color": "#4682B4",
-      "description": "Pohon langka dengan kayu beraroma bawang, nilai ekonomi tinggi"
+      "description": "Kulim (Scorodocarpus borneensis), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan rawa gambut tua."
     },
     "16": {
       "value": 16,
       "name": "Macaranga",
-      "scientificName": "Macaranga spp.",
+      "scientificName": "Macaranga gigentea",
       "color": "#9ACD32",
-      "description": "Pohon pionir cepat tumbuh, penting untuk suksesi hutan"
+      "description": "Macaranga (Macaranga gigentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan cepat, baik untuk vegetasi pionir tahap awal restorasi."
     },
     "17": {
       "value": 17,
       "name": "Mengkudu hutan",
-      "scientificName": "Morinda citrifolia",
+      "scientificName": "Morinda citrifolia L.",
       "color": "#32CD32",
-      "description": "Pohon noni dengan buah obat tradisional"
+      "description": "Mengkudu hutan (Morinda citrifolia L.), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan terdegradasi basah."
     },
     "18": {
       "value": 18,
       "name": "Meranti merah",
       "scientificName": "Shorea leprosula",
       "color": "#DC143C",
-      "description": "Pohon komersial utama Sumatera, kayu lapis berkualitas"
+      "description": "Meranti merah (Shorea leprosula), tumbuh di tanah Andosol dengan pertumbuhan sedang, dan baik untuk pemulihan tutupan hutan."
     },
     "19": {
       "value": 19,
       "name": "Mersawa merah",
-      "scientificName": "Anisoptera marginata",
+      "scientificName": "Anisoptera spp",
       "color": "#B22222",
-      "description": "Pohon hutan hujan dengan kayu keras untuk konstruksi"
+      "description": "Mersawa merah (Anisoptera spp), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan dataran rendah."
     },
     "20": {
       "value": 20,
       "name": "Pandan Laut",
       "scientificName": "Pandanus tectorius",
       "color": "#228B22",
-      "description": "Pandan pantai untuk stabilisasi gumuk pasir"
+      "description": "Pandan Laut (Pandanus tectorius), tumbuh di Substrat Berpasir Pesisir dengan pertumbuhan sedang dan sistem akar tunjang kuat, baik untuk penahan abrasi garis pantai terdepan dan perlindungan mitigasi tsunami."
     },
     "21": {
       "value": 21,
       "name": "Pasang Batu",
-      "scientificName": "Lithocarpus spp.",
+      "scientificName": "Quercus gemelliflora",
       "color": "#696969",
-      "description": "Pohon hutan pegunungan dengan buah mirip acorn"
+      "description": "Pasang Batu (Quercus gemelliflora), tumbuh di tanah Andosol Vitric dengan pertumbuhan lambat, baik untuk pemulihan hutan pegunungan."
     },
     "22": {
       "value": 22,
       "name": "Petai",
       "scientificName": "Parkia speciosa",
       "color": "#8FBC8F",
-      "description": "Pohon legum dengan biji dapat dimakan, nilai ekonomi tinggi"
+      "description": "Petai (Parkia speciosa), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh."
     },
     "23": {
       "value": 23,
       "name": "Pulai",
       "scientificName": "Alstonia scholaris",
       "color": "#9370DB",
-      "description": "Pohon besar penghasil getah, kayu ringan untuk kerajinan"
+      "description": "Pulai (Alstonia scholaris), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk pemulihan lahan terdegradasi."
     },
     "24": {
       "value": 24,
       "name": "Pulai rawa",
       "scientificName": "Alstonia pneumatophora",
       "color": "#8A2BE2",
-      "description": "Varian pulai yang tumbuh di lahan basah dan rawa"
+      "description": "Pulai rawa (Alstonia pneumatophora), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk restorasi hutan rawa gambut."
     },
     "25": {
       "value": 25,
       "name": "Ramin",
       "scientificName": "Gonystylus bancanus",
       "color": "#4B0082",
-      "description": "Pohon gambut terancam punah, dilindungi CITES"
+      "description": "Ramin (Gonystylus bancanus), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai konservasi tinggi."
     },
     "26": {
       "value": 26,
       "name": "Resak",
-      "scientificName": "Vatica spp.",
+      "scientificName": "Vatica rassak",
       "color": "#800000",
-      "description": "Pohon resin untuk parfum dan obat tradisional"
+      "description": "Resak (Vatica rassak), tumbuh di tanah Gleisol Humik dengan pertumbuhan lambat, baik untuk pemulihan tutupan hutan dataran rendah."
     },
     "27": {
       "value": 27,
       "name": "Sungkai",
       "scientificName": "Peronema canescens",
       "color": "#FFD700",
-      "description": "Pohon pionir cepat tumbuh, kayu untuk furniture"
+      "description": "Sungkai (Peronema canescens), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh awal restorasi."
     },
     "28": {
       "value": 28,
       "name": "Terap bukit",
       "scientificName": "Artocarpus elasticus",
       "color": "#FF8C00",
-      "description": "Pohon buah liar kerabat nangka, tumbuh di perbukitan"
+      "description": "Terap bukit (Artocarpus elasticus), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk vegetasi pionir restorasi perbukitan."
     }
   },
   "processedAt": "2025-11-07T14:05:26.064Z",
@@ -258,5 +237,5 @@
     "min": 0,
     "max": 28
   },
-  "lastUpdated": "2025-11-07T14:56:24.199Z"
+  "lastUpdated": "2025-11-08T12:00:00.000Z"
 }
