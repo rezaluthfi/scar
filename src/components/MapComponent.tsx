@@ -1990,7 +1990,7 @@ const MapComponent = () => {
 
       {/* Main Control Panel */}
       <div
-        className={`absolute top-6 left-24 z-10 backdrop-blur-lg bg-white/90 p-6 rounded-2xl shadow-2xl border border-white/20 max-w-sm overflow-y-auto custom-scrollbar transition-all duration-500 ease-in-out ${
+        className={`absolute top-6 left-24 z-10 backdrop-blur-lg bg-white/90 p-6 rounded-2xl shadow-2xl border border-white/20 max-w-sm overflow-y-auto transition-all duration-500 ease-in-out ${
           showRestorationLayer
             ? "max-h-[calc(100vh-3rem)]"
             : selectedProvince
@@ -3004,7 +3004,7 @@ const MapComponent = () => {
       {/* Statistics Panel - Right Side - Only show at province level, not regency level */}
       {selectedProvince && !selectedRegency && isStatsVisible && (
         <div
-          className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn"
+          className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-96 max-h-[calc(100vh-8rem)] overflow-y-auto transition-all duration-500 animate-fadeIn"
           style={{ zIndex: 10001 }}
         >
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
@@ -3274,7 +3274,7 @@ const MapComponent = () => {
       {/* Island Statistics Panel - Right Side - Show when no province selected */}
       {!selectedProvince && isIslandStatsVisible && (
         <div
-          className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-[450px] max-h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar transition-all duration-500 animate-fadeIn"
+          className="statistics-panel absolute top-24 right-6 backdrop-blur-lg bg-white/95 p-6 rounded-2xl shadow-2xl border border-white/20 w-[450px] max-h-[calc(100vh-8rem)] overflow-y-auto transition-all duration-500 animate-fadeIn"
           style={{ zIndex: 10001 }}
         >
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
@@ -4480,7 +4480,7 @@ const MapComponent = () => {
                 </div>
 
                 {/* Tree List */}
-                <div className="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
+                <div className="space-y-3 max-h-64 overflow-y-auto">
                   {popupInfo.trees.map((tree, index) => (
                     <div
                       key={tree.id}
@@ -4536,7 +4536,7 @@ const MapComponent = () => {
                 </div>
 
                 {/* Tree Prediction - Same format as tree recommendations */}
-                <div className="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
+                <div className="space-y-3 max-h-64 overflow-y-auto">
                   <div className="group p-3 bg-linear-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300">
                     <div className="flex items-start gap-2">
                       <div
