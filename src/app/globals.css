@@ -25,28 +25,60 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Custom Scrollbar */
-.custom-scrollbar {
-  scrollbar-gutter: stable;
+/* Firefox browser detection and fixes */
+.firefox-browser .firefox-card-fix {
+  /* Force hardware acceleration for Firefox */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+.firefox-browser .firefox-card-fix:hover {
+  transform: translateY(-8px) scale(1.02) translateZ(0) !important;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 10px;
-  margin: 32px 0;
+/* Disable backdrop-blur for Firefox */
+.firefox-browser .backdrop-blur-xl {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.08) !important;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #10b981, #059669);
-  border-radius: 10px;
+/* Firefox-specific animation timing */
+.firefox-browser .firefox-animate-in {
+  animation: firefoxFadeInUp 0.6s ease-out forwards;
+  opacity: 0;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #059669, #047857);
+.firefox-browser .firefox-animate-in:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.firefox-browser .firefox-animate-in:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.firefox-browser .firefox-animate-in:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.firefox-browser .firefox-animate-in:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.firefox-browser .firefox-animate-in:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.firefox-browser .firefox-animate-in:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+/* Firefox animation keyframes */
+@keyframes firefoxFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Line clamp utilities */
@@ -160,4 +192,38 @@ body {
   overflow: hidden;
   height: 100%;
   width: 100%;
+}
+
+/* Global custom scrollbar to be used across pages (non-map pages) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6 0%, #06b6d4 100%);
+  border-radius: 10px;
+  border: 2px solid #1e293b;
+  transition: all 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb 0%, #0891b2 100%);
+  border: 1px solid #1e293b;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #1d4ed8 0%, #0e7490 100%);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.7);
+}
+
+/* Firefox scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #1e293b;
 }
