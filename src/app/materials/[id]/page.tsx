@@ -163,12 +163,25 @@ export default function MaterialPage() {
   const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
-    // Get language from localStorage or default to 'en'
-    const savedLanguage = localStorage.getItem("language") as Language;
-    const currentLang =
-      savedLanguage && (savedLanguage === "en" || savedLanguage === "id")
-        ? savedLanguage
-        : "en";
+    // Robust language detection with fallback
+    const getPreferredLanguage = (): Language => {
+      try {
+        const saved = localStorage.getItem("language") as Language | null;
+        if (saved === "en" || saved === "id") return saved;
+      } catch (e) {
+        /* ignore */
+      }
+      // Fallback to browser locale
+      if (typeof navigator !== "undefined") {
+        return navigator.language &&
+          navigator.language.toLowerCase().startsWith("id")
+          ? "id"
+          : "en";
+      }
+      return "en";
+    };
+
+    const currentLang = getPreferredLanguage();
     setLanguage(currentLang);
 
     // Find material by ID
@@ -180,12 +193,27 @@ export default function MaterialPage() {
     setMaterial(foundMaterial);
     setIsInitializing(false); // finished initial lookup
 
-    // Create a custom event listener for language changes within the same page
-    const handleLanguageChange = () => {
-      const newLanguage = localStorage.getItem("language") as Language;
-      if (newLanguage && (newLanguage === "en" || newLanguage === "id")) {
-        setLanguage(newLanguage);
-        const updatedContent = content[newLanguage];
+    // Handler to update language when storage changes (from other tabs)
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "language") {
+        const newLang = (e.newValue as Language) || getPreferredLanguage();
+        if (newLang === "en" || newLang === "id") {
+          setLanguage(newLang);
+          const updatedContent = content[newLang];
+          const updatedMaterial = updatedContent.materials.items.find(
+            (item) => item.id === materialId
+          );
+          setMaterial(updatedMaterial);
+        }
+      }
+    };
+
+    // Also listen for navigation/popstate in case language was set just before a navigation
+    const onPopState = () => {
+      const newLang = getPreferredLanguage();
+      if (newLang !== language) {
+        setLanguage(newLang);
+        const updatedContent = content[newLang];
         const updatedMaterial = updatedContent.materials.items.find(
           (item) => item.id === materialId
         );
@@ -193,10 +221,13 @@ export default function MaterialPage() {
       }
     };
 
-    // Check for language changes periodically (every 500ms)
-    const intervalId = setInterval(handleLanguageChange, 500);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("popstate", onPopState);
 
-    return () => clearInterval(intervalId);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("popstate", onPopState);
+    };
   }, [params.id]);
 
   // While initializing, render nothing (prevents transient Not Found UI)
@@ -244,12 +275,17 @@ export default function MaterialPage() {
               alt={`Ilustrasi ${material.title}`}
               className="w-full max-w-2xl mx-auto rounded-lg shadow-2xl object-cover"
               onError={(e) => {
-                // hide broken detail image so fallback background stays
+                // hide broken image so the layout/placeholder remains visible
                 (e.currentTarget as HTMLImageElement).style.display = "none";
               }}
             />
             {material.imageCredit && (
-              <div className="text-xs text-white/60 mt-2 text-center">
+              <div
+                className={
+                  "text-sm text-white/60 mt-2 " +
+                  (material.id === 1 || material.id === 2 ? "text-center" : "")
+                }
+              >
                 {material.imageCredit}
               </div>
             )}

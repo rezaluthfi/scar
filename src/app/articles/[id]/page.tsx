@@ -192,12 +192,25 @@ export default function ArticlePage() {
   const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
-    // Get language from localStorage or default to 'en'
-    const savedLanguage = localStorage.getItem("language") as Language;
-    const currentLang =
-      savedLanguage && (savedLanguage === "en" || savedLanguage === "id")
-        ? savedLanguage
-        : "en";
+    // Robust language detection with fallback
+    const getPreferredLanguage = (): Language => {
+      try {
+        const saved = localStorage.getItem("language") as Language | null;
+        if (saved === "en" || saved === "id") return saved;
+      } catch (e) {
+        /* ignore */
+      }
+      // Fallback to browser locale
+      if (typeof navigator !== "undefined") {
+        return navigator.language &&
+          navigator.language.toLowerCase().startsWith("id")
+          ? "id"
+          : "en";
+      }
+      return "en";
+    };
+
+    const currentLang = getPreferredLanguage();
     setLanguage(currentLang);
 
     // Find article by ID
@@ -209,12 +222,27 @@ export default function ArticlePage() {
     setArticle(foundArticle);
     setIsInitializing(false); // finished initial lookup
 
-    // Create a custom event listener for language changes within the same page
-    const handleLanguageChange = () => {
-      const newLanguage = localStorage.getItem("language") as Language;
-      if (newLanguage && (newLanguage === "en" || newLanguage === "id")) {
-        setLanguage(newLanguage);
-        const updatedContent = content[newLanguage];
+    // Handler to update language when storage changes (from other tabs)
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "language") {
+        const newLang = (e.newValue as Language) || getPreferredLanguage();
+        if (newLang === "en" || newLang === "id") {
+          setLanguage(newLang);
+          const updatedContent = content[newLang];
+          const updatedArticle = updatedContent.articles.items.find(
+            (item) => item.id === articleId
+          );
+          setArticle(updatedArticle);
+        }
+      }
+    };
+
+    // Also listen for navigation/popstate in case language was set just before a navigation
+    const onPopState = () => {
+      const newLang = getPreferredLanguage();
+      if (newLang !== language) {
+        setLanguage(newLang);
+        const updatedContent = content[newLang];
         const updatedArticle = updatedContent.articles.items.find(
           (item) => item.id === articleId
         );
@@ -222,10 +250,13 @@ export default function ArticlePage() {
       }
     };
 
-    // Check for language changes periodically (every 500ms)
-    const intervalId = setInterval(handleLanguageChange, 500);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("popstate", onPopState);
 
-    return () => clearInterval(intervalId);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("popstate", onPopState);
+    };
   }, [params.id]);
 
   // While we're initializing, don't render NotFound or the full page

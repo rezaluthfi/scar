@@ -41,7 +41,7 @@ const content = {
         desc: "Delivers AI-optimized species recommendations based on environmental conditions and carbon stock data for each location.",
       },
       {
-        title: "Statistics data",
+        title: "Statistics Data",
         desc: "Shows in-depth data statistics about carbon stocks, demographics, and environmental metrics to support analysis.",
       },
       {
@@ -255,7 +255,7 @@ const content = {
         desc: "Memberikan rekomendasi spesies atau jenis pohon yang dioptimalkan oleh AI berdasarkan kondisi lingkungan dan data stok karbon di suatu lokasi.",
       },
       {
-        title: "Statistics data",
+        title: "Statistics Data",
         desc: "Menampilkan statistik data mendalam tentang data stok karbon, demografi, dan metrik lingkungan untuk mendukung analisis.",
       },
       {
@@ -620,6 +620,26 @@ const LandingPage: React.FC = () => {
     }
   }, []);
 
+  // Initialize language from localStorage (or browser locale) on mount so
+  // returning to LandingPage preserves the user's selected language.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("language") as Language | null;
+      if (saved === "en" || saved === "id") {
+        setLanguage(saved);
+        return;
+      }
+    } catch (e) {
+      // ignore
+    }
+
+    // Fallback to browser locale
+    if (typeof navigator !== "undefined") {
+      const nav = navigator.language || "en";
+      setLanguage(nav.toLowerCase().startsWith("id") ? "id" : "en");
+    }
+  }, []);
+
   const router = useRouter();
   const [language, setLanguage] = useState<Language>("en");
   const [mounted, setMounted] = useState<boolean>(false);
@@ -692,7 +712,12 @@ const LandingPage: React.FC = () => {
     localStorage.setItem("scar_scroll_position", scrollY.toString());
     localStorage.setItem("scar_current_section", currentSection);
 
-    // Navigate to material page
+    // Persist current language explicitly and navigate to material page
+    try {
+      localStorage.setItem("language", language);
+    } catch (e) {
+      /* ignore */
+    }
     router.push(`/materials/${id}`);
   };
 
@@ -704,7 +729,12 @@ const LandingPage: React.FC = () => {
     localStorage.setItem("scar_scroll_position", scrollY.toString());
     localStorage.setItem("scar_current_section", currentSection);
 
-    // Navigate to article page
+    // Persist current language explicitly and navigate to article page
+    try {
+      localStorage.setItem("language", language);
+    } catch (e) {
+      /* ignore */
+    }
     router.push(`/articles/${id}`);
   };
 
@@ -1664,9 +1694,6 @@ const LandingPage: React.FC = () => {
                                 d="M9 5l7 7-7 7"
                               />
                             </svg>
-                          </div>
-                          <div className="text-white/50 text-xs">
-                            {material.content.length} sections
                           </div>
                         </div>
                       </div>
