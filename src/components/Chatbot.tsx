@@ -19,17 +19,116 @@ const Chatbot: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Language support (EN / ID)
+  type Language = "en" | "id";
+  const translations: Record<Language, Record<string, string>> = {
+    en: {
+      assistantName: "SCAR Assistant",
+      assistantReady: "Here to help",
+      toggleChatbotAria: "Toggle chatbot window",
+      assistantGreeting:
+        "Hello! 👋 I'm the SCAR virtual assistant. I can help explain the carbon restoration platform.\nHow can I help you today?",
+      inputPlaceholder: "Type your question...",
+      hint: "Ask about features, carbon data, land cover, or the tutorial",
+      errSend:
+        "Sorry, something went wrong. Please try again or reload the page.",
+    },
+    id: {
+      assistantName: "SCAR Assistant",
+      assistantReady: "Siap membantu Anda",
+      toggleChatbotAria: "Tampilkan/sembunyikan jendela chatbot",
+      assistantGreeting:
+        "Halo! 👋 Saya asisten virtual SCAR. Saya siap membantu Anda memahami platform restorasi karbon ini.\nAda yang bisa saya bantu jelaskan?",
+      inputPlaceholder: "Ketik pertanyaan Anda...",
+      hint: "Tanyakan tentang fitur, data karbon, tutupan lahan, atau tutorial platform",
+      errSend:
+        "Maaf, terjadi kesalahan. Silakan coba lagi atau muat ulang halaman.",
+    },
+  };
+
+  const getPreferredLanguage = (): Language => {
+    try {
+      const saved = localStorage.getItem("language") as Language | null;
+      if (saved === "en" || saved === "id") return saved;
+    } catch (e) {
+      // ignore
+    }
+    if (typeof navigator !== "undefined") {
+      const nav = navigator.language || "en";
+      return nav.toLowerCase().startsWith("id") ? "id" : "en";
+    }
+    return "en";
+  };
+
+  const [language, setLanguage] = useState<Language>(() =>
+    getPreferredLanguage()
+  );
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "language") {
+        const newLang = (e.newValue as Language) || getPreferredLanguage();
+        if (newLang === "en" || newLang === "id") setLanguage(newLang);
+      }
+    };
+
+    const onScarLanguageChange = (e: Event) => {
+      try {
+        const ce = e as CustomEvent<Language>;
+        const newLang = (ce?.detail as Language) || getPreferredLanguage();
+        if (newLang === "en" || newLang === "id") setLanguage(newLang);
+      } catch (err) {
+        // ignore
+      }
+    };
+
+    window.addEventListener("storage", onStorage);
+    window.addEventListener(
+      "scar-language-change",
+      onScarLanguageChange as EventListener
+    );
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(
+        "scar-language-change",
+        onScarLanguageChange as EventListener
+      );
+    };
+  }, []);
+
   useEffect(() => {
     setIsMounted(true);
     setMessages([
       {
         role: "assistant",
-        content:
-          "Halo! 👋 Saya asisten virtual SCAR. Saya siap membantu Anda memahami platform restorasi karbon ini.\nAda yang bisa saya bantu jelaskan?",
+        content: translations[language].assistantGreeting,
         timestamp: new Date(),
       },
     ]);
+    // run only on mount to set initial greeting in preferred language
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Update the initial assistant greeting when the language changes.
+  // We only replace the greeting if the chat currently only contains the
+  // initial assistant message (i.e. user hasn't sent anything yet). This
+  // avoids mutating real assistant replies while ensuring the first message
+  // follows the selected language immediately.
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0].role === "assistant") {
+        // Replace the single assistant greeting with the localized one
+        return [
+          {
+            ...prev[0],
+            content: translations[language].assistantGreeting,
+          },
+        ];
+      }
+      return prev;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -73,6 +172,7 @@ const Chatbot: React.FC = () => {
         body: JSON.stringify({
           message: inputMessage,
           history,
+          language,
         }),
       });
 
@@ -93,8 +193,7 @@ const Chatbot: React.FC = () => {
       console.error("Error sending message:", error);
       const errorMessage: Message = {
         role: "assistant",
-        content:
-          "Maaf, terjadi kesalahan. Silakan coba lagi atau muat ulang halaman.",
+        content: translations[language].errSend,
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMessage]);
@@ -111,7 +210,8 @@ const Chatbot: React.FC = () => {
   };
 
   const formatTime = (date: Date) => {
-    return date.toLocaleTimeString("id-ID", {
+    const locale = language === "id" ? "id-ID" : "en-US";
+    return date.toLocaleTimeString(locale, {
       hour: "2-digit",
       minute: "2-digit",
     });
@@ -127,7 +227,7 @@ const Chatbot: React.FC = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="fixed bottom-6 right-6 z-50 bg-green-600 hover:bg-green-700 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center"
-        aria-label="Toggle Chatbot"
+        aria-label={translations[language].toggleChatbotAria}
       >
         {isOpen ? <X className="w-6 h-6" /> : <Bot className="w-6 h-6" />}
       </button>
@@ -142,8 +242,12 @@ const Chatbot: React.FC = () => {
                 <Bot className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-semibold text-lg">SCAR Assistant</h3>
-                <p className="text-xs text-white/80">Siap membantu Anda</p>
+                <h3 className="font-semibold text-lg">
+                  {translations[language].assistantName}
+                </h3>
+                <p className="text-xs text-white/80">
+                  {translations[language].assistantReady}
+                </p>
               </div>
             </div>
             <button
@@ -281,7 +385,7 @@ const Chatbot: React.FC = () => {
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Ketik pertanyaan Anda..."
+                placeholder={translations[language].inputPlaceholder}
                 className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent bg-white"
                 disabled={isLoading}
               />
@@ -306,8 +410,7 @@ const Chatbot: React.FC = () => {
               </button>
             </div>
             <p className="text-xs text-gray-500 mt-2 text-center">
-              Tanyakan tentang fitur, data karbon, tutupan lahan, atau tutorial
-              platform
+              {translations[language].hint}
             </p>
           </div>
         </div>
