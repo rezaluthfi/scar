@@ -23,6 +23,121 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   onComplete,
   onStepChange,
 }) => {
+  // Language support
+  type Language = "en" | "id";
+  const translations: Record<Language, Record<string, string>> = {
+    en: {
+      welcomeTitle: "Welcome to SCAR! 🌏",
+      welcomeDesc:
+        "Sumatra Carbon Analysis & Restoration - an interactive mapping and carbon analysis platform for Sumatra. Let's take a quick tour to get familiar with the features.",
+      startAction: "Click 'Next' to begin the tour",
+      mapTitle: "Interactive Sumatra Map",
+      mapDesc:
+        "This interactive map shows 10 provinces of Sumatra. Use zoom and pan to explore. In the next step you'll learn how to select carbon data layers.",
+      mapAction: "Explore the map (zoom/pan), then click 'Next'",
+      layerTitle: "Choose Carbon Data",
+      layerDesc:
+        "Select one of the data layers: (1) Average Carbon Stock, (2) Green Carbon (terrestrial), (3) Blue Carbon (coastal). Click a button to enable an overlay.",
+      layerAction: "Click one of the layer buttons",
+      clickProvinceTitle: "Click a Province for Details",
+      clickProvinceDesc:
+        "Click a province to view detailed regency-level statistics and analyses. Each province includes per-regency data.",
+      clickProvinceAction: "Click any province on the map",
+      statsButtonTitle: "Province Statistics Panel",
+      statsButtonDesc:
+        "Open the statistics panel to see: (1) Number of regencies, (2) Land cover pie chart with category percentages. Click to open the panel.",
+      statsButtonAction: "Click 'Show Statistics' to open the panel",
+      analysisTitle: "Land Cover Analysis",
+      analysisDesc:
+        "The statistics panel displays: total regencies, interactive land cover pie chart with 9 categories, and detailed percentages. Hover the chart for more details.",
+      analysisAction: "Explore the data, then click 'Next'",
+      resetTitle: "Back to Sumatra Map",
+      resetDesc:
+        "Use the 'Back to Sumatra map' button to reset the view and clear province selection — useful when analyzing another province or the island overview.",
+      resetAction: "You can click this button and then 'Next'",
+      toolbarTitle: "Full-feature Toolbar! 🎉",
+      toolbarDesc:
+        "The toolbar includes: (1) Regency search, (2) Language dropdown to switch English/Indonesian, (3) Fullscreen mode, (4) Share link/embed, (5) Settings for basemap, (6) Help and documentation. Happy analyzing!",
+      toolbarAction: "Click 'Finish' to start exploring",
+      skip: "Skip",
+      next: "Next",
+      prev: "Previous",
+      finish: "Finish",
+      clickAnyProvinceHint: "Click any province!",
+      actionCompleted: "Action completed!",
+      stepCounter: "Step {current} of {total}",
+    },
+    id: {
+      welcomeTitle: "Selamat Datang di SCAR! 🌏",
+      welcomeDesc:
+        "Sumatra Carbon Analysis & Restoration - Platform pemetaan dan analisis karbon Pulau Sumatera. Mari kita mulai tur singkat untuk mengenal fitur-fitur yang tersedia.",
+      startAction: "Klik 'Lanjut' untuk memulai tur",
+      mapTitle: "Peta Interaktif Pulau Sumatera",
+      mapDesc:
+        "Ini adalah peta interaktif Pulau Sumatera dengan 10 provinsi. Anda dapat zoom, pan, dan eksplorasi peta sesuai kebutuhan. Pada step selanjutnya, Anda akan belajar memilih jenis data karbon.",
+      mapAction: "Jelajahi peta dengan zoom/pan, lalu klik 'Lanjut'",
+      layerTitle: "Pilih Jenis Data Karbon",
+      layerDesc:
+        "Pilih jenis data yang ingin ditampilkan: (1) Stok Karbon Rerata - distribusi keseluruhan, (2) Green Carbon - karbon terestrial (hutan), (3) Blue Carbon - karbon pesisir (mangrove, lamun). Klik salah satu untuk mengaktifkan overlay di peta.",
+      layerAction: "Klik salah satu tombol untuk melihat data",
+      clickProvinceTitle: "Klik Provinsi untuk Detail",
+      clickProvinceDesc:
+        "Sempurna! Sekarang Anda bisa melihat distribusi karbon di peta. Untuk melihat data detail tingkat kabupaten/kota, klik pada provinsi yang ingin Anda analisis. Setiap provinsi memiliki data lengkap per kabupaten.",
+      clickProvinceAction: "Klik salah satu provinsi di peta",
+      statsButtonTitle: "Panel Statistik Provinsi",
+      statsButtonDesc:
+        "Setelah memilih provinsi, Anda dapat membuka panel statistik untuk melihat data detail: (1) Jumlah Kabupaten/Kota, (2) Grafik pie chart Jenis Tutupan Lahan dengan persentase per kategori. Klik tombol ini untuk membuka panel.",
+      statsButtonAction: "Klik 'Lihat Statistik' untuk membuka panel",
+      analysisTitle: "Analisis Tutupan Lahan",
+      analysisDesc:
+        "Panel statistik menampilkan: (1) Total Kabupaten/Kota di provinsi, (2) Grafik interaktif Jenis Tutupan Lahan dengan 9 kategori, (3) Persentase detail setiap kategori. Hover pada grafik untuk melihat informasi lebih detail.",
+      analysisAction: "Jelajahi data, lalu klik 'Lanjut'",
+      resetTitle: "Kembali ke Peta Sumatera",
+      resetDesc:
+        "Gunakan tombol 'Kembali ke Peta Sumatera' untuk reset tampilan dan menghapus pilihan provinsi. Tombol ini berguna ketika ingin menganalisis provinsi lain atau melihat gambaran keseluruhan Pulau Sumatera.",
+      resetAction: "Anda bisa klik tombol ini dan 'Lanjut'",
+      toolbarTitle: "Toolbar Fitur Lengkap! 🎉",
+      toolbarDesc:
+        "Toolbar ini menyediakan berbagai fitur: (1) Pencarian Kabupaten - cari lokasi dengan cepat, (2) Dropdown bahasa untuk mengganti Bahasa Indonesia / Inggris, (3) Layar Penuh - mode fullscreen untuk fokus analisis, (4) Bagikan - bagikan peta via link/embed, (5) Pengaturan - mengatur view basemap, (6) Bantuan - dokumentasi dan panduan. Selamat menganalisis!",
+      toolbarAction: "Klik 'Selesai' untuk mulai eksplorasi",
+      skip: "Lewati",
+      next: "Lanjut",
+      prev: "Sebelumnya",
+      finish: "Selesai",
+      clickAnyProvinceHint: "Klik provinsi mana saja!",
+      actionCompleted: "Aksi selesai!",
+      stepCounter: "Langkah {current} dari {total}",
+    },
+  };
+
+  const getPreferredLanguage = (): Language => {
+    try {
+      const saved = localStorage.getItem("language") as Language | null;
+      if (saved === "en" || saved === "id") return saved;
+    } catch (e) {
+      // ignore
+    }
+    if (typeof navigator !== "undefined") {
+      const nav = navigator.language || "en";
+      return nav.toLowerCase().startsWith("id") ? "id" : "en";
+    }
+    return "en";
+  };
+
+  const [language, setLanguage] = useState<Language>(() =>
+    getPreferredLanguage()
+  );
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "language") {
+        const newLang = (e.newValue as Language) || getPreferredLanguage();
+        if (newLang === "en" || newLang === "id") setLanguage(newLang);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
   const [currentStep, setCurrentStep] = useState(0);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
   const [actionCompleted, setActionCompleted] = useState(false);
@@ -30,80 +145,72 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
   const steps: TourStep[] = [
     {
       target: "body",
-      title: "Selamat Datang di SCAR! 🌏",
-      description:
-        "Sumatra Carbon Analysis & Restoration - Platform pemetaan dan analisis karbon Pulau Sumatera. Mari kita mulai tur singkat untuk mengenal fitur-fitur yang tersedia.",
+      title: translations[language].welcomeTitle,
+      description: translations[language].welcomeDesc,
       position: "bottom",
-      action: "Klik 'Lanjut' untuk memulai tur",
+      action: translations[language].startAction,
     },
     {
       target: ".map-container",
-      title: "Peta Interaktif Pulau Sumatera",
-      description:
-        "Ini adalah peta interaktif Pulau Sumatera dengan 10 provinsi. Anda dapat zoom, pan, dan eksplorasi peta sesuai kebutuhan. Pada step selanjutnya, Anda akan belajar memilih jenis data karbon.",
+      title: translations[language].mapTitle,
+      description: translations[language].mapDesc,
       position: "left",
-      action: "Jelajahi peta dengan zoom/pan, lalu klik 'Lanjut'",
+      action: translations[language].mapAction,
       highlightPulse: false,
-      disableMapClick: true, // Disable province click on this step
+      disableMapClick: true,
     },
     {
       target: '[data-tour="layer-buttons"]',
-      title: "Pilih Jenis Data Karbon",
-      description:
-        "Pilih jenis data yang ingin ditampilkan: (1) Stok Karbon Rerata - distribusi keseluruhan, (2) Green Carbon - karbon terestrial (hutan), (3) Blue Carbon - karbon pesisir (mangrove, lamun). Klik salah satu untuk mengaktifkan overlay di peta.",
+      title: translations[language].layerTitle,
+      description: translations[language].layerDesc,
       position: "right",
-      action: "Klik salah satu tombol untuk melihat data",
+      action: translations[language].layerAction,
       highlightPulse: true,
       waitForAction: true,
       actionSelector: '[data-tour="layer-buttons"] button',
     },
     {
       target: ".map-container",
-      title: "Klik Provinsi untuk Detail",
-      description:
-        "Sempurna! Sekarang Anda bisa melihat distribusi karbon di peta. Untuk melihat data detail tingkat kabupaten/kota, klik pada provinsi yang ingin Anda analisis. Setiap provinsi memiliki data lengkap per kabupaten.",
+      title: translations[language].clickProvinceTitle,
+      description: translations[language].clickProvinceDesc,
       position: "left",
-      action: "Klik salah satu provinsi di peta",
+      action: translations[language].clickProvinceAction,
       highlightPulse: true,
       waitForAction: true,
       actionSelector: "canvas.maplibregl-canvas",
     },
     {
       target: '[data-tour="stats-button"]',
-      title: "Panel Statistik Provinsi",
-      description:
-        "Setelah memilih provinsi, Anda dapat membuka panel statistik untuk melihat data detail: (1) Jumlah Kabupaten/Kota, (2) Grafik pie chart Jenis Tutupan Lahan dengan persentase per kategori. Klik tombol ini untuk membuka panel.",
+      title: translations[language].statsButtonTitle,
+      description: translations[language].statsButtonDesc,
       position: "right",
-      action: "Klik 'Lihat Statistik' untuk membuka panel",
+      action: translations[language].statsButtonAction,
       highlightPulse: true,
       waitForAction: true,
       actionSelector: '[data-tour="stats-button"]',
     },
     {
       target: ".statistics-panel",
-      title: "Analisis Tutupan Lahan",
-      description:
-        "Panel statistik menampilkan: (1) Total Kabupaten/Kota di provinsi, (2) Grafik interaktif Jenis Tutupan Lahan dengan 11 kategori, (3) Persentase detail setiap kategori. Hover pada grafik untuk melihat informasi lebih detail.",
+      title: translations[language].analysisTitle,
+      description: translations[language].analysisDesc,
       position: "left",
-      action: "Jelajahi data, lalu klik 'Lanjut'",
+      action: translations[language].analysisAction,
       highlightPulse: false,
     },
     {
       target: '[data-tour="reset-button"]',
-      title: "Kembali ke Peta Sumatera",
-      description:
-        "Gunakan tombol 'Kembali ke Peta Sumatera' untuk reset tampilan dan menghapus pilihan provinsi. Tombol ini berguna ketika ingin menganalisis provinsi lain atau melihat gambaran keseluruhan Pulau Sumatera.",
+      title: translations[language].resetTitle,
+      description: translations[language].resetDesc,
       position: "right",
-      action: "Anda bisa klik tombol ini dan 'Lanjut'",
+      action: translations[language].resetAction,
       highlightPulse: true,
     },
     {
       target: '[data-tour="toolbar"]',
-      title: "Toolbar Fitur Lengkap! 🎉",
-      description:
-        "Toolbar ini menyediakan berbagai fitur: (1) Pencarian Kabupaten - cari lokasi dengan cepat, (2) Layar Penuh - mode fullscreen untuk fokus analisis, (3) Bagikan - bagikan peta via link/embed, (4) Pengaturan - mengatur view basemap, (5) Bantuan - dokumentasi dan panduan. Selamat menganalisis!",
+      title: translations[language].toolbarTitle,
+      description: translations[language].toolbarDesc,
       position: "bottom",
-      action: "Klik 'Selesai' untuk mulai eksplorasi",
+      action: translations[language].toolbarAction,
       highlightPulse: false,
     },
   ];
@@ -121,11 +228,21 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
       // Step 8 - close panel if visible
       const statsPanel = document.querySelector(".statistics-panel");
       if (statsPanel) {
-        // Find and click the toggle panel button to hide it
-        const toggleButton = document.querySelector(
-          'button[title="Sembunyikan Panel"]'
-        );
-        if (toggleButton instanceof HTMLElement) {
+        // Find and click the toggle panel button to hide it. Try matching title or text
+        const allButtons = Array.from(document.querySelectorAll("button"));
+        const toggleButton = allButtons.find((b) => {
+          const t = (b.getAttribute("title") || "").trim();
+          const text = (b.textContent || "").trim();
+          return (
+            t === translations[language].skip ||
+            text === translations[language].skip ||
+            t === translations[language].next ||
+            text === translations[language].next ||
+            t === translations[language].prev ||
+            text === translations[language].prev
+          );
+        }) as HTMLElement | undefined;
+        if (toggleButton) {
           setTimeout(() => {
             toggleButton.click();
             console.log("Auto-closed statistics panel for Step 8");
@@ -665,7 +782,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                             />
                           </svg>
                           <span className="font-semibold">
-                            Klik provinsi mana saja!
+                            {translations[language].clickAnyProvinceHint}
                           </span>
                         </div>
                       </div>
@@ -715,7 +832,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                 onClick={handleSkip}
                 className="text-white/80 hover:text-white text-sm font-medium"
               >
-                Lewati
+                {translations[language].skip}
               </button>
             </div>
             <div className="flex gap-1">
@@ -795,7 +912,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                           clipRule="evenodd"
                         />
                       </svg>
-                      Aksi selesai!
+                      {translations[language].actionCompleted}
                     </span>
                   ) : (
                     currentStepData.action
@@ -805,7 +922,9 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
             )}
 
             <div className="text-xs text-gray-400 text-center mb-4">
-              Langkah {currentStep + 1} dari {steps.length}
+              {translations[language].stepCounter
+                .replace("{current}", String(currentStep + 1))
+                .replace("{total}", String(steps.length))}
             </div>
 
             {/* Navigation */}
@@ -819,7 +938,7 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                     : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                 }`}
               >
-                Sebelumnya
+                {translations[language].prev}
               </button>
               <button
                 onClick={handleNext}
@@ -830,7 +949,9 @@ const OnboardingTutorial: React.FC<OnboardingTutorialProps> = ({
                     : "bg-linear-to-r from-green-600 to-blue-600 text-white hover:from-green-700 hover:to-blue-700"
                 }`}
               >
-                {currentStep === steps.length - 1 ? "Selesai" : "Lanjut"}
+                {currentStep === steps.length - 1
+                  ? translations[language].finish
+                  : translations[language].next}
               </button>
             </div>
           </div>
