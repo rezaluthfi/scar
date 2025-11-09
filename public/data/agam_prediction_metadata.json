@@ -32,203 +32,261 @@
       "name": "Bakau",
       "scientificName": "Rhizophora spp.",
       "color": "#8B4513",
-      "description": "Bakau (Rhizophora spp.), tumbuh di Sedimen Pesisir Bersalinitas Tinggi dengan adaptasi ekstrem terhadap pasang surut, baik untuk mitigasi abrasi dan restorasi ekosistem Blue Carbon."
+      "description": "Bakau (Rhizophora spp.), tumbuh di Sedimen Pesisir Bersalinitas Tinggi dengan adaptasi ekstrem terhadap pasang surut, baik untuk mitigasi abrasi dan restorasi ekosistem Blue Carbon.",
+      "name_en": "Mangrove (Rhizophora spp.)",
+      "description_en": "Mangrove (Rhizophora spp.), grows on saline coastal sediments and tolerates tidal flooding; suitable for shoreline stabilization and blue-carbon ecosystem restoration."
     },
     "1": {
       "value": 1,
       "name": "Balam merah",
       "scientificName": "Palaquium gutta",
       "color": "#CD5C5C",
-      "description": "Balam merah (Palaquium gutta), tumbuh di tanah Kambisol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai tinggi."
+      "description": "Balam merah (Palaquium gutta), tumbuh di tanah Kambisol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai tinggi.",
+      "name_en": "Red Balam (Palaquium gutta)",
+      "description_en": "Red Balam (Palaquium gutta), grows on humic Kambisol soils with slow growth; suitable for high-value peat forest restoration."
     },
     "2": {
       "value": 2,
       "name": "Balau Sumatera",
       "scientificName": "Shorea balangeran",
       "color": "#D2691E",
-      "description": "Balau Sumatera (Shorea balangeran), tumbuh di tanah Histosol Distrik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa gambut."
+      "description": "Balau Sumatera (Shorea balangeran), tumbuh di tanah Histosol Distrik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa gambut.",
+      "name_en": "Sumatran Balau (Shorea balangeran)",
+      "description_en": "Sumatran Balau (Shorea balangeran), grows on histosol soils with moderate growth; recommended for peat-swamp forest restoration."
     },
     "3": {
       "value": 3,
       "name": "Castanopsis",
       "scientificName": "Castanopsis argentea",
       "color": "#A0522D",
-      "description": "Castanopsis (Castanopsis argentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan sedang, baik untuk restorasi hutan pegunungan."
+      "description": "Castanopsis (Castanopsis argentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan sedang, baik untuk restorasi hutan pegunungan.",
+      "name_en": "Castanopsis (Castanopsis argentea)",
+      "description_en": "Castanopsis (Castanopsis argentea), grows on Andosol-type volcanic soils with moderate growth; suitable for montane forest restoration."
     },
     "4": {
       "value": 4,
       "name": "Cemara Laut",
       "scientificName": "Casuarina equisetifolia L.",
       "color": "#2E8B57",
-      "description": "Cemara Laut (Casuarina equisetifolia L.), tumbuh di Tanah Pesisir Berpasir/Lempung dengan pertumbuhan cepat dan toleransi salinitas tinggi, baik untuk penghijauan lahan kritis dan pencegahan abrasi pantai."
+      "description": "Cemara Laut (Casuarina equisetifolia L.), tumbuh di Tanah Pesisir Berpasir/Lempung dengan pertumbuhan cepat dan toleransi salinitas tinggi, baik untuk penghijauan lahan kritis dan pencegahan abrasi pantai.",
+      "name_en": "Beach She-oak (Casuarina equisetifolia)",
+      "description_en": "Beach She-oak (Casuarina equisetifolia), grows on sandy or loamy coastal soils; fast-growing and salt-tolerant, useful for coastal revegetation and erosion control."
     },
     "5": {
       "value": 5,
       "name": "Gelam",
       "scientificName": "Melaleuca cajuputi Powell",
       "color": "#20B2AA",
-      "description": "Gelam (Melaleuca cajuputi Powell), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
+      "description": "Gelam (Melaleuca cajuputi Powell), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi.",
+      "name_en": "Cajuput (Melaleuca cajuputi)",
+      "description_en": "Cajuput (Melaleuca cajuputi), grows on humic gleisol soils with rapid growth; suitable for wetland stabilization and erosion control."
     },
     "6": {
       "value": 6,
       "name": "Gelam rawa",
       "scientificName": "Melaleuca cajuputi",
       "color": "#3CB371",
-      "description": "Gelam rawa (Melaleuca cajuputi), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
+      "description": "Gelam rawa (Melaleuca cajuputi), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi.",
+      "name_en": "Swamp Cajuput (Melaleuca cajuputi)",
+      "description_en": "Swamp Cajuput (Melaleuca cajuputi), adapted to waterlogged gleisol soils; fast-growing and effective for wetland rehabilitation and erosion control."
     },
     "7": {
       "value": 7,
       "name": "Geronggang",
       "scientificName": "Cratoxylum arborescens",
       "color": "#556B2F",
-      "description": "Geronggang (Cratoxylum arborescens), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa mineral."
+      "description": "Geronggang (Cratoxylum arborescens), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa mineral.",
+      "name_en": "Geronggang (Cratoxylum arborescens)",
+      "description_en": "Geronggang (Cratoxylum arborescens), grows on humic gleisol soils with moderate growth; suitable for restoration of mineral swamp forests."
     },
     "8": {
       "value": 8,
       "name": "Geronggang Bukit",
       "scientificName": "Cratoxylum formosum",
       "color": "#6B8E23",
-      "description": "Geronggang Bukit (Cratoxylum formosum), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan dataran berbukit."
+      "description": "Geronggang Bukit (Cratoxylum formosum), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan dataran berbukit.",
+      "name_en": "Hill Geronggang (Cratoxylum formosum)",
+      "description_en": "Hill Geronggang (Cratoxylum formosum), prefers humic Andosol soils with moderate growth; recommended for restoration on hilly landscapes."
     },
     "9": {
       "value": 9,
       "name": "Kapur",
       "scientificName": "Dryobalanops aromatica",
       "color": "#708090",
-      "description": "Kapur (Dryobalanops aromatica), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan dataran rendah lembap."
+      "description": "Kapur (Dryobalanops aromatica), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan dataran rendah lembap.",
+      "name_en": "Kapur (Dryobalanops aromatica)",
+      "description_en": "Kapur (Dryobalanops aromatica), grows on humic Andosol soils with slow growth; suitable for restoration of lowland moist forests."
     },
     "10": {
       "value": 10,
       "name": "Kayu Bawang Bengkulu",
       "scientificName": "Dysoxylum mollissimum Blume",
       "color": "#8B7355",
-      "description": "Kayu Bawang Bengkulu (Dysoxylum mollissimum Blume), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa dan gambut lembab."
+      "description": "Kayu Bawang Bengkulu (Dysoxylum mollissimum Blume), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa dan gambut lembab.",
+      "name_en": "Kayu Bawang Bengkulu (Dysoxylum mollissimum)",
+      "description_en": "Kayu Bawang Bengkulu (Dysoxylum mollissimum), grows on humic gleisol soils with moderate growth; useful for restoring swamp and moist peat forests."
     },
     "11": {
       "value": 11,
       "name": "Kelat hutan",
       "scientificName": "Syzygium polycephaloides",
       "color": "#5F9EA0",
-      "description": "Kelat hutan (Syzygium polycephaloides), tumbuh di tanah Kambisol Humik dengan pertumbuhan sedang, baik untuk peneduh dan peningkatan tutupan vegetasi."
+      "description": "Kelat hutan (Syzygium polycephaloides), tumbuh di tanah Kambisol Humik dengan pertumbuhan sedang, baik untuk peneduh dan peningkatan tutupan vegetasi.",
+      "name_en": "Forest Kelat (Syzygium polycephaloides)",
+      "description_en": "Forest Kelat (Syzygium polycephaloides), grows on humic Kambisol soils with moderate growth; good as a shade tree and to increase canopy cover."
     },
     "12": {
       "value": 12,
       "name": "Keruing",
       "scientificName": "Dipterocarpus grandiflorus",
       "color": "#8B4726",
-      "description": "Keruing (Dipterocarpus grandiflorus), tumbuh di tanah Latosol dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan."
+      "description": "Keruing (Dipterocarpus grandiflorus), tumbuh di tanah Latosol dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan.",
+      "name_en": "Keruing (Dipterocarpus grandiflorus)",
+      "description_en": "Keruing (Dipterocarpus grandiflorus), grows on latosol soils with moderate growth; effective for restoring forest canopy."
     },
     "13": {
       "value": 13,
       "name": "Keruing gunung",
       "scientificName": "Dipterocarpus retusus Blume",
       "color": "#654321",
-      "description": "Keruing gunung (Dipterocarpus retusus Blume), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk pemulihan hutan bukit dan lereng."
+      "description": "Keruing gunung (Dipterocarpus retusus Blume), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk pemulihan hutan bukit dan lereng.",
+      "name_en": "Mountain Keruing (Dipterocarpus retusus)",
+      "description_en": "Mountain Keruing (Dipterocarpus retusus), prefers humic Andosol soils with slow growth; suitable for restoring hill and slope forests."
     },
     "14": {
       "value": 14,
       "name": "Ketapang Laut",
       "scientificName": "Terminalia catappa L.",
       "color": "#DAA520",
-      "description": "Ketapang Laut (Terminalia catappa L.), tumbuh di Tanah Pesisir Berpasir dengan tajuk rindang dan berdaya tahan tinggi terhadap kering, baik untuk peneduh alami dan rehabilitasi lahan pesisir kering."
+      "description": "Ketapang Laut (Terminalia catappa L.), tumbuh di Tanah Pesisir Berpasir dengan tajuk rindang dan berdaya tahan tinggi terhadap kering, baik untuk peneduh alami dan rehabilitasi lahan pesisir kering.",
+      "name_en": "Tropical Almond (Terminalia catappa)",
+      "description_en": "Tropical Almond (Terminalia catappa), grows on sandy coastal soils with a broad canopy and drought tolerance; ideal for natural shade and dry coastal rehabilitation."
     },
     "15": {
       "value": 15,
       "name": "Kulim",
       "scientificName": "Scorodocarpus borneensis",
       "color": "#4682B4",
-      "description": "Kulim (Scorodocarpus borneensis), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan rawa gambut tua."
+      "description": "Kulim (Scorodocarpus borneensis), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan rawa gambut tua.",
+      "name_en": "Kulim (Scorodocarpus borneensis)",
+      "description_en": "Kulim (Scorodocarpus borneensis), grows on histosol soils with slow growth; suitable for restoration of old peat-swamp forests."
     },
     "16": {
       "value": 16,
       "name": "Macaranga",
       "scientificName": "Macaranga gigentea",
       "color": "#9ACD32",
-      "description": "Macaranga (Macaranga gigentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan cepat, baik untuk vegetasi pionir tahap awal restorasi."
+      "description": "Macaranga (Macaranga gigentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan cepat, baik untuk vegetasi pionir tahap awal restorasi.",
+      "name_en": "Macaranga (Macaranga gigantea)",
+      "description_en": "Macaranga (a fast-growing pioneer species), establishes quickly on Andosol volcanic soils and is useful for early-stage restoration."
     },
     "17": {
       "value": 17,
       "name": "Mengkudu hutan",
       "scientificName": "Morinda citrifolia L.",
       "color": "#32CD32",
-      "description": "Mengkudu hutan (Morinda citrifolia L.), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan terdegradasi basah."
+      "description": "Mengkudu hutan (Morinda citrifolia L.), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan terdegradasi basah.",
+      "name_en": "Noni (Morinda citrifolia)",
+      "description_en": "Noni (Morinda citrifolia), grows on humic gleisol soils with rapid growth; suitable for rehabilitating degraded wet areas."
     },
     "18": {
       "value": 18,
       "name": "Meranti merah",
       "scientificName": "Shorea leprosula",
       "color": "#DC143C",
-      "description": "Meranti merah (Shorea leprosula), tumbuh di tanah Andosol dengan pertumbuhan sedang, dan baik untuk pemulihan tutupan hutan."
+      "description": "Meranti merah (Shorea leprosula), tumbuh di tanah Andosol dengan pertumbuhan sedang, dan baik untuk pemulihan tutupan hutan.",
+      "name_en": "Red Meranti (Shorea leprosula)",
+      "description_en": "Red Meranti (Shorea leprosula), grows on Andosol soils with moderate growth; effective for restoring forest canopy cover."
     },
     "19": {
       "value": 19,
       "name": "Mersawa merah",
       "scientificName": "Anisoptera spp",
       "color": "#B22222",
-      "description": "Mersawa merah (Anisoptera spp), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan dataran rendah."
+      "description": "Mersawa merah (Anisoptera spp), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan dataran rendah.",
+      "name_en": "Red Mersawa (Anisoptera spp.)",
+      "description_en": "Red Mersawa (Anisoptera spp.), grows on humic Andosol soils with moderate growth; suitable for lowland forest restoration."
     },
     "20": {
       "value": 20,
       "name": "Pandan Laut",
       "scientificName": "Pandanus tectorius",
       "color": "#228B22",
-      "description": "Pandan Laut (Pandanus tectorius), tumbuh di Substrat Berpasir Pesisir dengan pertumbuhan sedang dan sistem akar tunjang kuat, baik untuk penahan abrasi garis pantai terdepan dan perlindungan mitigasi tsunami."
+      "description": "Pandan Laut (Pandanus tectorius), tumbuh di Substrat Berpasir Pesisir dengan pertumbuhan sedang dan sistem akar tunjang kuat, baik untuk penahan abrasi garis pantai terdepan dan perlindungan mitigasi tsunami.",
+      "name_en": "Screw Pine (Pandanus tectorius)",
+      "description_en": "Screw Pine (Pandanus tectorius), grows on sandy coastal substrates with strong stilt roots; effective for frontline shoreline stabilization and coastal protection."
     },
     "21": {
       "value": 21,
       "name": "Pasang Batu",
       "scientificName": "Quercus gemelliflora",
       "color": "#696969",
-      "description": "Pasang Batu (Quercus gemelliflora), tumbuh di tanah Andosol Vitric dengan pertumbuhan lambat, baik untuk pemulihan hutan pegunungan."
+      "description": "Pasang Batu (Quercus gemelliflora), tumbuh di tanah Andosol Vitric dengan pertumbuhan lambat, baik untuk pemulihan hutan pegunungan.",
+      "name_en": "Pasang Batu (Quercus gemelliflora)",
+      "description_en": "Pasang Batu (Quercus gemelliflora), grows on Andosol volcanic soils with slow growth; suitable for montane forest recovery."
     },
     "22": {
       "value": 22,
       "name": "Petai",
       "scientificName": "Parkia speciosa",
       "color": "#8FBC8F",
-      "description": "Petai (Parkia speciosa), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh."
+      "description": "Petai (Parkia speciosa), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh.",
+      "name_en": "Stink Bean / Petai (Parkia speciosa)",
+      "description_en": "Stink Bean (Parkia speciosa), grows on humic Kambisol soils with rapid growth; useful for land rehabilitation and providing shade."
     },
     "23": {
       "value": 23,
       "name": "Pulai",
       "scientificName": "Alstonia scholaris",
       "color": "#9370DB",
-      "description": "Pulai (Alstonia scholaris), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk pemulihan lahan terdegradasi."
+      "description": "Pulai (Alstonia scholaris), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk pemulihan lahan terdegradasi.",
+      "name_en": "Pulai / Alstonia (Alstonia scholaris)",
+      "description_en": "Pulai (Alstonia scholaris), grows on humic Andosol soils with fast growth; suitable for restoring degraded lands."
     },
     "24": {
       "value": 24,
       "name": "Pulai rawa",
       "scientificName": "Alstonia pneumatophora",
       "color": "#8A2BE2",
-      "description": "Pulai rawa (Alstonia pneumatophora), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk restorasi hutan rawa gambut."
+      "description": "Pulai rawa (Alstonia pneumatophora), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk restorasi hutan rawa gambut.",
+      "name_en": "Swamp Pulai (Alstonia pneumatophora)",
+      "description_en": "Swamp Pulai (Alstonia pneumatophora), adapted to humic gleisol soils with rapid growth; recommended for peat-swamp forest restoration."
     },
     "25": {
       "value": 25,
       "name": "Ramin",
       "scientificName": "Gonystylus bancanus",
       "color": "#4B0082",
-      "description": "Ramin (Gonystylus bancanus), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai konservasi tinggi."
+      "description": "Ramin (Gonystylus bancanus), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai konservasi tinggi.",
+      "name_en": "Ramin (Gonystylus bancanus)",
+      "description_en": "Ramin (Gonystylus bancanus), grows on histosol soils with slow growth; valuable for conservation-focused peat forest restoration."
     },
     "26": {
       "value": 26,
       "name": "Resak",
       "scientificName": "Vatica rassak",
       "color": "#800000",
-      "description": "Resak (Vatica rassak), tumbuh di tanah Gleisol Humik dengan pertumbuhan lambat, baik untuk pemulihan tutupan hutan dataran rendah."
+      "description": "Resak (Vatica rassak), tumbuh di tanah Gleisol Humik dengan pertumbuhan lambat, baik untuk pemulihan tutupan hutan dataran rendah.",
+      "name_en": "Resak (Vatica rassak)",
+      "description_en": "Resak (Vatica rassak), grows on humic gleisol soils with slow growth; suitable for lowland forest cover recovery."
     },
     "27": {
       "value": 27,
       "name": "Sungkai",
       "scientificName": "Peronema canescens",
       "color": "#FFD700",
-      "description": "Sungkai (Peronema canescens), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh awal restorasi."
+      "description": "Sungkai (Peronema canescens), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh awal restorasi.",
+      "name_en": "Sungkai (Peronema canescens)",
+      "description_en": "Sungkai (Peronema canescens), grows on humic Kambisol soils with fast growth; useful for land rehabilitation and as an early shade species in restoration."
     },
     "28": {
       "value": 28,
       "name": "Terap bukit",
       "scientificName": "Artocarpus elasticus",
       "color": "#FF8C00",
-      "description": "Terap bukit (Artocarpus elasticus), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk vegetasi pionir restorasi perbukitan."
+      "description": "Terap bukit (Artocarpus elasticus), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk vegetasi pionir restorasi perbukitan.",
+      "name_en": "Hill Terap (Artocarpus elasticus)",
+      "description_en": "Hill Terap (Artocarpus elasticus), grows on humic Andosol soils with rapid growth; suitable as a pioneer species for hill restoration."
     }
   },
   "processedAt": "2025-11-07T14:05:26.064Z",

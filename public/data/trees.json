@@ -1,206 +1,258 @@
 ﻿[
   {
-    "id": "mahoni",
-    "local_name": "Mahoni",
-    "scientific_name": "Swietenia macrophylla",
-    "description": "Mahoni (Swietenia macrophylla), tumbuh di berbagai jenis tanah dengan pertumbuhan sedang, baik untuk reforestasi dan penyerapan karbon dalam jumlah signifikan."
-  },
-  {
-    "id": "sengon",
-    "local_name": "Sengon",
-    "scientific_name": "Albizia chinensis",
-    "description": "Sengon (Albizia chinensis), tumbuh di tanah berpasir hingga lempung dengan pertumbuhan cepat, sangat baik untuk restorasi lahan kritis dan penyerapan karbon awal."
-  },
-  {
-    "id": "jati",
-    "local_name": "Jati",
-    "scientific_name": "Tectona grandis",
-    "description": "Jati (Tectona grandis), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, memiliki daya tahan yang baik pada berbagai jenis tanah untuk penghasil kayu berkualitas tinggi."
-  },
-  {
-    "id": "meranti_merah",
-    "local_name": "Meranti Merah",
-    "scientific_name": "Shorea leprosula",
-    "description": "Meranti merah (Shorea leprosula), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, penting untuk restorasi ekosistem hutan hujan tropis dan penyerapan karbon skala besar."
-  },
-  {
-    "id": "bakau_rhizophora",
-    "local_name": "Bakau (Rhizophora)",
-    "scientific_name": "Rhizophora apiculata",
-    "description": "Bakau (Rhizophora apiculata), tumbuh di sedimen pesisir bersalinitas tinggi dengan pertumbuhan sedang, spesies mangrove kunci untuk restorasi pesisir (karbon biru) dan melindungi dari abrasi."
-  },
-  {
-    "id": "cemara_laut",
-    "local_name": "Cemara Laut",
-    "scientific_name": "Casuarina equisetifolia",
-    "description": "Cemara Laut (Casuarina equisetifolia), tumbuh di tanah pesisir berpasir/lempung dengan pertumbuhan cepat dan toleransi salinitas tinggi, efektif sebagai pemecah angin dan penahan abrasi pantai."
-  },
-  {
-    "id": "nipah",
-    "local_name": "Nipah",
-    "scientific_name": "Nypa fruticans",
-    "description": "Nipah (Nypa fruticans), tumbuh di area mangrove dan rawa dengan pertumbuhan sedang, penting untuk stabilisasi lumpur dan ekosistem karbon biru."
-  },
-  {
     "id": "bakau",
     "local_name": "Bakau",
+    "local_name_en": "Mangrove (Rhizophora)",
     "scientific_name": "Rhizophora spp.",
-    "description": "Bakau (Rhizophora spp.), tumbuh di sedimen pesisir bersalinitas tinggi dengan pertumbuhan sedang, baik untuk restorasi ekosistem Blue Carbon dan melindungi dari abrasi."
+    "description": "Bakau (Rhizophora spp.), tumbuh di Sedimen Pesisir Bersalinitas Tinggi dengan adaptasi ekstrem terhadap pasang surut, baik untuk mitigasi abrasi dan restorasi ekosistem Blue Carbon.",
+    "description_en": "Mangrove (Rhizophora spp.) grows on high-salinity coastal sediments with extreme tidal adaptations; effective for erosion mitigation and blue carbon restoration."
   },
   {
     "id": "balam_merah",
     "local_name": "Balam merah",
+    "local_name_en": "Red Balam",
     "scientific_name": "Palaquium gutta",
-    "description": "Balam merah (Palaquium gutta), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai tinggi."
+    "description": "Balam merah (Palaquium gutta), tumbuh di tanah Kambisol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai tinggi.",
+    "description_en": "Red Balam (Palaquium gutta) grows on humic kambisol soils with slow growth; suitable for restoring high-value peatland forests."
   },
   {
     "id": "balau_sumatera",
     "local_name": "Balau Sumatera",
+    "local_name_en": "Sumatran Balau",
     "scientific_name": "Shorea balangeran",
-    "description": "Balau Sumatera (Shorea balangeran), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan rawa gambut."
+    "description": "Balau Sumatera (Shorea balangeran), tumbuh di tanah Histosol Distrik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa gambut.",
+    "description_en": "Sumatran Balau (Shorea balangeran) grows on histosol soils with moderate growth; well-suited for peat swamp forest restoration."
   },
   {
     "id": "castanopsis",
     "local_name": "Castanopsis",
+    "local_name_en": "Castanopsis",
     "scientific_name": "Castanopsis argentea",
-    "description": "Castanopsis (Castanopsis argentea), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan pegunungan."
+    "description": "Castanopsis (Castanopsis argentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan sedang, baik untuk restorasi hutan pegunungan.",
+    "description_en": "Castanopsis (Castanopsis argentea) grows on vitric andosol soils with moderate growth; suitable for mountain forest restoration."
+  },
+  {
+    "id": "cemara_laut",
+    "local_name": "Cemara Laut",
+    "local_name_en": "Coastal Casuarina",
+    "scientific_name": "Casuarina equisetifolia L.",
+    "description": "Cemara Laut (Casuarina equisetifolia L.), tumbuh di Tanah Pesisir Berpasir/Lempung dengan pertumbuhan cepat dan toleransi salinitas tinggi, baik untuk penghijauan lahan kritis dan pencegahan abrasi pantai.",
+    "description_en": "Coastal Casuarina (Casuarina equisetifolia) grows on sandy/loamy coastal soils with fast growth and high salinity tolerance; effective for greening degraded coastal land and preventing erosion."
   },
   {
     "id": "gelam",
     "local_name": "Gelam",
+    "local_name_en": "Cajeput / Melaleuca",
     "scientific_name": "Melaleuca cajuputi Powell",
-    "description": "Gelam (Melaleuca cajuputi Powell), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
+    "description": "Gelam (Melaleuca cajuputi Powell), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi.",
+    "description_en": "Cajeput / Melaleuca (Melaleuca cajuputi) grows on humic gleisol soils with fast growth; useful for wetland stabilization and erosion control."
   },
   {
     "id": "gelam_rawa",
     "local_name": "Gelam rawa",
+    "local_name_en": "Swamp Melaleuca",
     "scientific_name": "Melaleuca cajuputi",
-    "description": "Gelam rawa (Melaleuca cajuputi), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi."
+    "description": "Gelam rawa (Melaleuca cajuputi), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk stabilisasi lahan basah dan penahan erosi.",
+    "description_en": "Swamp Melaleuca (Melaleuca cajuputi) grows on humic gleisol soils with fast growth; suitable for wetland stabilization and erosion mitigation."
   },
   {
     "id": "geronggang",
     "local_name": "Geronggang",
+    "local_name_en": "Geronggang",
     "scientific_name": "Cratoxylum arborescens",
-    "description": "Geronggang (Cratoxylum arborescens), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan rawa mineral."
+    "description": "Geronggang (Cratoxylum arborescens), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa mineral.",
+    "description_en": "Geronggang (Cratoxylum arborescens) grows on humic gleisol soils with moderate growth; suitable for restoring mineral swamp forests."
   },
   {
     "id": "geronggang_bukit",
     "local_name": "Geronggang Bukit",
+    "local_name_en": "Hill Geronggang",
     "scientific_name": "Cratoxylum formosum",
-    "description": "Geronggang Bukit (Cratoxylum formosum), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan dataran berbukit."
+    "description": "Geronggang Bukit (Cratoxylum formosum), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan dataran berbukit.",
+    "description_en": "Hill Geronggang (Cratoxylum formosum) grows on humic andosol soils with moderate growth; suited for restoring hilly lowland forests."
   },
   {
     "id": "kapur",
     "local_name": "Kapur",
+    "local_name_en": "Kapur (Dryobalanops)",
     "scientific_name": "Dryobalanops aromatica",
-    "description": "Kapur (Dryobalanops aromatica), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan dataran rendah lembap."
+    "description": "Kapur (Dryobalanops aromatica), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk restorasi hutan dataran rendah lembap.",
+    "description_en": "Kapur (Dryobalanops aromatica) grows on humic andosol soils with slow growth; suitable for lowland moist forest restoration."
   },
   {
     "id": "kayu_bawang_bengkulu",
     "local_name": "Kayu Bawang Bengkulu",
+    "local_name_en": "Dysoxylum (Kayu Bawang)",
     "scientific_name": "Dysoxylum mollissimum Blume",
-    "description": "Kayu Bawang Bengkulu (Dysoxylum mollissimum Blume), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk restorasi hutan rawa dan gambut lembab."
+    "description": "Kayu Bawang Bengkulu (Dysoxylum mollissimum Blume), tumbuh di tanah Gleisol Humik dengan pertumbuhan sedang, baik untuk restorasi hutan rawa dan gambut lembab.",
+    "description_en": "Dysoxylum (Kayu Bawang) (Dysoxylum mollissimum) grows on humic gleisol soils with moderate growth; useful for restoring wet swamp and peat forests."
   },
   {
     "id": "kelat_hutan",
     "local_name": "Kelat hutan",
+    "local_name_en": "Forest Kelat (Syzygium)",
     "scientific_name": "Syzygium polycephaloides",
-    "description": "Kelat hutan (Syzygium polycephaloides), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk peneduh dan peningkatan tutupan vegetasi."
+    "description": "Kelat hutan (Syzygium polycephaloides), tumbuh di tanah Kambisol Humik dengan pertumbuhan sedang, baik untuk peneduh dan peningkatan tutupan vegetasi.",
+    "description_en": "Forest Kelat (Syzygium polycephaloides) grows on humic kambisol soils with moderate growth; good for shade and increasing vegetation cover."
   },
   {
     "id": "keruing",
     "local_name": "Keruing",
+    "local_name_en": "Keruing",
     "scientific_name": "Dipterocarpus grandiflorus",
-    "description": "Keruing (Dipterocarpus grandiflorus), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan."
+    "description": "Keruing (Dipterocarpus grandiflorus), tumbuh di tanah Latosol dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan.",
+    "description_en": "Keruing (Dipterocarpus grandiflorus) grows on latosol soils with moderate growth; suitable for restoring forest cover."
   },
   {
     "id": "keruing_gunung",
     "local_name": "Keruing gunung",
+    "local_name_en": "Mountain Keruing",
     "scientific_name": "Dipterocarpus retusus Blume",
-    "description": "Keruing gunung (Dipterocarpus retusus Blume), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk pemulihan hutan bukit dan lereng."
+    "description": "Keruing gunung (Dipterocarpus retusus Blume), tumbuh di tanah Andosol Humik dengan pertumbuhan lambat, baik untuk pemulihan hutan bukit dan lereng.",
+    "description_en": "Mountain Keruing (Dipterocarpus retusus) grows on humic andosol soils with slow growth; suitable for restoring hill and slope forests."
   },
   {
     "id": "ketapang_laut",
     "local_name": "Ketapang Laut",
+    "local_name_en": "Sea Almond (Terminalia)",
     "scientific_name": "Terminalia catappa L.",
-    "description": "Ketapang Laut (Terminalia catappa L.), tumbuh di tanah pesisir berpasir dengan pertumbuhan sedang dan tajuk rindang, baik untuk peneduh alami dan rehabilitasi lahan pesisir kering."
+    "description": "Ketapang Laut (Terminalia catappa L.), tumbuh di Tanah Pesisir Berpasir dengan tajuk rindang dan berdaya tahan tinggi terhadap kering, baik untuk peneduh alami dan rehabilitasi lahan pesisir kering.",
+    "description_en": "Sea Almond (Terminalia catappa) grows on sandy coastal soils with a shady canopy and high drought tolerance; useful for natural shade and rehabilitating dry coastal land."
   },
   {
     "id": "kulim",
     "local_name": "Kulim",
+    "local_name_en": "Kulim",
     "scientific_name": "Scorodocarpus borneensis",
-    "description": "Kulim (Scorodocarpus borneensis), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan rawa gambut tua."
+    "description": "Kulim (Scorodocarpus borneensis), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan rawa gambut tua.",
+    "description_en": "Kulim (Scorodocarpus borneensis) grows on histosol soils with slow growth; suitable for restoring old peat swamp forests."
   },
   {
     "id": "macaranga",
     "local_name": "Macaranga",
+    "local_name_en": "Macaranga",
     "scientific_name": "Macaranga gigentea",
-    "description": "Macaranga (Macaranga gigentea), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk vegetasi pionir tahap awal restorasi."
+    "description": "Macaranga (Macaranga gigentea), tumbuh di tanah Andosol Vitric dengan pertumbuhan cepat, baik untuk vegetasi pionir tahap awal restorasi.",
+    "description_en": "Macaranga (Macaranga gigantea) grows on vitric andosol soils with fast growth; good as a pioneer species in early-stage restoration."
   },
   {
     "id": "mengkudu_hutan",
     "local_name": "Mengkudu hutan",
+    "local_name_en": "Noni (Morinda)",
     "scientific_name": "Morinda citrifolia L.",
-    "description": "Mengkudu hutan (Morinda citrifolia L.), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk rehabilitasi lahan terdegradasi basah."
+    "description": "Mengkudu hutan (Morinda citrifolia L.), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan terdegradasi basah.",
+    "description_en": "Noni (Morinda citrifolia) grows on humic gleisol soils with fast growth; useful for rehabilitating degraded wet areas."
+  },
+  {
+    "id": "meranti_merah",
+    "local_name": "Meranti merah",
+    "local_name_en": "Meranti / Red Meranti",
+    "scientific_name": "Shorea leprosula",
+    "description": "Meranti merah (Shorea leprosula), tumbuh di tanah Andosol dengan pertumbuhan sedang, dan baik untuk pemulihan tutupan hutan.",
+    "description_en": "Red Meranti (Shorea leprosula) grows on andosol soils with moderate growth; useful for restoring forest cover."
   },
   {
     "id": "mersawa_merah",
     "local_name": "Mersawa merah",
+    "local_name_en": "Red Mersawa",
     "scientific_name": "Anisoptera spp",
-    "description": "Mersawa merah (Anisoptera spp), tumbuh di tanah berpasir hingga liat dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan dataran rendah."
+    "description": "Mersawa merah (Anisoptera spp), tumbuh di tanah Andosol Humik dengan pertumbuhan sedang, baik untuk pemulihan tutupan hutan dataran rendah.",
+    "description_en": "Red Mersawa (Anisoptera spp) grows on humic andosol soils with moderate growth; suitable for restoring lowland forest cover."
   },
   {
     "id": "pandan_laut",
     "local_name": "Pandan Laut",
+    "local_name_en": "Screwpine (Pandanus)",
     "scientific_name": "Pandanus tectorius",
-    "description": "Pandan Laut (Pandanus tectorius), tumbuh di substrat berpasir pesisir dengan pertumbuhan sedang dan sistem akar tunjang kuat, baik untuk penahan abrasi garis pantai terdepan dan perlindungan mitigasi tsunami."
+    "description": "Pandan Laut (Pandanus tectorius), tumbuh di Substrat Berpasir Pesisir dengan pertumbuhan sedang dan sistem akar tunjang kuat, baik untuk penahan abrasi garis pantai terdepan dan perlindungan mitigasi tsunami.",
+    "description_en": "Screwpine (Pandanus tectorius) grows on sandy coastal substrates with moderate growth and strong prop roots; effective for front-line shoreline stabilization and tsunami protection."
   },
   {
     "id": "pasang_batu",
     "local_name": "Pasang Batu",
+    "local_name_en": "Quercus (Pasang Batu)",
     "scientific_name": "Quercus gemelliflora",
-    "description": "Pasang Batu (Quercus gemelliflora), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk pemulihan hutan pegunungan."
+    "description": "Pasang Batu (Quercus gemelliflora), tumbuh di tanah Andosol Vitric dengan pertumbuhan lambat, baik untuk pemulihan hutan pegunungan.",
+    "description_en": "Quercus (Pasang Batu) (Quercus gemelliflora) grows on vitric andosol soils with slow growth; suitable for mountain forest restoration."
   },
   {
     "id": "petai",
     "local_name": "Petai",
+    "local_name_en": "Stink Bean (Petai)",
     "scientific_name": "Parkia speciosa",
-    "description": "Petai (Parkia speciosa), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh."
+    "description": "Petai (Parkia speciosa), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh.",
+    "description_en": "Stink Bean (Parkia speciosa) grows on humic kambisol soils with fast growth; useful for land rehabilitation and shade."
   },
   {
     "id": "pulai",
     "local_name": "Pulai",
+    "local_name_en": "Pulai (Alstonia)",
     "scientific_name": "Alstonia scholaris",
-    "description": "Pulai (Alstonia scholaris), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk pemulihan lahan terdegradasi."
+    "description": "Pulai (Alstonia scholaris), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk pemulihan lahan terdegradasi.",
+    "description_en": "Pulai (Alstonia scholaris) grows on humic andosol soils with fast growth; suitable for restoring degraded land."
   },
   {
     "id": "pulai_rawa",
     "local_name": "Pulai rawa",
+    "local_name_en": "Swamp Pulai",
     "scientific_name": "Alstonia pneumatophora",
-    "description": "Pulai rawa (Alstonia pneumatophora), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk restorasi hutan rawa gambut."
+    "description": "Pulai rawa (Alstonia pneumatophora), tumbuh di tanah Gleisol Humik dengan pertumbuhan cepat, baik untuk restorasi hutan rawa gambut.",
+    "description_en": "Swamp Pulai (Alstonia pneumatophora) grows on humic gleisol soils with fast growth; suitable for peat swamp forest restoration."
   },
   {
     "id": "ramin",
     "local_name": "Ramin",
+    "local_name_en": "Ramin",
     "scientific_name": "Gonystylus bancanus",
-    "description": "Ramin (Gonystylus bancanus), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai konservasi tinggi."
+    "description": "Ramin (Gonystylus bancanus), tumbuh di tanah Histosol Distrik dengan pertumbuhan lambat, baik untuk restorasi hutan gambut bernilai konservasi tinggi.",
+    "description_en": "Ramin (Gonystylus bancanus) grows on histosol soils with slow growth; important for restoring high-conservation-value peat forests."
   },
   {
     "id": "resak",
     "local_name": "Resak",
+    "local_name_en": "Vatica (Resak)",
     "scientific_name": "Vatica rassak",
-    "description": "Resak (Vatica rassak), tumbuh di tanah berpasir hingga liat dengan pertumbuhan lambat, baik untuk pemulihan tutupan hutan dataran rendah."
+    "description": "Resak (Vatica rassak), tumbuh di tanah Gleisol Humik dengan pertumbuhan lambat, baik untuk pemulihan tutupan hutan dataran rendah.",
+    "description_en": "Vatica (Resak) (Vatica rassak) grows on humic gleisol soils with slow growth; suitable for restoring lowland forest cover."
   },
   {
     "id": "sungkai",
     "local_name": "Sungkai",
+    "local_name_en": "Sungkai",
     "scientific_name": "Peronema canescens",
-    "description": "Sungkai (Peronema canescens), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh awal restorasi."
+    "description": "Sungkai (Peronema canescens), tumbuh di tanah Kambisol Humik dengan pertumbuhan cepat, baik untuk rehabilitasi lahan dan peneduh awal restorasi.",
+    "description_en": "Sungkai (Peronema canescens) grows on humic kambisol soils with fast growth; useful for land rehabilitation and early-stage shade in restoration."
   },
   {
     "id": "terap_bukit",
     "local_name": "Terap bukit",
+    "local_name_en": "Hill Terap (Artocarpus)",
     "scientific_name": "Artocarpus elasticus",
-    "description": "Terap bukit (Artocarpus elasticus), tumbuh di tanah berpasir hingga liat dengan pertumbuhan cepat, baik untuk vegetasi pionir restorasi perbukitan."
+    "description": "Terap bukit (Artocarpus elasticus), tumbuh di tanah Andosol Humik dengan pertumbuhan cepat, baik untuk vegetasi pionir restorasi perbukitan.",
+    "description_en": "Hill Terap (Artocarpus elasticus) grows on humic andosol soils with fast growth; good as a pioneer species for hill restoration."
+  },
+  {
+    "id": "jati",
+    "local_name": "Jati",
+    "local_name_en": "Teak",
+    "scientific_name": "Tectona grandis",
+    "description": "Jati (Tectona grandis), tumbuh di tanah Alfisol atau Vertisol dengan drainase baik, pertumbuhan sedang hingga cepat, baik untuk restorasi hutan produktif dan bernilai ekonomi tinggi.",
+    "description_en": "Teak (Tectona grandis) grows on well-drained alfisol or vertisol soils with moderate to fast growth; excellent for productive forest restoration with high economic value."
+  },
+  {
+    "id": "mahoni",
+    "local_name": "Mahoni",
+    "local_name_en": "Mahogany",
+    "scientific_name": "Swietenia macrophylla",
+    "description": "Mahoni (Swietenia macrophylla), tumbuh di tanah Latosol atau Kambisol dengan pertumbuhan cepat, baik untuk penghijauan, reboisasi, dan restorasi hutan bernilai kayu tinggi.",
+    "description_en": "Mahogany (Swietenia macrophylla) grows on latosol or kambisol soils with fast growth; suitable for greening, reforestation, and restoring forests with high timber value."
+  },
+  {
+    "id": "sengon",
+    "local_name": "Sengon",
+    "local_name_en": "Albizia / Paraserianthes",
+    "scientific_name": "Falcataria moluccana",
+    "description": "Sengon (Falcataria moluccana), tumbuh di tanah Andosol, Latosol, atau Kambisol dengan pertumbuhan sangat cepat, baik untuk rehabilitasi lahan kritis, peneduh, dan restorasi awal.",
+    "description_en": "Albizia (Falcataria moluccana) grows on andosol, latosol, or kambisol soils with very fast growth; ideal for critical land rehabilitation, shade, and early-stage restoration."
   }
 ]
