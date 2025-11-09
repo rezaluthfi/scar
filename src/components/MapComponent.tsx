@@ -53,18 +53,14 @@ interface PopupInfo {
   trees: Tree[];
 }
 
-// Data Deforestasi Sumatera (2015-2024) - dalam hektar
+// Data Deforestasi Sumatera - updated with real figures (hektar)
+// Note: source values provided in 'kha' (thousand hectares). Converted to hectares below.
 const deforestationData = [
-  { year: 2015, area: 189500 },
-  { year: 2016, area: 175300 },
-  { year: 2017, area: 162800 },
-  { year: 2018, area: 151200 },
-  { year: 2019, area: 145600 },
-  { year: 2020, area: 138900 },
-  { year: 2021, area: 132400 },
-  { year: 2022, area: 125800 },
-  { year: 2023, area: 119200 },
-  { year: 2024, area: 112500 },
+  { year: 2020, area: 8294 },
+  { year: 2021, area: 6946 },
+  { year: 2022, area: 7765 },
+  { year: 2023, area: 8262 },
+  { year: 2024, area: 9508 },
 ];
 
 // Ranking Provinsi berdasarkan Stok Karbon Rerata (dari data riil TonC/Ha)
@@ -85,6 +81,12 @@ const provinceRanking = [
   { name: "Riau", totalCarbon: 37.18, rank: 9, trend: "down" },
   { name: "Lampung", totalCarbon: 28.36, rank: 10, trend: "down" },
 ];
+
+// Ensure ranking is consistent with the numeric `totalCarbon` values.
+// We'll derive a sorted copy so display and ranks always match data.
+const orderedProvinceRanking = [...provinceRanking]
+  .sort((a, b) => b.totalCarbon - a.totalCarbon)
+  .map((p, i) => ({ ...p, rank: i + 1 }));
 
 // Layer styles - Carbon Stock dengan warna merah-kuning-hijau (traffic light)
 // Disesuaikan dengan data Sumatera: 26-55 ton C/ha
@@ -254,6 +256,396 @@ const provinceBlueCarbonLayerStyle: FillLayer = {
 
 const MapComponent = () => {
   const mapRef = useRef<MapRef>(null);
+  // Language support: 'en' or 'id'
+  type Language = "en" | "id";
+  // Initialize language from localStorage or browser locale on first render
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem("language") as Language | null;
+      if (saved === "en" || saved === "id") return saved;
+    } catch (e) {
+      // ignore
+    }
+    if (typeof navigator !== "undefined") {
+      const nav = navigator.language || "en";
+      return nav.toLowerCase().startsWith("id") ? "id" : "en";
+    }
+    return "en";
+  });
+
+  const translations: Record<Language, Record<string, string>> = {
+    en: {
+      loadingTitle: "Loading map...",
+      loadingSubtitle: "Please wait a moment",
+      errorTitle: "An error occurred",
+      dismiss: "Dismiss",
+
+      statsLabel: "Statistics",
+      startExploreTitle: "Start Exploring:",
+      startExploreDesc:
+        "Choose the data layers you want to view on the Sumatera map",
+      satellite: "Satellite",
+      mapLabel: "Map",
+      legendLabel: "Legend",
+      unitTonCPerHa: "Unit: Ton C/ha",
+      visualRealDataTitle: "Real Data Visualization",
+      visualRealDataDesc: "Show 2024 carbon stock GIS overlays",
+      backToMap: "Back to Sumatera Map",
+      exportPngLabel: "Export PNG",
+      ofTotalArea: "of total area",
+      low: "Low",
+      high: "High",
+      activeLabel: "Active:",
+      statsPanelTitle: "Statistics & Analysis",
+      islandStatsTitle: "Sumatera Island Statistics",
+      islandStatsSubtitle: "10 Provinces • 2024 Data",
+      deforestationTrendTitle: "Deforestation Trend",
+      deforestationSubtitle: "Deforested Area per Year",
+      declineLabel: "Total Decline",
+      searchPlaceholder: "Search Regency...",
+      notFoundTitle: "Regency not found",
+      tryAnother: "Try a different keyword",
+      fullscreen: "Fullscreen",
+      exit: "Exit",
+      share: "Share",
+      shareMapTitle: "Share Map",
+      settings: "Settings",
+      tutorial: "Tutorial",
+      // Errors / status
+      errLoadTreeRecommendations: "Failed to load tree recommendations",
+      processingMap: "Processing map...",
+      downloadedAs: "Map downloaded as",
+      downloadFailed: "Failed to download map. Please try again.",
+      downloadingGeoJSON: "Downloading GeoJSON...",
+      geojsonDownloaded: "GeoJSON downloaded",
+      geojsonDownloadFailed: "Failed to export GeoJSON. Please try again.",
+      errLoadMap: "Failed to load map. Check your internet connection.",
+      // Toolbar / menu
+      helpTitle: "Help Center",
+      helpLabel: "Help",
+      hideMenuTitle: "Hide menu",
+      showMenuTitle: "Show menu",
+      hidePanel: "Hide panel",
+      showPanel: "Show panel",
+      // Panels
+      restorationTitle: "Restoration Potential",
+      restorationDesc:
+        "Map shows priority areas for vegetation restoration to increase carbon stocks, focusing on regions with lower carbon stock as restoration priority.",
+      statsTitle: "Regional Statistics",
+      dataRealBadge: "REAL DATA",
+      districtsLabel: "Districts",
+      avgCarbonLabel: "Ton C/Ha (Avg)",
+      recommendTitle: "🌳 Tree Recommendations Available!",
+      recommendInstruction:
+        "Click on the map area to see tree species recommendations suitable for restoration at that location.",
+      recommendTip:
+        "💡Tip: Enable Green/Blue layer for more detailed visualization",
+      backToProvince: "Back to",
+      exporting: "Downloading...",
+      exportButtonLabel: "Download Map",
+      overlayCarbonToggle: "Show 2024 carbon stock overlay",
+      statsToggleShow: "Show Statistics",
+      statsToggleHide: "Hide Statistics",
+      statsInstruction:
+        "Click a regency/city on the map to view detailed regional statistics.",
+      provinceAnalysis: "Province Analysis",
+      analysisRestoration: "Restoration Potential Analysis",
+      analysisRegency: "Regency Analysis",
+      realData2024: "Real data 2024",
+      // Additional UI
+      dataUnavailable: "Data not available",
+      adminAreaLabel: "Administrative area",
+      pieChartTitle: "Land Cover Types",
+      land_tree: "Forest",
+      land_shrub: "Shrubland",
+      land_grass: "Grassland",
+      land_cropland: "Cropland",
+      land_built: "Built-up",
+      land_bare: "Bare/Sparse Vegetation",
+      land_water: "Water",
+      land_wetland: "Herbaceous Wetland",
+      land_mangrove: "Mangroves",
+      analysisDetail: "Detailed Analysis:",
+      totalDecline: "Total Change",
+      provinceRankingTitle: "Province Ranking",
+      provinceRankingSubtitle: "Based on Average Carbon Stock",
+      infoFooter:
+        "This data reflects aggregated conditions across Sumatera. Select a province for more details.",
+      agamVeryHigh: "Very High Restoration Need",
+      agamHigh: "High Restoration Need",
+      agamRestoration: "Restoration",
+      agamLow: "Low Restoration Need",
+      agamVeryLow: "Very Low Restoration Need",
+      agamPredictionTitle: "Tree Species Prediction",
+      agamPredictionSubtitle: "Agam Restoration Area",
+      carbonLegendTitle: "Average Carbon Stock (TonC/Ha)",
+      toncPerHa: "TonC/Ha",
+      veryLow: "Very low",
+      medium: "Medium",
+      veryHigh: "Very high",
+      provinceLabel: "Province",
+      suitability: "Suitability",
+      restorationLegendTitle: "Restoration Potential 2025",
+      greenCarbonLabel: "Green Carbon",
+      greenCarbonDesc: "Forest restoration",
+      blueCarbonLabel: "Blue Carbon",
+      blueCarbonDesc: "Coastal ecosystems",
+      activeCarbonTitle: "Active Carbon Stock",
+      activeCarbonDesc:
+        "Shows distribution of carbon stock across Sumatera provinces (10 provinces). Brown indicates carbon per hectare levels.",
+      activeRestorationTitle: "Active Restoration Areas",
+      activeRestorationDesc:
+        "This layer shows restoration potential for 2025 across Sumatera (10 provinces).",
+      // Share / Settings / Help / Stats UI
+      shareDescription:
+        "Share the current map view with others using the link below:",
+      shareTipBase:
+        "This link will open the map with the same visible settings.",
+      settingsShowLabelsTitle: "Show administrative names",
+      settingsShowLabelsDesc: "Province and regency name labels",
+      settingsShowBordersTitle: "Show boundaries",
+      settingsShowBordersDesc: "Administrative boundary lines",
+      settingsDarkModeTitle: "Basemap dark mode",
+      settingsDarkModeDesc: "Toggle dark-colored basemap",
+      settingsFooter: "These settings affect your map's visual appearance",
+      helpFaq1Q: "How can I view a province's carbon data?",
+      helpFaq1A:
+        "Click a province on the map to open a detailed panel with Green Carbon and Blue Carbon statistics.",
+      helpFaq2Q: "What's the difference between Green Carbon and Blue Carbon?",
+      helpFaq2A:
+        "Green Carbon is stored by terrestrial ecosystems such as forests. Blue Carbon is stored by coastal ecosystems like mangroves and seagrass.",
+      helpFaq3Q: "How do I change the basemap?",
+      helpFaq3A:
+        "Use the Basemap menu in the lower-left to switch between OSM and Satellite. You can also enable dark mode in Settings.",
+      helpFaq4Q: "How can I export the map?",
+      helpFaq4A:
+        "Use the Export button in the control panel and choose 'Export as PNG' to save the current map view as an image.",
+      helpFaq5Q: "What are restoration priority areas?",
+      helpFaq5A:
+        "Restoration priority areas are regions with lower carbon stock that are recommended for reforestation and conservation.",
+      helpVisit: "Visit Help Center",
+      helpCtaTitle: "Can't find what you're looking for?",
+      helpCtaDesc:
+        "Follow the guided map tour for a complete walkthrough or visit our documentation.",
+      startTourButton: "Start Map Tour",
+      helpDocLink: "View documentation",
+      // Additional small UI translations
+      analysisProvinceInstruction:
+        "Click a province to view regency-level data.",
+      provinceOverviewInfo:
+        "This shows an overview of province conditions. For per-regency details, click a regency on the map.",
+      infoLabel: "💡 Info:",
+    },
+    id: {
+      loadingTitle: "Memuat Peta...",
+      loadingSubtitle: "Mohon tunggu sebentar",
+      errorTitle: "Terjadi Kesalahan",
+      dismiss: "Tutup",
+
+      statsLabel: "Statistik",
+      startExploreTitle: "Mulai Eksplorasi:",
+      startExploreDesc:
+        "Pilih jenis data yang ingin Anda lihat di peta Pulau Sumatera",
+      satellite: "Satelit",
+      mapLabel: "Peta",
+      legendLabel: "Legenda",
+      unitTonCPerHa: "Satuan: Ton C/ha",
+      visualRealDataTitle: "Visualisasi Data Riil",
+      visualRealDataDesc: "Tampilkan overlay peta stok karbon 2024",
+      backToMap: "Kembali ke Peta Sumatera",
+      exportPngLabel: "Ekspor PNG",
+      ofTotalArea: "dari total area",
+      low: "Rendah",
+      high: "Tinggi",
+      activeLabel: "Aktif:",
+      statsPanelTitle: "Statistik & Analisis",
+      islandStatsTitle: "Statistik Pulau Sumatera",
+      islandStatsSubtitle: "10 Provinsi • Data 2024",
+      deforestationTrendTitle: "Tren Deforestasi",
+      deforestationSubtitle: "Luas Deforestasi per Tahun",
+      declineLabel: "Penurunan Total",
+      searchPlaceholder: "Cari Kabupaten...",
+      notFoundTitle: "Kabupaten tidak ditemukan",
+      tryAnother: "Coba kata kunci lain",
+      fullscreen: "Layar Penuh",
+      exit: "Keluar",
+      share: "Bagikan",
+      shareMapTitle: "Bagikan Peta",
+      settings: "Pengaturan",
+      tutorial: "Tutorial",
+      // Errors / status
+      errLoadTreeRecommendations: "Gagal memuat data rekomendasi pohon",
+      processingMap: "Memproses peta...",
+      downloadedAs: "Peta berhasil diunduh sebagai",
+      downloadFailed: "Gagal mengunduh peta. Silakan coba lagi.",
+      downloadingGeoJSON: "Mengunduh data GeoJSON...",
+      geojsonDownloaded: "Data GeoJSON berhasil diunduh",
+      geojsonDownloadFailed: "Gagal mengekspor data. Silakan coba lagi.",
+      errLoadMap: "Gagal memuat peta. Periksa koneksi internet Anda.",
+      // Toolbar / menu
+      helpTitle: "Pusat Bantuan",
+      helpLabel: "Bantuan",
+      hideMenuTitle: "Sembunyikan Menu",
+      showMenuTitle: "Tampilkan Menu",
+      hidePanel: "Sembunyikan Panel",
+      showPanel: "Tampilkan Panel",
+      // Panels
+      restorationTitle: "Potensi Restorasi",
+      restorationDesc:
+        "Peta menunjukkan prioritas wilayah pemulihan tutupan vegetasi guna meningkatkan stok karbon dengan fokus pada area yang memiliki tingkat stok karbon rendah sebagai prioritas restorasi.",
+      statsTitle: "Statistik Wilayah",
+      dataRealBadge: "DATA RIIL",
+      districtsLabel: "Kecamatan",
+      avgCarbonLabel: "Ton C/Ha (Rata-rata)",
+      recommendTitle: "🌳 Rekomendasi Pohon Tersedia!",
+      recommendInstruction:
+        "Klik di area peta untuk melihat rekomendasi jenis pohon yang cocok untuk restorasi di lokasi tersebut.",
+      recommendTip:
+        "💡 Tip: Aktifkan layer Green/Blue untuk visualisasi lebih detail",
+      backToProvince: "Kembali ke",
+      exporting: "Mengunduh...",
+      exportButtonLabel: "Unduh Peta",
+      overlayCarbonToggle: "Tampilkan overlay peta stok karbon 2024",
+      statsToggleShow: "Lihat Statistik",
+      statsToggleHide: "Sembunyikan Statistik",
+      statsInstruction:
+        "Klik kabupaten/kota di peta untuk melihat detail statistik wilayah.",
+      provinceAnalysis: "Analisis Provinsi",
+      analysisRestoration: "Analisis Potensi Restorasi",
+      analysisRegency: "Analisis Kabupaten",
+      realData2024: "Data Riil 2024",
+      // Additional UI
+      dataUnavailable: "Data tidak tersedia",
+      adminAreaLabel: "Wilayah administratif",
+      pieChartTitle: "Jenis Tutupan Lahan",
+      land_tree: "Hutan",
+      land_shrub: "Semak Belukar",
+      land_grass: "Padang Rumput",
+      land_cropland: "Lahan Pertanian",
+      land_built: "Lahan Terbangun",
+      land_bare: "Tanah Terbuka",
+      land_water: "Perairan",
+      land_wetland: "Lahan Basah",
+      land_mangrove: "Mangrove",
+      analysisDetail: "Analisis Detail:",
+      analysisProvinceInstruction:
+        "Klik provinsi untuk melihat data kabupaten.",
+      provinceOverviewInfo:
+        "Statistik ini menampilkan gambaran umum kondisi provinsi. Untuk data lebih detail per kabupaten, klik pada wilayah kabupaten di peta.",
+      infoLabel: "💡 Info:",
+      totalDecline: "Perubahan Total",
+      provinceRankingTitle: "Peringkat Provinsi",
+      provinceRankingSubtitle: "Berdasarkan Stok Karbon Rerata",
+      infoFooter:
+        "Data mencerminkan kondisi agregat seluruh Pulau Sumatera. Pilih provinsi untuk melihat detail lebih lanjut.",
+      agamVeryHigh: "Sangat Perlu Restorasi",
+      agamHigh: "Perlu Restorasi",
+      agamRestoration: "Restorasi",
+      agamLow: "Tidak Perlu Restorasi",
+      agamVeryLow: "Sangat Tidak Perlu Restorasi",
+      agamPredictionTitle: "Prediksi Spesies Pohon",
+      agamPredictionSubtitle: "Kawasan Restorasi Agam",
+      carbonLegendTitle: "Stok Karbon Rerata (TonC/Ha)",
+      toncPerHa: "TonC/Ha",
+      veryLow: "Sangat Rendah",
+      medium: "Sedang",
+      veryHigh: "Sangat Tinggi",
+      provinceLabel: "Provinsi",
+      suitability: "Kesesuaian",
+      restorationLegendTitle: "Potensi Restorasi 2025",
+      greenCarbonLabel: "Karbon Hijau",
+      greenCarbonDesc: "Restorasi Hutan",
+      blueCarbonLabel: "Karbon Biru",
+      blueCarbonDesc: "Ekosistem Pesisir",
+      activeCarbonTitle: "Stok Karbon Aktif",
+      activeCarbonDesc:
+        "Menampilkan distribusi stok karbon di provinsi-provinsi Pulau Sumatera (10 provinsi). Warna coklat menunjukkan tingkat stok karbon per hektar.",
+      activeRestorationTitle: "Area Restorasi Aktif",
+      activeRestorationDesc:
+        "Layer ini menampilkan potensi restorasi karbon untuk tahun 2025 di Pulau Sumatera (10 provinsi).",
+      // Share / Settings / Help / Stats UI
+      shareDescription:
+        "Bagikan tampilan peta saat ini dengan orang lain melalui link berikut:",
+      shareTipBase:
+        "Link ini akan membuka peta dengan pengaturan yang sama seperti yang Anda lihat.",
+      settingsShowLabelsTitle: "Tampilkan Nama Wilayah",
+      settingsShowLabelsDesc: "Label nama provinsi dan kabupaten",
+      settingsShowBordersTitle: "Tampilkan Batas Wilayah",
+      settingsShowBordersDesc: "Garis batas administratif",
+      settingsDarkModeTitle: "Mode Gelap Basemap",
+      settingsDarkModeDesc: "Tampilan peta dengan warna gelap",
+      settingsFooter:
+        "Pengaturan ini akan mempengaruhi tampilan visual peta Anda",
+      helpFaq1Q: "Bagaimana cara melihat data karbon suatu provinsi?",
+      helpFaq1A:
+        "Klik pada provinsi di peta untuk melihat detail data karbon. Panel akan menampilkan Green Carbon dan Blue Carbon.",
+      helpFaq2Q: "Apa perbedaan Green Carbon dan Blue Carbon?",
+      helpFaq2A:
+        "Green Carbon disimpan oleh ekosistem daratan seperti hutan. Blue Carbon disimpan oleh ekosistem pesisir seperti mangrove dan lamun.",
+      helpFaq3Q: "Bagaimana cara mengubah tampilan basemap?",
+      helpFaq3A:
+        "Gunakan menu Basemap di pojok kiri bawah untuk memilih OSM atau Satellite. Anda juga bisa mengaktifkan mode gelap di Pengaturan.",
+      helpFaq4Q: "Bagaimana cara mengekspor peta?",
+      helpFaq4A:
+        "Klik tombol 'Ekspor' di panel kontrol, lalu pilih 'Ekspor sebagai Gambar (PNG)' untuk menyimpan tampilan peta saat ini sebagai file gambar.",
+      helpFaq5Q: "Apa itu area prioritas restorasi?",
+      helpFaq5A:
+        "Area prioritas restorasi adalah wilayah dengan stok karbon rendah yang disarankan untuk reboisasi dan konservasi.",
+      helpVisit: "Kunjungi Pusat Bantuan",
+      helpCtaTitle: "Tidak menemukan yang Anda inginkan?",
+      helpCtaDesc:
+        "Ikuti tur peta untuk panduan lengkap atau kunjungi dokumentasi kami",
+      startTourButton: "Mulai Tur Peta",
+      helpDocLink: "Kunjungi Pusat Bantuan",
+    },
+  };
+
+  const getPreferredLanguage = (): Language => {
+    try {
+      const saved = localStorage.getItem("language") as Language | null;
+      if (saved === "en" || saved === "id") return saved;
+    } catch (e) {
+      // ignore
+    }
+    if (typeof navigator !== "undefined") {
+      const nav = navigator.language || "en";
+      return nav.toLowerCase().startsWith("id") ? "id" : "en";
+    }
+    return "en";
+  };
+
+  useEffect(() => {
+    const preferred = getPreferredLanguage();
+    setLanguage(preferred);
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "language") {
+        const newLang = (e.newValue as Language) || getPreferredLanguage();
+        if (newLang === "en" || newLang === "id") setLanguage(newLang);
+      }
+    };
+
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+  // Emit an in-page event whenever language changes so other components in the
+  // same tab can react immediately (storage events don't fire in the same
+  // document). We still keep writing to localStorage for persistence and
+  // cross-tab sync.
+  useEffect(() => {
+    try {
+      localStorage.setItem("language", language);
+    } catch (err) {
+      // ignore
+    }
+    try {
+      window.dispatchEvent(
+        new CustomEvent("scar-language-change", { detail: language })
+      );
+    } catch (err) {
+      // ignore
+    }
+  }, [language]);
   const [activeLayer, setActiveLayer] = useState<"none" | "green" | "blue">(
     "none"
   );
@@ -329,6 +721,10 @@ const MapComponent = () => {
     prediction: any;
   } | null>(null);
 
+  // NOTE: keep statistics panels visible under overlays; overlays must simply
+  // cover them. We removed the previous behavior that hid the stats panel
+  // and instead ensure overlays render above via their own z-index styles.
+
   // Regency stats data
   const [regencyStats, setRegencyStats] = useState<any>(null);
 
@@ -394,6 +790,23 @@ const MapComponent = () => {
     "Kepulauan Bangka Belitung",
   ];
 
+  // Deforestation summary (compute percent change between first and last points)
+  const defFirst = deforestationData.length ? deforestationData[0].area : 0;
+  const defLast = deforestationData.length
+    ? deforestationData[deforestationData.length - 1].area
+    : 0;
+  const defPercentChange = defFirst
+    ? ((defLast - defFirst) / defFirst) * 100
+    : 0;
+  const defArrow = defPercentChange >= 0 ? "↑" : "↓";
+  const defChangeClass =
+    defPercentChange >= 0 ? "text-red-600" : "text-green-600";
+  const defChangeLabel = `${defArrow} ${Math.abs(defPercentChange).toFixed(
+    1
+  )}% (${deforestationData[0]?.year}-${
+    deforestationData[deforestationData.length - 1]?.year
+  })`;
+
   // Check if user has seen the tutorial before - only show after map is ready
   useEffect(() => {
     if (mapReady) {
@@ -416,7 +829,7 @@ const MapComponent = () => {
     setIsLoadingTrees(true);
     fetch("/data/trees.json")
       .then((res) => {
-        if (!res.ok) throw new Error("Gagal memuat data pohon");
+        if (!res.ok) throw new Error("Failed to load tree data");
         return res.json();
       })
       .then((data) => {
@@ -425,7 +838,7 @@ const MapComponent = () => {
       })
       .catch((err) => {
         console.error("Error loading trees:", err);
-        setError("Gagal memuat data rekomendasi pohon");
+        setError(translations[language].errLoadTreeRecommendations);
         setIsLoadingTrees(false);
       });
   }, []);
@@ -615,9 +1028,7 @@ const MapComponent = () => {
 
       try {
         const treeIds = JSON.parse(heatmapFeature.properties?.trees || "[]");
-        const recommendedTrees = treeData.filter((tree) =>
-          treeIds.includes(tree.id)
-        );
+        const recommendedTrees = findMatchingTrees(treeIds);
 
         if (recommendedTrees.length > 0) {
           setPopupInfo({
@@ -626,6 +1037,7 @@ const MapComponent = () => {
             trees: recommendedTrees,
           });
         } else {
+          console.warn(`⚠️ No matching trees found for IDs:`, treeIds);
           setPopupInfo(null);
         }
       } catch (e) {
@@ -688,9 +1100,7 @@ const MapComponent = () => {
             );
 
             if (treeIds.length > 0) {
-              const recommendedTrees = treeData.filter((tree) =>
-                treeIds.includes(tree.id)
-              );
+              const recommendedTrees = findMatchingTrees(treeIds);
 
               if (recommendedTrees.length > 0) {
                 console.log(
@@ -704,7 +1114,7 @@ const MapComponent = () => {
                 return;
               } else {
                 console.log(
-                  `⚠️ Tree IDs found but trees not in database:`,
+                  `⚠️ Tree IDs found but no matching trees in database:`,
                   treeIds
                 );
               }
@@ -982,6 +1392,36 @@ const MapComponent = () => {
     return name.trim().toLowerCase().replace(/\s+/g, ""); // Remove all spaces for matching
   };
 
+  // Helper function to find matching trees with fallback matching
+  const findMatchingTrees = (treeIds: string[]): Tree[] => {
+    const matchedTrees: Tree[] = [];
+    const normalizeForMatch = (str: string) =>
+      str.toLowerCase().replace(/[_\s-]/g, "");
+
+    for (const searchId of treeIds) {
+      // Try exact match first
+      let tree = treeData.find((t) => t.id === searchId);
+
+      // If no exact match, try fuzzy matching by normalized names
+      if (!tree) {
+        const normalizedSearchId = normalizeForMatch(searchId);
+        tree = treeData.find((t) => {
+          return (
+            normalizeForMatch(t.id) === normalizedSearchId ||
+            normalizeForMatch(t.local_name || "") === normalizedSearchId ||
+            normalizeForMatch(t.scientific_name || "") === normalizedSearchId
+          );
+        });
+      }
+
+      if (tree && !matchedTrees.find((t) => t.id === tree!.id)) {
+        matchedTrees.push(tree);
+      }
+    }
+
+    return matchedTrees;
+  };
+
   // Manual mapping for regency names with different spellings between GeoJSON and stats
   const regencyNameMapping: { [key: string]: string } = {
     "Kota Padang Sidempuan": "Kota Padangsidimpuan",
@@ -1122,7 +1562,11 @@ const MapComponent = () => {
     if (!mapRef.current) return;
 
     setIsExporting(true);
-    setExportStatus({ show: true, message: "Memproses peta...", type: "info" });
+    setExportStatus({
+      show: true,
+      message: translations[language].processingMap,
+      type: "info",
+    });
 
     const map = mapRef.current.getMap();
 
@@ -1144,14 +1588,14 @@ const MapComponent = () => {
 
         setExportStatus({
           show: true,
-          message: `Peta berhasil diunduh sebagai ${fileName}`,
+          message: `${translations[language].downloadedAs} ${fileName}`,
           type: "success",
         });
       } catch (err) {
         console.error("Error exporting map:", err);
         setExportStatus({
           show: true,
-          message: "Gagal mengunduh peta. Silakan coba lagi.",
+          message: translations[language].downloadFailed,
           type: "error",
         });
       } finally {
@@ -1170,7 +1614,7 @@ const MapComponent = () => {
     setIsExporting(true);
     setExportStatus({
       show: true,
-      message: "Mengunduh data GeoJSON...",
+      message: translations[language].downloadingGeoJSON,
       type: "info",
     });
 
@@ -1179,7 +1623,7 @@ const MapComponent = () => {
         "/data/indonesia_regencies_enriched.geojson"
       );
 
-      if (!response.ok) throw new Error("Gagal memuat data");
+      if (!response.ok) throw new Error("Failed to load data");
 
       const data = await response.json();
 
@@ -1217,14 +1661,14 @@ const MapComponent = () => {
 
       setExportStatus({
         show: true,
-        message: `Data GeoJSON berhasil diunduh (${provinceFeatures.length} features)`,
+        message: `${translations[language].geojsonDownloaded} (${provinceFeatures.length} features)`,
         type: "success",
       });
     } catch (err) {
       console.error("Error exporting data:", err);
       setExportStatus({
         show: true,
-        message: "Gagal mengekspor data. Silakan coba lagi.",
+        message: translations[language].geojsonDownloadFailed,
         type: "error",
       });
     } finally {
@@ -1312,7 +1756,7 @@ const MapComponent = () => {
 
   const handleMapError = (evt: any) => {
     console.error("Map error:", evt);
-    setError("Gagal memuat peta. Periksa koneksi internet Anda.");
+    setError(translations[language].errLoadMap);
     setIsLoadingMap(false);
   };
 
@@ -1567,6 +2011,51 @@ const MapComponent = () => {
         <OnboardingTutorial onComplete={handleTutorialComplete} />
       )}
 
+      {/* Legend - Province Total Carbon (gradient red -> green) */}
+      {showProvinceOverlay.total &&
+        selectedProvince &&
+        !selectedRegency &&
+        isLegendVisible && (
+          <div
+            className="absolute bottom-6 left-44 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-300 ease-out"
+            style={{
+              zIndex: 9,
+            }}
+          >
+            <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2">
+              <svg
+                className="w-4 h-4 text-purple-600"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
+                <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
+                <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
+              </svg>
+              {translations[language].carbonLegendTitle}
+            </h4>
+            <div className="space-y-3">
+              {/* Gradient Bar */}
+              <div className="relative">
+                <div
+                  className="h-6 rounded-lg bg-linear-to-r from-red-500 via-yellow-400 to-emerald-500"
+                  style={{
+                    boxShadow: "inset 0 1px 3px rgba(0,0,0,0.1)",
+                  }}
+                ></div>
+                <div className="flex justify-between mt-2 text-xs text-gray-600">
+                  <span className="font-semibold">
+                    {translations[language].low}
+                  </span>
+                  <span className="font-semibold">
+                    {translations[language].high}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
       {/* Export Status Toast */}
       {exportStatus.show && (
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-50 max-w-md animate-fadeIn">
@@ -1641,9 +2130,11 @@ const MapComponent = () => {
               <div className="w-16 h-16 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">
-              Memuat Peta...
+              {translations[language].loadingTitle}
             </h3>
-            <p className="text-sm text-gray-600">Mohon tunggu sebentar</p>
+            <p className="text-sm text-gray-600">
+              {translations[language].loadingSubtitle}
+            </p>
           </div>
         </div>
       )}
@@ -1668,7 +2159,7 @@ const MapComponent = () => {
               </svg>
               <div className="flex-1">
                 <h4 className="font-semibold text-red-800 mb-1">
-                  Terjadi Kesalahan
+                  {translations[language].errorTitle}
                 </h4>
                 <p className="text-sm text-red-700">{error}</p>
               </div>
@@ -1718,7 +2209,7 @@ const MapComponent = () => {
                   onFocus={() =>
                     searchResults.length > 0 && setShowSearchResults(true)
                   }
-                  placeholder="Cari Kabupaten..."
+                  placeholder={translations[language].searchPlaceholder}
                   className="pl-8 pr-3 py-2 w-34 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:w-44 transition-all placeholder:text-gray-400 text-gray-700"
                 />
                 <svg
@@ -1769,10 +2260,10 @@ const MapComponent = () => {
                           />
                         </svg>
                         <p className="text-sm text-gray-500">
-                          Kabupaten tidak ditemukan
+                          {translations[language].notFoundTitle}
                         </p>
                         <p className="text-xs text-gray-400 mt-1">
-                          Coba kata kunci lain
+                          {translations[language].tryAnother}
                         </p>
                       </div>
                     )}
@@ -1783,12 +2274,40 @@ const MapComponent = () => {
               {/* Vertical Divider */}
               <div className="w-px h-8 bg-gray-300"></div>
 
+              {/* Language selector */}
+              <div className="flex items-center px-2">
+                <label htmlFor="scar-lang" className="sr-only">
+                  Language
+                </label>
+                <select
+                  id="scar-lang"
+                  value={language}
+                  onChange={(e) => {
+                    const v = e.target.value as Language;
+                    setLanguage(v);
+                    try {
+                      localStorage.setItem("language", v);
+                    } catch (err) {
+                      /* ignore */
+                    }
+                  }}
+                  className="text-sm bg-white/95 text-gray-700 border border-gray-200 rounded px-2 py-1 focus:outline-none"
+                  title="Language"
+                >
+                  <option value="id">ID</option>
+                  <option value="en">EN</option>
+                </select>
+              </div>
+
+              {/* Vertical Divider */}
+              <div className="w-px h-8 bg-gray-300"></div>
+
               {/* Fullscreen Button */}
               <button
                 data-tour="fullscreen-button"
                 onClick={toggleFullscreen}
                 className="group relative px-4 py-2.5 rounded-lg hover:bg-gray-100 transition-all duration-200"
-                title="Tampilan Penuh"
+                title={translations[language].fullscreen}
               >
                 <div className="flex items-center gap-2">
                   <svg
@@ -1813,7 +2332,9 @@ const MapComponent = () => {
                     )}
                   </svg>
                   <span className="text-sm font-medium text-gray-700">
-                    {isFullscreen ? "Keluar" : "Layar Penuh"}
+                    {isFullscreen
+                      ? translations[language].exit
+                      : translations[language].fullscreen}
                   </span>
                 </div>
               </button>
@@ -1825,7 +2346,7 @@ const MapComponent = () => {
               <button
                 onClick={handleShare}
                 className="group relative px-4 py-2.5 rounded-lg hover:bg-gray-100 transition-all duration-200"
-                title="Bagikan Peta"
+                title={translations[language].shareMapTitle}
               >
                 <div className="flex items-center gap-2">
                   <svg
@@ -1842,7 +2363,7 @@ const MapComponent = () => {
                     />
                   </svg>
                   <span className="text-sm font-medium text-gray-700">
-                    Bagikan
+                    {translations[language].share}
                   </span>
                 </div>
               </button>
@@ -1854,7 +2375,7 @@ const MapComponent = () => {
               <button
                 onClick={() => setShowSettingsModal(true)}
                 className="group relative px-4 py-2.5 rounded-lg hover:bg-gray-100 transition-all duration-200"
-                title="Pengaturan Peta"
+                title={translations[language].settings}
               >
                 <div className="flex items-center gap-2">
                   <svg
@@ -1871,7 +2392,7 @@ const MapComponent = () => {
                     />
                   </svg>
                   <span className="text-sm font-medium text-gray-700">
-                    Pengaturan
+                    {translations[language].settings}
                   </span>
                 </div>
               </button>
@@ -1883,7 +2404,7 @@ const MapComponent = () => {
               <button
                 onClick={() => setShowHelpModal(true)}
                 className="group relative px-4 py-2.5 rounded-lg hover:bg-gray-100 transition-all duration-200"
-                title="Pusat Bantuan"
+                title={translations[language].helpTitle}
               >
                 <div className="flex items-center gap-2">
                   <svg
@@ -1900,7 +2421,7 @@ const MapComponent = () => {
                     />
                   </svg>
                   <span className="text-sm font-medium text-gray-700">
-                    Bantuan
+                    {translations[language].helpLabel}
                   </span>
                 </div>
               </button>
@@ -1912,7 +2433,7 @@ const MapComponent = () => {
               <button
                 onClick={() => setIsToolbarVisible(false)}
                 className="group relative px-3 py-2.5 rounded-lg hover:bg-gray-100 transition-all duration-200"
-                title="Sembunyikan Menu"
+                title={translations[language].hideMenuTitle}
               >
                 <svg
                   className="w-5 h-5 text-gray-700"
@@ -1938,7 +2459,7 @@ const MapComponent = () => {
         <button
           onClick={() => setIsToolbarVisible(true)}
           className="absolute top-20 left-6 z-30 backdrop-blur-lg bg-white/90 w-12 h-12 flex items-center justify-center rounded-xl border border-white/20 shadow-lg hover:bg-white transition-all duration-300"
-          title="Tampilkan Menu"
+          title={translations[language].showMenuTitle}
         >
           <svg
             className="w-5 h-5 text-gray-700"
@@ -1960,7 +2481,11 @@ const MapComponent = () => {
       <button
         onClick={() => setIsPanelVisible(!isPanelVisible)}
         className="absolute top-6 left-6 z-20 backdrop-blur-lg bg-white/90 w-12 h-12 flex items-center justify-center rounded-xl border border-white/20 transition-all duration-300 group"
-        title={isPanelVisible ? "Sembunyikan Panel" : "Tampilkan Panel"}
+        title={
+          isPanelVisible
+            ? translations[language].hidePanel
+            : translations[language].showPanel
+        }
       >
         <svg
           className={`w-5 h-5 text-gray-700 transition-transform duration-300 ${
@@ -2011,7 +2536,7 @@ const MapComponent = () => {
               {selectedRegency === "Agam" ? (
                 <>
                   <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-2">
-                    Analisis Potensi Restorasi
+                    {translations[language].analysisRestoration}
                   </span>
                   <h3 className="font-bold text-2xl text-gray-800 leading-tight">
                     Kabupaten {selectedRegency}
@@ -2025,7 +2550,7 @@ const MapComponent = () => {
                   <div className="flex items-center gap-2 mb-1">
                     <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
                     <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                      Analisis Kabupaten
+                      {translations[language].analysisRegency}
                     </span>
                   </div>
                   <h3 className="font-bold text-2xl text-gray-800 leading-tight">
@@ -2055,13 +2580,10 @@ const MapComponent = () => {
                       d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
                     />
                   </svg>
-                  Potensi Restorasi
+                  {translations[language].restorationTitle}
                 </h4>
                 <p className="text-xs text-gray-600 leading-relaxed">
-                  Peta menunjukkan prioritas wilayah pemulihan tutupan vegetasi
-                  guna meningkatkan stok karbon dengan fokus pada area yang
-                  memiliki tingkat stok karbon rendah sebagai prioritas
-                  restorasi.
+                  {translations[language].restorationDesc}
                 </p>
               </div>
             )}
@@ -2076,11 +2598,11 @@ const MapComponent = () => {
                 >
                   <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
                 </svg>
-                Statistik Wilayah
+                {translations[language].statsTitle}
                 {getRegencyData(selectedProvince, selectedRegency)
                   .has_real_data && (
                   <span className="ml-auto px-2 py-0.5 bg-blue-600 text-white text-[9px] font-bold rounded">
-                    DATA RIIL
+                    {translations[language].dataRealBadge}
                   </span>
                 )}
               </h4>
@@ -2095,7 +2617,9 @@ const MapComponent = () => {
                         .districts
                     }
                   </div>
-                  <div className="text-xs text-gray-600 mt-1">Kecamatan</div>
+                  <div className="text-xs text-gray-600 mt-1">
+                    {translations[language].districtsLabel}
+                  </div>
                 </div>
                 <div className="bg-white p-3 rounded-lg">
                   <div className="flex items-center gap-2 mb-1">
@@ -2108,7 +2632,7 @@ const MapComponent = () => {
                     ).avg_carbon_stock.toFixed(1)}
                   </div>
                   <div className="text-xs text-gray-600 mt-1">
-                    Ton C/Ha (Rata-rata)
+                    {translations[language].avgCarbonLabel}
                   </div>
                 </div>
               </div>
@@ -2133,7 +2657,7 @@ const MapComponent = () => {
                     />
                   </svg>
                   <h4 className="font-semibold text-xs text-green-800">
-                    Green Carbon
+                    {translations[language].greenCarbonLabel}
                   </h4>
                 </div>
                 <div className="text-xl font-bold text-green-700">
@@ -2162,7 +2686,7 @@ const MapComponent = () => {
                     />
                   </svg>
                   <h4 className="font-semibold text-xs text-blue-800">
-                    Blue Carbon
+                    {translations[language].blueCarbonLabel}
                   </h4>
                 </div>
                 <div className="text-xl font-bold text-blue-700">
@@ -2196,19 +2720,14 @@ const MapComponent = () => {
                   </div>
                   <div className="flex-1">
                     <h4 className="font-bold text-sm text-gray-800 mb-1.5">
-                      🌳 Rekomendasi Pohon Tersedia!
+                      {translations[language].recommendTitle}
                     </h4>
                     <p className="text-xs text-gray-700 leading-relaxed mb-2">
-                      <span className="font-semibold text-green-700">
-                        Klik di area peta
-                      </span>{" "}
-                      untuk melihat rekomendasi jenis pohon yang cocok untuk
-                      restorasi di lokasi tersebut.
+                      {translations[language].recommendInstruction}
                     </p>
                     {activeLayer === "none" && (
                       <div className="text-[11px] text-gray-600 bg-white/70 px-2 py-1 rounded border border-green-300">
-                        💡 <span className="font-semibold">Tip:</span> Aktifkan
-                        layer Green/Blue untuk visualisasi lebih detail
+                        {translations[language].recommendTip}
                       </div>
                     )}
                   </div>
@@ -2238,7 +2757,7 @@ const MapComponent = () => {
                   d="M11 17l-5-5m0 0l5-5m-5 5h12"
                 />
               </svg>
-              Kembali ke {selectedProvince}
+              {translations[language].backToProvince} {selectedProvince}
             </button>
 
             {/* Export Button */}
@@ -2254,7 +2773,7 @@ const MapComponent = () => {
               {isExporting ? (
                 <>
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  Mengunduh...
+                  {translations[language].exporting}
                 </>
               ) : (
                 <>
@@ -2271,7 +2790,7 @@ const MapComponent = () => {
                       d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
-                  Ekspor PNG
+                  {translations[language].exportButtonLabel}
                 </>
               )}
             </button>
@@ -2284,7 +2803,7 @@ const MapComponent = () => {
               <div className="flex items-center gap-2 mb-1">
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                 <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  Analisis Provinsi
+                  {translations[language].provinceAnalysis}
                 </span>
               </div>
               <h3 className="font-bold text-2xl text-gray-800 leading-tight">
@@ -2387,7 +2906,7 @@ const MapComponent = () => {
                     <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
                   </svg>
                   <h4 className="font-semibold text-xs text-purple-800">
-                    Stok Karbon Rerata
+                    {translations[language].carbonLegendTitle}
                   </h4>
                 </div>
                 <div className="text-2xl font-bold text-purple-700">
@@ -2423,11 +2942,11 @@ const MapComponent = () => {
                       <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
                     </svg>
                     <h4 className="font-semibold text-sm text-indigo-800">
-                      Visualisasi Data Riil
+                      {translations[language].visualRealDataTitle}
                     </h4>
                   </div>
                   <p className="text-xs text-indigo-700 mb-3">
-                    Tampilkan overlay peta carbon stock 2024
+                    {translations[language].visualRealDataDesc}
                   </p>
                   <div className="space-y-2">
                     {/* Blue Carbon Toggle */}
@@ -2447,7 +2966,7 @@ const MapComponent = () => {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span>🌊 Blue Carbon</span>
+                        <span>🌊 {translations[language].blueCarbonLabel}</span>
                         {showProvinceOverlay.blue && <span>✓</span>}
                       </div>
                     </button>
@@ -2469,7 +2988,9 @@ const MapComponent = () => {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span>🌳 Green Carbon</span>
+                        <span>
+                          🌳 {translations[language].greenCarbonLabel}
+                        </span>
                         {showProvinceOverlay.green && <span>✓</span>}
                       </div>
                     </button>
@@ -2498,13 +3019,14 @@ const MapComponent = () => {
                   </div>
                   <div className="mt-3 pt-3 border-t border-indigo-200">
                     <p className="text-[11px] text-indigo-600 font-medium">
-                      Satuan: Ton C/ha
+                      {translations[language].unitTonCPerHa}
                     </p>
                     <p className="text-[10px] text-indigo-600 italic mt-1">
                       {provinceCarbonStats?.[selectedProvince]?.tiles?.total ||
                         0}{" "}
                       tiles • Data GIS 2024
                     </p>
+                    {/* gradient moved to the legend panel (kept out of this control) */}
                   </div>
                 </div>
               )}
@@ -2532,62 +3054,19 @@ const MapComponent = () => {
                   d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
                 />
               </svg>
-              {isStatsVisible ? "Sembunyikan Statistik" : "Lihat Statistik"}
+              {isStatsVisible
+                ? translations[language].statsToggleHide
+                : translations[language].statsToggleShow}
             </button>
 
             {/* Helpful Instructions */}
             <div className="space-y-2">
-              {/* Data Visualization Hint */}
-              {[
-                "Aceh",
-                "Kepulauan Bangka Belitung",
-                "Bengkulu",
-                "Jambi",
-                "Kepulauan Riau",
-                "Lampung",
-                "Riau",
-                "Sumatera Barat",
-                "Sumatera Selatan",
-                "Sumatera Utara",
-              ].includes(selectedProvince) && (
-                <div className="bg-linear-to-r from-green-50 to-blue-50 p-3 rounded-lg border-2 border-green-200">
-                  <div className="flex items-start gap-2">
-                    <svg
-                      className="w-5 h-5 text-green-600 shrink-0 mt-0.5"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
-                      <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
-                      <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
-                    </svg>
-                    <div>
-                      <p className="text-xs font-semibold text-gray-800">
-                        Visualisasi Data Carbon
-                      </p>
-                      <p className="text-xs text-gray-700 mt-1 leading-relaxed">
-                        Gunakan tombol{" "}
-                        <span className="font-bold text-green-700">
-                          🌳 Green
-                        </span>
-                        ,{" "}
-                        <span className="font-bold text-blue-700">🌊 Blue</span>
-                        , atau{" "}
-                        <span className="font-bold text-purple-700">
-                          📊 Total Carbon
-                        </span>{" "}
-                        di atas untuk menampilkan overlay data GIS 2024 di peta.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
+              {/* Province-level green hint removed per request */}
 
               {/* Kabupaten Click Hint */}
               <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
                 <p className="text-xs text-blue-800 leading-relaxed">
-                  💡 <span className="font-semibold">Tips:</span> Klik pada
-                  kabupaten/kota di peta untuk melihat detail statistik wilayah.
+                  {translations[language].statsInstruction}
                 </p>
               </div>
             </div>
@@ -2611,7 +3090,7 @@ const MapComponent = () => {
                   d="M11 17l-5-5m0 0l5-5m-5 5h12"
                 />
               </svg>
-              Kembali ke Peta Sumatera
+              {translations[language].backToMap}
             </button>
 
             {/* Export Button */}
@@ -2627,7 +3106,7 @@ const MapComponent = () => {
               {isExporting ? (
                 <>
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  Mengunduh...
+                  {translations[language].exporting}
                 </>
               ) : (
                 <>
@@ -2644,7 +3123,7 @@ const MapComponent = () => {
                       d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
-                  Ekspor PNG
+                  {translations[language].exportPngLabel}
                 </>
               )}
             </button>
@@ -2701,7 +3180,7 @@ const MapComponent = () => {
                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                Panduan
+                {translations[language].tutorial}
               </button>
 
               {/* Statistik Pulau Button */}
@@ -2726,7 +3205,7 @@ const MapComponent = () => {
                     d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
                   />
                 </svg>
-                Statistik
+                {translations[language].statsLabel}
               </button>
             </div>
 
@@ -2748,10 +3227,10 @@ const MapComponent = () => {
                 </svg>
                 <p className="text-sm text-gray-700 leading-relaxed">
                   <span className="font-semibold text-gray-800">
-                    Mulai Eksplorasi:
+                    {translations[language].startExploreTitle}
                   </span>
                   <br />
-                  Pilih jenis data yang ingin Anda lihat di peta Pulau Sumatera
+                  {translations[language].startExploreDesc}
                 </p>
               </div>
 
@@ -2801,7 +3280,10 @@ const MapComponent = () => {
                       />
                     </svg>
                   )}
-                  {showCarbonStock ? "Aktif:" : ""} Stok Karbon Rerata
+                  {showCarbonStock
+                    ? `${translations[language].activeLabel} `
+                    : ""}
+                  {translations[language].carbonLegendTitle}
                 </button>
 
                 {/* Province Green Carbon Button */}
@@ -2836,7 +3318,10 @@ const MapComponent = () => {
                       />
                     </svg>
                   )}
-                  {showProvinceGreenCarbon ? "Aktif:" : ""} Green Carbon
+                  {showProvinceGreenCarbon
+                    ? `${translations[language].activeLabel} `
+                    : ""}
+                  {translations[language].greenCarbonLabel}
                 </button>
 
                 {/* Province Blue Carbon Button */}
@@ -2871,7 +3356,10 @@ const MapComponent = () => {
                       />
                     </svg>
                   )}
-                  {showProvinceBlueCarbon ? "Aktif:" : ""} Blue Carbon
+                  {showProvinceBlueCarbon
+                    ? `${translations[language].activeLabel} `
+                    : ""}
+                  {translations[language].blueCarbonLabel}
                 </button>
 
                 {/* Province Analysis Hint */}
@@ -2891,8 +3379,10 @@ const MapComponent = () => {
                       />
                     </svg>
                     <p className="text-xs text-gray-600">
-                      <span className="font-semibold">Analisis Detail:</span>{" "}
-                      Klik provinsi untuk melihat data kabupaten
+                      <span className="font-semibold">
+                        {translations[language].analysisDetail}
+                      </span>{" "}
+                      {translations[language].analysisProvinceInstruction}
                     </p>
                   </div>
                 </div>
@@ -2916,9 +3406,11 @@ const MapComponent = () => {
                       d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
                     />
                   </svg>
-                  Green Carbon
+                  {translations[language].greenCarbonLabel}
                 </div>
-                <div className="text-green-600 text-xs">Restorasi Hutan</div>
+                <div className="text-green-600 text-xs">
+                  {translations[language].greenCarbonDesc}
+                </div>
               </div>
               <div className="bg-blue-50 p-2 rounded-lg border border-blue-100">
                 <div className="flex items-center gap-1.5 font-semibold text-blue-700 mb-1">
@@ -2935,9 +3427,11 @@ const MapComponent = () => {
                       d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
                     />
                   </svg>
-                  Blue Carbon
+                  {translations[language].blueCarbonLabel}
                 </div>
-                <div className="text-blue-600 text-xs">Ekosistem Pesisir</div>
+                <div className="text-blue-600 text-xs">
+                  {translations[language].blueCarbonDesc}
+                </div>
               </div>
             </div>
 
@@ -3010,7 +3504,7 @@ const MapComponent = () => {
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
             <div>
               <h3 className="font-bold text-lg text-gray-800">
-                Statistik & Analisis
+                {translations[language].statsPanelTitle}
               </h3>
               <p className="text-xs text-gray-500 mt-1">{selectedProvince}</p>
             </div>
@@ -3047,14 +3541,14 @@ const MapComponent = () => {
                   <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
                 </svg>
                 <h4 className="font-semibold text-xs text-blue-800">
-                  Kabupaten/Kota
+                  {language === "en" ? "Regency/City" : "Kabupaten/Kota"}
                 </h4>
               </div>
               <div className="text-2xl font-bold text-blue-700">
                 {getProvinceCarbonData(selectedProvince).regencies}
               </div>
               <div className="text-[10px] text-blue-600 mt-1">
-                Wilayah administratif
+                {translations[language].adminAreaLabel}
               </div>
             </div>
           </div>
@@ -3070,7 +3564,7 @@ const MapComponent = () => {
                 <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
                 <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
               </svg>
-              Jenis Tutupan Lahan
+              {translations[language].pieChartTitle}
             </h4>
 
             {/* Pie Chart SVG - Dynamic from real data */}
@@ -3079,7 +3573,7 @@ const MapComponent = () => {
               if (!landCoverData) {
                 return (
                   <div className="text-center py-8 text-gray-500 text-sm">
-                    Data tidak tersedia
+                    {translations[language].dataUnavailable}
                   </div>
                 );
               }
@@ -3088,55 +3582,55 @@ const MapComponent = () => {
               const categories = [
                 {
                   key: "Tree cover",
-                  name: "Hutan",
+                  name: translations[language].land_tree,
                   color: "#059669",
                   hoverColor: "#047857",
                 },
                 {
                   key: "Shrubland",
-                  name: "Semak Belukar",
+                  name: translations[language].land_shrub,
                   color: "#a3e635",
                   hoverColor: "#84cc16",
                 },
                 {
                   key: "Grassland",
-                  name: "Padang Rumput",
+                  name: translations[language].land_grass,
                   color: "#84cc16",
                   hoverColor: "#65a30d",
                 },
                 {
                   key: "Cropland",
-                  name: "Lahan Pertanian",
+                  name: translations[language].land_cropland,
                   color: "#eab308",
                   hoverColor: "#ca8a04",
                 },
                 {
                   key: "Built-up",
-                  name: "Lahan Terbangun",
+                  name: translations[language].land_built,
                   color: "#ef4444",
                   hoverColor: "#dc2626",
                 },
                 {
                   key: "Bare/sparse vegetation",
-                  name: "Tanah Terbuka",
+                  name: translations[language].land_bare,
                   color: "#9ca3af",
                   hoverColor: "#6b7280",
                 },
                 {
                   key: "Permanent water bodies",
-                  name: "Perairan",
+                  name: translations[language].land_water,
                   color: "#3b82f6",
                   hoverColor: "#2563eb",
                 },
                 {
                   key: "Herbaceous wetland",
-                  name: "Lahan Basah",
+                  name: translations[language].land_wetland,
                   color: "#10b981",
                   hoverColor: "#059669",
                 },
                 {
                   key: "Mangroves",
-                  name: "Mangrove",
+                  name: translations[language].land_mangrove,
                   color: "#14b8a6",
                   hoverColor: "#0d9488",
                 },
@@ -3207,7 +3701,7 @@ const MapComponent = () => {
                             const val = cat
                               ? landCoverData[cat.key]?.toFixed(2)
                               : "0";
-                            return `${val}% dari total area`;
+                            return `${val}% ${translations[language].ofTotalArea}`;
                           })()}
                         </div>
                       </div>
@@ -3263,9 +3757,10 @@ const MapComponent = () => {
           {/* Additional Info */}
           <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
             <p className="text-xs text-blue-800 leading-relaxed">
-              <span className="font-semibold">💡 Info:</span> Statistik ini
-              menampilkan gambaran umum kondisi provinsi. Untuk data lebih
-              detail per kabupaten, klik pada wilayah kabupaten di peta.
+              <span className="font-semibold">
+                {translations[language].infoLabel}
+              </span>{" "}
+              {translations[language].infoFooter}
             </p>
           </div>
         </div>
@@ -3280,10 +3775,10 @@ const MapComponent = () => {
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
             <div>
               <h3 className="font-bold text-lg text-gray-800">
-                Statistik Pulau Sumatera
+                {translations[language].islandStatsTitle}
               </h3>
               <p className="text-xs text-gray-500 mt-1">
-                10 Provinsi • Data 2024
+                {translations[language].islandStatsSubtitle}
               </p>
             </div>
             <button
@@ -3325,11 +3820,11 @@ const MapComponent = () => {
                 </svg>
               </div>
               <div>
-                <h4 className="font-bold text-sm text-gray-800">
-                  Tren Deforestasi
+                <h4 className="font-bold text-base text-gray-800">
+                  {translations[language].deforestationTrendTitle}
                 </h4>
                 <p className="text-xs text-gray-500">
-                  Luas Deforestasi per Tahun
+                  {translations[language].deforestationSubtitle}
                 </p>
               </div>
             </div>
@@ -3361,8 +3856,8 @@ const MapComponent = () => {
                     }}
                     labelStyle={{ color: "#1f2937", fontWeight: "bold" }}
                     formatter={(value: number) => [
-                      `${value.toLocaleString()} ha`,
-                      "Deforestasi",
+                      `${(value / 1000).toFixed(3)} kha`,
+                      translations[language].deforestationTrendTitle,
                     ]}
                   />
                   <Line
@@ -3377,9 +3872,11 @@ const MapComponent = () => {
               </ResponsiveContainer>
               <div className="mt-3 pt-3 border-t border-red-200">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-gray-600">Penurunan Total</span>
-                  <span className="font-bold text-green-600">
-                    ↓ 40.6% (2015-2024)
+                  <span className="text-gray-600">
+                    {translations[language].totalDecline}
+                  </span>
+                  <span className={`font-bold ${defChangeClass}`}>
+                    {defChangeLabel}
                   </span>
                 </div>
               </div>
@@ -3406,15 +3903,15 @@ const MapComponent = () => {
               </div>
               <div>
                 <h4 className="font-bold text-sm text-gray-800">
-                  Peringkat Provinsi
+                  {translations[language].provinceRankingTitle}
                 </h4>
                 <p className="text-xs text-gray-500">
-                  Berdasarkan Stok Karbon Rerata
+                  {translations[language].provinceRankingSubtitle}
                 </p>
               </div>
             </div>
             <div className="space-y-2">
-              {provinceRanking.map((province, index) => (
+              {orderedProvinceRanking.map((province, index) => (
                 <div
                   key={province.rank}
                   className={`p-3 rounded-lg border transition-all duration-200 hover:shadow-md ${
@@ -3501,9 +3998,10 @@ const MapComponent = () => {
           {/* Info Footer */}
           <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
             <p className="text-xs text-blue-800 leading-relaxed">
-              <span className="font-semibold">💡 Info:</span> Data mencerminkan
-              kondisi agregat seluruh Pulau Sumatera. Pilih provinsi untuk
-              melihat detail lebih lanjut.
+              <span className="font-semibold">
+                {translations[language].infoLabel}
+              </span>{" "}
+              {translations[language].infoFooter}
             </p>
           </div>
         </div>
@@ -3533,7 +4031,7 @@ const MapComponent = () => {
                   clipRule="evenodd"
                 />
               </svg>
-              Stok Karbon Rerata (TonC/Ha)
+              {translations[language].carbonLegendTitle}
             </h4>
             <div className="space-y-2 text-xs">
               <div className="flex items-center gap-2">
@@ -3541,35 +4039,45 @@ const MapComponent = () => {
                   className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#DC2626" }}
                 ></div>
-                <span className="text-gray-600">&lt; 36 (Sangat Rendah)</span>
+                <span className="text-gray-600">
+                  {translations[language].veryLow}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#F59E0B" }}
                 ></div>
-                <span className="text-gray-600">36 - 40 (Rendah)</span>
+                <span className="text-gray-600">
+                  {translations[language].low}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#EAB308" }}
                 ></div>
-                <span className="text-gray-600">41 - 45 (Sedang)</span>
+                <span className="text-gray-600">
+                  {translations[language].medium}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#84CC16" }}
                 ></div>
-                <span className="text-gray-600">46 - 50 (Tinggi)</span>
+                <span className="text-gray-600">
+                  {translations[language].high}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#22C55E" }}
                 ></div>
-                <span className="text-gray-600">&gt; 50 (Sangat Tinggi)</span>
+                <span className="text-gray-600">
+                  {translations[language].veryHigh}
+                </span>
               </div>
             </div>
           </div>
@@ -3595,7 +4103,7 @@ const MapComponent = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Potensi Restorasi 2025
+            {translations[language].restorationLegendTitle}
           </h4>
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2">
@@ -3604,7 +4112,7 @@ const MapComponent = () => {
                 style={{ backgroundColor: "rgba(255, 193, 7, 0.7)" }}
               ></div>
               <span className="text-gray-600">
-                7,000 - 15,000 Ton CO₂ (Rendah)
+                {translations[language].low}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -3613,7 +4121,7 @@ const MapComponent = () => {
                 style={{ backgroundColor: "rgba(255, 152, 0, 0.75)" }}
               ></div>
               <span className="text-gray-600">
-                15,000 - 25,000 Ton CO₂ (Sedang)
+                {translations[language].medium}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -3622,7 +4130,7 @@ const MapComponent = () => {
                 style={{ backgroundColor: "rgba(255, 87, 34, 0.8)" }}
               ></div>
               <span className="text-gray-600">
-                25,000 - 33,000 Ton CO₂ (Tinggi)
+                {translations[language].high}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -3631,7 +4139,7 @@ const MapComponent = () => {
                 style={{ backgroundColor: "rgba(244, 67, 54, 0.85)" }}
               ></div>
               <span className="text-gray-600">
-                &gt; 33,000 Ton CO₂ (Sangat Tinggi)
+                {translations[language].veryHigh}
               </span>
             </div>
           </div>
@@ -3658,7 +4166,8 @@ const MapComponent = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Green Carbon (TonC/Ha)
+            {translations[language].greenCarbonLabel}{" "}
+            {translations[language].provinceLabel}
           </h4>
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2">
@@ -3666,35 +4175,45 @@ const MapComponent = () => {
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#22C55E" }}
               ></div>
-              <span className="text-gray-600">&gt; 50 (Sangat Tinggi)</span>
+              <span className="text-gray-600">
+                {translations[language].veryHigh}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#84CC16" }}
               ></div>
-              <span className="text-gray-600">46 - 50 (Tinggi)</span>
+              <span className="text-gray-600">
+                {translations[language].high}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#EAB308" }}
               ></div>
-              <span className="text-gray-600">41 - 45 (Sedang)</span>
+              <span className="text-gray-600">
+                {translations[language].medium}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#F59E0B" }}
               ></div>
-              <span className="text-gray-600">36 - 40 (Rendah)</span>
+              <span className="text-gray-600">
+                {translations[language].low}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#DC2626" }}
               ></div>
-              <span className="text-gray-600">&lt; 36 (Sangat Rendah)</span>
+              <span className="text-gray-600">
+                {translations[language].veryLow}
+              </span>
             </div>
           </div>
         </div>
@@ -3720,7 +4239,8 @@ const MapComponent = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Blue Carbon (TonC/Ha)
+            {translations[language].blueCarbonLabel}{" "}
+            {translations[language].provinceLabel}
           </h4>
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2">
@@ -3728,35 +4248,45 @@ const MapComponent = () => {
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#3B82F6" }}
               ></div>
-              <span className="text-gray-600">&gt; 60 (Sangat Tinggi)</span>
+              <span className="text-gray-600">
+                {translations[language].veryHigh}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#60A5FA" }}
               ></div>
-              <span className="text-gray-600">50 - 60 (Tinggi)</span>
+              <span className="text-gray-600">
+                {translations[language].high}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#93C5FD" }}
               ></div>
-              <span className="text-gray-600">45 - 50 (Sedang)</span>
+              <span className="text-gray-600">
+                {translations[language].medium}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#BFDBFE" }}
               ></div>
-              <span className="text-gray-600">40 - 45 (Rendah)</span>
+              <span className="text-gray-600">
+                {translations[language].low}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
                 style={{ backgroundColor: "#DBEAFE" }}
               ></div>
-              <span className="text-gray-600">&lt; 40 (Sangat Rendah)</span>
+              <span className="text-gray-600">
+                {translations[language].veryLow}
+              </span>
             </div>
           </div>
         </div>
@@ -3797,8 +4327,12 @@ const MapComponent = () => {
                   }}
                 ></div>
                 <div className="flex justify-between mt-2 text-xs text-gray-600">
-                  <span className="font-semibold">Rendah</span>
-                  <span className="font-semibold">Tinggi</span>
+                  <span className="font-semibold">
+                    {translations[language].low}
+                  </span>
+                  <span className="font-semibold">
+                    {translations[language].high}
+                  </span>
                 </div>
               </div>
             </div>
@@ -3840,8 +4374,12 @@ const MapComponent = () => {
                   }}
                 ></div>
                 <div className="flex justify-between mt-2 text-xs text-gray-600">
-                  <span className="font-semibold">Rendah</span>
-                  <span className="font-semibold">Tinggi</span>
+                  <span className="font-semibold">
+                    {translations[language].low}
+                  </span>
+                  <span className="font-semibold">
+                    {translations[language].high}
+                  </span>
                 </div>
               </div>
             </div>
@@ -3895,55 +4433,57 @@ const MapComponent = () => {
       {/* Legend - Kabupaten Agam Restoration */}
       {showAgamRestoration && isLegendVisible && (
         <div
-          className="absolute bottom-6 left-44 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border-2 border-red-200 transition-all duration-300 ease-out"
+          className="absolute bottom-6 left-44 backdrop-blur-lg bg-white/90 p-4 rounded-xl shadow-lg border border-white/20 transition-all duration-300 ease-out"
           style={{
             zIndex: 9,
           }}
         >
           <div className="space-y-3">
             <div className="space-y-2 text-xs">
-              {/* 5 Restoration Classes */}
+              {/* 5 Restoration Classes (Agam) - no borders on swatches */}
               <div className="flex items-center gap-2">
                 <div
-                  className="w-6 h-6 rounded border border-gray-300"
+                  className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#DC2626" }}
                 ></div>
-                <span className="text-gray-700 font-medium">
-                  Sangat Perlu Restorasi
+                <span className="text-gray-600">
+                  {translations[language].agamVeryHigh}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
-                  className="w-6 h-6 rounded border border-gray-300"
+                  className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#F97316" }}
                 ></div>
-                <span className="text-gray-700 font-medium">
-                  Perlu Restorasi
+                <span className="text-gray-600">
+                  {translations[language].agamHigh}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
-                  className="w-6 h-6 rounded border border-gray-300"
+                  className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#FCD34D" }}
                 ></div>
-                <span className="text-gray-700 font-medium">Restorasi</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-6 h-6 rounded border border-gray-300"
-                  style={{ backgroundColor: "#86EFAC" }}
-                ></div>
-                <span className="text-gray-700 font-medium">
-                  Tidak Perlu Restorasi
+                <span className="text-gray-600">
+                  {translations[language].agamRestoration}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
-                  className="w-6 h-6 rounded border border-gray-300"
+                  className="w-8 h-4 rounded"
+                  style={{ backgroundColor: "#86EFAC" }}
+                ></div>
+                <span className="text-gray-600">
+                  {translations[language].agamLow}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-4 rounded"
                   style={{ backgroundColor: "#059669" }}
                 ></div>
-                <span className="text-gray-700 font-medium">
-                  Sangat Tidak Perlu Restorasi
+                <span className="text-gray-600">
+                  {translations[language].agamVeryLow}
                 </span>
               </div>
             </div>
@@ -4017,8 +4557,8 @@ const MapComponent = () => {
                 className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors border-b border-gray-200"
                 title={
                   basemapStyle === "streets"
-                    ? "Tampilkan Citra Satelit"
-                    : "Tampilkan Peta Jalan"
+                    ? translations[language].satellite
+                    : translations[language].mapLabel
                 }
               >
                 {basemapStyle === "streets" ? (
@@ -4036,7 +4576,7 @@ const MapComponent = () => {
                         d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                       />
                     </svg>
-                    <span>Satelit</span>
+                    <span>{translations[language].satellite}</span>
                   </>
                 ) : (
                   <>
@@ -4053,7 +4593,7 @@ const MapComponent = () => {
                         d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
                       />
                     </svg>
-                    <span>Peta</span>
+                    <span>{translations[language].mapLabel}</span>
                   </>
                 )}
               </button>
@@ -4063,7 +4603,9 @@ const MapComponent = () => {
                 onClick={() => setIsLegendVisible(!isLegendVisible)}
                 className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                 title={
-                  isLegendVisible ? "Sembunyikan Legenda" : "Tampilkan Legenda"
+                  isLegendVisible
+                    ? `${translations[language].legendLabel} - ${translations[language].dismiss}`
+                    : translations[language].legendLabel
                 }
               >
                 <svg
@@ -4081,7 +4623,7 @@ const MapComponent = () => {
                     d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
                   />
                 </svg>
-                <span>Legenda</span>
+                <span>{translations[language].legendLabel}</span>
               </button>
             </div>
           </div>
@@ -4471,39 +5013,54 @@ const MapComponent = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-base text-gray-800">
-                      Rekomendasi Vegetasi
+                      {language === "en"
+                        ? "Vegetation Recommendations"
+                        : "Rekomendasi Vegetasi"}
                     </h4>
                     <p className="text-xs text-gray-500">
-                      Disesuaikan dengan karakteristik alam
+                      {language === "en"
+                        ? "Tailored to local ecological characteristics"
+                        : "Disesuaikan dengan karakteristik alam"}
                     </p>
                   </div>
                 </div>
 
                 {/* Tree List */}
                 <div className="space-y-3 max-h-64 overflow-y-auto">
-                  {popupInfo.trees.map((tree, index) => (
-                    <div
-                      key={tree.id}
-                      className="group p-3 bg-linear-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300"
-                    >
-                      <div className="flex items-start gap-2">
-                        <div className="shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs font-bold">
-                          {index + 1}
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-semibold text-sm text-gray-800 group-hover:text-green-700 transition-colors">
-                            {tree.local_name}
-                          </p>
-                          <p className="text-xs italic text-gray-500 mt-0.5">
-                            {tree.scientific_name}
-                          </p>
-                          <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                            {tree.description}
-                          </p>
+                  {popupInfo.trees.map((tree, index) => {
+                    const displayName =
+                      language === "en" && (tree as any).local_name_en
+                        ? (tree as any).local_name_en
+                        : tree.local_name;
+                    const displayDesc =
+                      language === "en" && (tree as any).description_en
+                        ? (tree as any).description_en
+                        : tree.description;
+
+                    return (
+                      <div
+                        key={tree.id}
+                        className="group p-3 bg-linear-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300"
+                      >
+                        <div className="flex items-start gap-2">
+                          <div className="shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs font-bold">
+                            {index + 1}
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-semibold text-sm text-gray-800 group-hover:text-green-700 transition-colors">
+                              {displayName}
+                            </p>
+                            <p className="text-xs italic text-gray-500 mt-0.5">
+                              {tree.scientific_name}
+                            </p>
+                            <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                              {displayDesc}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </Popup>
@@ -4527,10 +5084,10 @@ const MapComponent = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-base text-gray-800">
-                      Prediksi Spesies Pohon
+                      {translations[language].agamPredictionTitle}
                     </h4>
                     <p className="text-xs text-gray-500">
-                      Kawasan Restorasi Agam
+                      {translations[language].agamPredictionSubtitle}
                     </p>
                   </div>
                 </div>
@@ -4549,13 +5106,19 @@ const MapComponent = () => {
                       </div>
                       <div className="flex-1">
                         <p className="font-semibold text-sm text-gray-800 group-hover:text-green-700 transition-colors">
-                          {treePredictionPopup.prediction.name}
+                          {language === "en" &&
+                          treePredictionPopup.prediction.name_en
+                            ? treePredictionPopup.prediction.name_en
+                            : treePredictionPopup.prediction.name}
                         </p>
                         <p className="text-xs italic text-gray-500 mt-0.5">
                           {treePredictionPopup.prediction.scientificName}
                         </p>
                         <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                          {treePredictionPopup.prediction.description}
+                          {language === "en" &&
+                          treePredictionPopup.prediction.description_en
+                            ? treePredictionPopup.prediction.description_en
+                            : treePredictionPopup.prediction.description}
                         </p>
                       </div>
                     </div>
@@ -4569,7 +5132,10 @@ const MapComponent = () => {
 
       {/* Share Modal */}
       {showShareModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          style={{ zIndex: 11000 }}
+        >
           <div className="backdrop-blur-lg bg-white/95 rounded-2xl shadow-2xl border border-gray-200 max-w-md w-full mx-4 overflow-hidden">
             <div className="bg-linear-to-r from-blue-500 to-blue-600 px-6 py-4">
               <div className="flex items-center justify-between">
@@ -4589,7 +5155,9 @@ const MapComponent = () => {
                       />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-white">Bagikan Peta</h3>
+                  <h3 className="text-xl font-bold text-white">
+                    {translations[language].shareMapTitle}
+                  </h3>
                 </div>
                 <button
                   onClick={() => setShowShareModal(false)}
@@ -4614,8 +5182,7 @@ const MapComponent = () => {
 
             <div className="p-6">
               <p className="text-sm text-gray-600 mb-4">
-                Bagikan tampilan peta saat ini dengan orang lain melalui link
-                berikut:
+                {translations[language].shareDescription}
               </p>
 
               <div className="flex gap-2 mb-4">
@@ -4667,12 +5234,13 @@ const MapComponent = () => {
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <p className="text-xs text-blue-800">
-                  <strong>Tip:</strong> Link ini akan membuka peta dengan
-                  pengaturan yang sama seperti yang Anda lihat saat ini
+                  <strong>Tip:</strong> {translations[language].shareTipBase}
                   {selectedProvince && ` (Provinsi: ${selectedProvince})`}
                   {activeLayer !== "none" &&
                     ` (Layer: ${
-                      activeLayer === "green" ? "Green Carbon" : "Blue Carbon"
+                      activeLayer === "green"
+                        ? translations[language].greenCarbonLabel
+                        : translations[language].blueCarbonLabel
                     })`}
                 </p>
               </div>
@@ -4683,7 +5251,10 @@ const MapComponent = () => {
 
       {/* Settings Modal */}
       {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          style={{ zIndex: 11000 }}
+        >
           <div className="backdrop-blur-lg bg-white/95 rounded-2xl shadow-2xl border border-gray-200 max-w-md w-full mx-4 overflow-hidden">
             <div className="bg-linear-to-r from-purple-500 to-purple-600 px-6 py-4">
               <div className="flex items-center justify-between">
@@ -4704,7 +5275,7 @@ const MapComponent = () => {
                     </svg>
                   </div>
                   <h3 className="text-xl font-bold text-white">
-                    Pengaturan Peta
+                    {translations[language].settings}
                   </h3>
                 </div>
                 <button
@@ -4747,10 +5318,10 @@ const MapComponent = () => {
                   </svg>
                   <div>
                     <p className="font-medium text-gray-800">
-                      Tampilkan Nama Wilayah
+                      {translations[language].settingsShowLabelsTitle}
                     </p>
                     <p className="text-xs text-gray-500">
-                      Label nama provinsi dan kabupaten
+                      {translations[language].settingsShowLabelsDesc}
                     </p>
                   </div>
                 </div>
@@ -4788,10 +5359,10 @@ const MapComponent = () => {
                   </svg>
                   <div>
                     <p className="font-medium text-gray-800">
-                      Tampilkan Batas Wilayah
+                      {translations[language].settingsShowBordersTitle}
                     </p>
                     <p className="text-xs text-gray-500">
-                      Garis batas politik provinsi
+                      {translations[language].settingsShowBordersDesc}
                     </p>
                   </div>
                 </div>
@@ -4831,10 +5402,10 @@ const MapComponent = () => {
                   </svg>
                   <div>
                     <p className="font-medium text-gray-800">
-                      Mode Gelap Basemap
+                      {translations[language].settingsDarkModeTitle}
                     </p>
                     <p className="text-xs text-gray-500">
-                      Tampilan peta dengan warna gelap
+                      {translations[language].settingsDarkModeDesc}
                     </p>
                   </div>
                 </div>
@@ -4856,7 +5427,7 @@ const MapComponent = () => {
 
               <div className="pt-4 border-t border-gray-200">
                 <p className="text-xs text-gray-500 text-center">
-                  Pengaturan ini akan mempengaruhi tampilan visual peta Anda
+                  {translations[language].settingsFooter}
                 </p>
               </div>
             </div>
@@ -4866,7 +5437,10 @@ const MapComponent = () => {
 
       {/* Help Modal */}
       {showHelpModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          style={{ zIndex: 11000 }}
+        >
           <div className="backdrop-blur-lg bg-white/95 rounded-2xl shadow-2xl border border-gray-200 max-w-2xl w-full mx-4 max-h-[80vh] overflow-hidden flex flex-col">
             <div className="bg-linear-to-r from-green-500 to-emerald-600 px-6 py-4">
               <div className="flex items-center justify-between">
@@ -4887,7 +5461,7 @@ const MapComponent = () => {
                     </svg>
                   </div>
                   <h3 className="text-xl font-bold text-white">
-                    Pusat Bantuan
+                    {translations[language].helpTitle}
                   </h3>
                 </div>
                 <button
@@ -4929,12 +5503,10 @@ const MapComponent = () => {
                         d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                       />
                     </svg>
-                    Bagaimana cara melihat data karbon suatu provinsi?
+                    {translations[language].helpFaq1Q}
                   </h4>
                   <p className="text-sm text-gray-600">
-                    Klik pada provinsi di peta untuk melihat detail data karbon.
-                    Panel akan muncul menampilkan statistik lengkap termasuk
-                    Green Carbon dan Blue Carbon.
+                    {translations[language].helpFaq1A}
                   </p>
                 </div>
 
@@ -4954,13 +5526,10 @@ const MapComponent = () => {
                         d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
                       />
                     </svg>
-                    Apa perbedaan Green Carbon dan Blue Carbon?
+                    {translations[language].helpFaq2Q}
                   </h4>
                   <p className="text-sm text-gray-600">
-                    Green Carbon adalah karbon yang disimpan oleh ekosistem
-                    daratan seperti hutan dan vegetasi. Blue Carbon adalah
-                    karbon yang disimpan oleh ekosistem pesisir seperti bakau,
-                    pandan laut, dan vegetasi pesisir.
+                    {translations[language].helpFaq2A}
                   </p>
                 </div>
 
@@ -4980,12 +5549,10 @@ const MapComponent = () => {
                         d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
                       />
                     </svg>
-                    Bagaimana cara mengubah tampilan basemap?
+                    {translations[language].helpFaq3Q}
                   </h4>
                   <p className="text-sm text-gray-600">
-                    Gunakan menu Basemap di pojok kiri bawah untuk memilih
-                    antara tampilan OSM dan Satellite. Anda juga bisa
-                    mengaktifkan mode gelap melalui menu Pengaturan.
+                    {translations[language].helpFaq3A}
                   </p>
                 </div>
 
@@ -5005,12 +5572,10 @@ const MapComponent = () => {
                         d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                       />
                     </svg>
-                    Bagaimana cara mengekspor peta?
+                    {translations[language].helpFaq4Q}
                   </h4>
                   <p className="text-sm text-gray-600">
-                    Klik tombol "Ekspor" di panel kontrol, lalu pilih "Ekspor
-                    sebagai Gambar (PNG)" untuk menyimpan tampilan peta saat ini
-                    sebagai file gambar.
+                    {translations[language].helpFaq4A}
                   </p>
                 </div>
 
@@ -5030,13 +5595,10 @@ const MapComponent = () => {
                         d="M13 10V3L4 14h7v7l9-11h-7z"
                       />
                     </svg>
-                    Apa itu area prioritas restorasi?
+                    {translations[language].helpFaq5Q}
                   </h4>
                   <p className="text-sm text-gray-600">
-                    Area prioritas restorasi adalah wilayah dengan stok karbon
-                    rendah yang membutuhkan perhatian khusus untuk program
-                    reboisasi dan konservasi. Area ini ditandai dengan warna
-                    orange pada peta.
+                    {translations[language].helpFaq5A}
                   </p>
                 </div>
 
@@ -5044,11 +5606,10 @@ const MapComponent = () => {
                 <div className="bg-linear-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg p-6 mt-6">
                   <div className="text-center">
                     <h4 className="font-bold text-gray-800 mb-2">
-                      Tidak menemukan yang Anda inginkan?
+                      {translations[language].helpCtaTitle}
                     </h4>
                     <p className="text-sm text-gray-600 mb-4">
-                      Ikuti tur peta untuk panduan lengkap atau kunjungi
-                      dokumentasi kami
+                      {translations[language].helpCtaDesc}
                     </p>
                     <div className="flex gap-3 justify-center">
                       <button
@@ -5058,7 +5619,7 @@ const MapComponent = () => {
                         }}
                         className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors"
                       >
-                        Mulai Tur Peta
+                        {translations[language].startTourButton}
                       </button>
                       <button
                         onClick={() =>
@@ -5069,7 +5630,7 @@ const MapComponent = () => {
                         }
                         className="px-4 py-2 bg-white hover:bg-gray-50 text-green-600 border border-green-600 rounded-lg font-medium transition-colors"
                       >
-                        Kunjungi Pusat Bantuan
+                        {translations[language].helpDocLink}
                       </button>
                     </div>
                   </div>
