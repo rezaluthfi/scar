@@ -2004,6 +2004,10 @@ const MapComponent = () => {
     });
   }, [mapSettings.showLabels, mapReady]);
 
+  // Whether overlay data for the currently selected province is available
+  const provinceOverlayAvailable =
+    selectedProvince && provinceOverlayData[selectedProvince] ? true : false;
+
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-linear-to-br from-slate-50 to-slate-100">
       {/* Onboarding Tutorial */}
@@ -2928,108 +2932,122 @@ const MapComponent = () => {
               "Sumatera Barat",
               "Sumatera Selatan",
               "Sumatera Utara",
-            ].includes(selectedProvince) &&
-              provinceOverlayData[selectedProvince] && (
-                <div className="bg-linear-to-br from-indigo-50 to-indigo-100 p-4 rounded-xl border border-indigo-200">
-                  <div className="flex items-center gap-2 mb-3">
-                    <svg
-                      className="w-4 h-4 text-indigo-600"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
-                      <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
-                      <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
-                    </svg>
-                    <h4 className="font-semibold text-sm text-indigo-800">
-                      {translations[language].visualRealDataTitle}
-                    </h4>
-                  </div>
-                  <p className="text-xs text-indigo-700 mb-3">
-                    {translations[language].visualRealDataDesc}
-                  </p>
-                  <div className="space-y-2">
-                    {/* Blue Carbon Toggle */}
-                    <button
-                      onClick={() =>
-                        setShowProvinceOverlay((prev) => ({
-                          ...prev,
-                          blue: !prev.blue,
-                          green: false,
-                          total: false,
-                        }))
-                      }
-                      className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
-                        showProvinceOverlay.blue
-                          ? "bg-blue-600 text-white shadow-md"
-                          : "bg-white text-blue-700 hover:bg-blue-50 border border-blue-200"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span>🌊 {translations[language].blueCarbonLabel}</span>
-                        {showProvinceOverlay.blue && <span>✓</span>}
-                      </div>
-                    </button>
-
-                    {/* Green Carbon Toggle */}
-                    <button
-                      onClick={() =>
-                        setShowProvinceOverlay((prev) => ({
-                          ...prev,
-                          green: !prev.green,
-                          blue: false,
-                          total: false,
-                        }))
-                      }
-                      className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
-                        showProvinceOverlay.green
-                          ? "bg-green-600 text-white shadow-md"
-                          : "bg-white text-green-700 hover:bg-green-50 border border-green-200"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span>
-                          🌳 {translations[language].greenCarbonLabel}
-                        </span>
-                        {showProvinceOverlay.green && <span>✓</span>}
-                      </div>
-                    </button>
-
-                    {/* Total Carbon Toggle */}
-                    <button
-                      onClick={() =>
-                        setShowProvinceOverlay((prev) => ({
-                          ...prev,
-                          total: !prev.total,
-                          blue: false,
-                          green: false,
-                        }))
-                      }
-                      className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
-                        showProvinceOverlay.total
-                          ? "bg-purple-600 text-white shadow-md"
-                          : "bg-white text-purple-700 hover:bg-purple-50 border border-purple-200"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span>📊 Total Carbon</span>
-                        {showProvinceOverlay.total && <span>✓</span>}
-                      </div>
-                    </button>
-                  </div>
-                  <div className="mt-3 pt-3 border-t border-indigo-200">
-                    <p className="text-[11px] text-indigo-600 font-medium">
-                      {translations[language].unitTonCPerHa}
-                    </p>
-                    <p className="text-[10px] text-indigo-600 italic mt-1">
-                      {provinceCarbonStats?.[selectedProvince]?.tiles?.total ||
-                        0}{" "}
-                      tiles • Data GIS 2024
-                    </p>
-                    {/* gradient moved to the legend panel (kept out of this control) */}
-                  </div>
+            ].includes(selectedProvince) && (
+              <div className="bg-linear-to-br from-indigo-50 to-indigo-100 p-4 rounded-xl border border-indigo-200">
+                <div className="flex items-center gap-2 mb-3">
+                  <svg
+                    className="w-4 h-4 text-indigo-600"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
+                    <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
+                    <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
+                  </svg>
+                  <h4 className="font-semibold text-sm text-indigo-800">
+                    {translations[language].visualRealDataTitle}
+                  </h4>
                 </div>
-              )}
+                <p className="text-xs text-indigo-700 mb-3">
+                  {translations[language].visualRealDataDesc}
+                </p>
+                <div className="space-y-2">
+                  {/* Blue Carbon Toggle */}
+                  <button
+                    onClick={() => {
+                      if (!provinceOverlayAvailable) return;
+                      setShowProvinceOverlay((prev) => ({
+                        ...prev,
+                        blue: !prev.blue,
+                        green: false,
+                        total: false,
+                      }));
+                    }}
+                    disabled={!provinceOverlayAvailable}
+                    className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
+                      showProvinceOverlay.blue
+                        ? "bg-blue-600 text-white shadow-md"
+                        : "bg-white text-blue-700 hover:bg-blue-50 border border-blue-200"
+                    } ${
+                      !provinceOverlayAvailable
+                        ? "opacity-60 cursor-not-allowed"
+                        : ""
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>🌊 {translations[language].blueCarbonLabel}</span>
+                      {showProvinceOverlay.blue && <span>✓</span>}
+                    </div>
+                  </button>
+
+                  {/* Green Carbon Toggle */}
+                  <button
+                    onClick={() => {
+                      if (!provinceOverlayAvailable) return;
+                      setShowProvinceOverlay((prev) => ({
+                        ...prev,
+                        green: !prev.green,
+                        blue: false,
+                        total: false,
+                      }));
+                    }}
+                    disabled={!provinceOverlayAvailable}
+                    className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
+                      showProvinceOverlay.green
+                        ? "bg-green-600 text-white shadow-md"
+                        : "bg-white text-green-700 hover:bg-green-50 border border-green-200"
+                    } ${
+                      !provinceOverlayAvailable
+                        ? "opacity-60 cursor-not-allowed"
+                        : ""
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>🌳 {translations[language].greenCarbonLabel}</span>
+                      {showProvinceOverlay.green && <span>✓</span>}
+                    </div>
+                  </button>
+
+                  {/* Total Carbon Toggle */}
+                  <button
+                    onClick={() => {
+                      if (!provinceOverlayAvailable) return;
+                      setShowProvinceOverlay((prev) => ({
+                        ...prev,
+                        total: !prev.total,
+                        blue: false,
+                        green: false,
+                      }));
+                    }}
+                    disabled={!provinceOverlayAvailable}
+                    className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
+                      showProvinceOverlay.total
+                        ? "bg-purple-600 text-white shadow-md"
+                        : "bg-white text-purple-700 hover:bg-purple-50 border border-purple-200"
+                    } ${
+                      !provinceOverlayAvailable
+                        ? "opacity-60 cursor-not-allowed"
+                        : ""
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>📊 Total Carbon</span>
+                      {showProvinceOverlay.total && <span>✓</span>}
+                    </div>
+                  </button>
+                </div>
+                <div className="mt-3 pt-3 border-t border-indigo-200">
+                  <p className="text-[11px] text-indigo-600 font-medium">
+                    {translations[language].unitTonCPerHa}
+                  </p>
+                  <p className="text-[10px] text-indigo-600 italic mt-1">
+                    {provinceCarbonStats?.[selectedProvince]?.tiles?.total || 0}{" "}
+                    tiles • Data GIS 2024
+                  </p>
+                  {/* gradient moved to the legend panel (kept out of this control) */}
+                </div>
+              </div>
+            )}
 
             {/* Lihat Statistik Button */}
             <button
@@ -3917,8 +3935,6 @@ const MapComponent = () => {
                   className={`p-3 rounded-lg border transition-all duration-200 hover:shadow-md ${
                     index < 3
                       ? "bg-linear-to-r from-green-50 to-emerald-50 border-green-200"
-                      : index >= 7
-                      ? "bg-linear-to-r from-red-50 to-orange-50 border-red-200"
                       : "bg-white border-gray-200"
                   }`}
                 >
@@ -3928,8 +3944,6 @@ const MapComponent = () => {
                         className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
                           index < 3
                             ? "bg-green-500 text-white"
-                            : index >= 7
-                            ? "bg-red-500 text-white"
                             : "bg-gray-200 text-gray-700"
                         }`}
                       >
@@ -3944,51 +3958,7 @@ const MapComponent = () => {
                         </p>
                       </div>
                     </div>
-                    <div className="text-right">
-                      {province.trend === "up" ? (
-                        <svg
-                          className="w-5 h-5 text-green-500"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                          />
-                        </svg>
-                      ) : province.trend === "down" ? (
-                        <svg
-                          className="w-5 h-5 text-red-500"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"
-                          />
-                        </svg>
-                      ) : (
-                        <svg
-                          className="w-5 h-5 text-gray-400"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M5 12h14"
-                          />
-                        </svg>
-                      )}
-                    </div>
+                    {/* trend indicator removed per request */}
                   </div>
                 </div>
               ))}
