@@ -32,6 +32,106 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
   provinceName,
   activeLayer,
 }) => {
+  // Language support
+  type Language = "en" | "id";
+  const translations: Record<Language, Record<string, string>> = {
+    en: {
+      loadingTitle: "Loading statistics...",
+      loadingSubtitle: "Analyzing",
+      errLoadStatistics: "Failed to load statistics",
+      reload: "Reload page",
+      noDataTitle: "No data",
+      noDataSubtitle: "Data for province {province} is not available",
+      totalRegenciesLabel: "Total Regencies",
+      avgScoreLabel: "Average Score",
+      highSuitability: "High Suitability",
+      mediumSuitability: "Medium Suitability",
+      lowSuitability: "Low Suitability",
+      exportHeaderKabupaten: "Regency",
+      exportHeaderGreen: "Green Score",
+      exportHeaderBlue: "Blue Score",
+      exportHeaderCarbon: "Carbon Stock (Ton/Ha)",
+      noDataShort: "No data",
+      pieTitle: "Suitability distribution",
+      topRegenciesTitle: "Top 10 Regencies",
+      pieTooltipRegencyWord: "regencies",
+      tooltipSuitabilityLabel: "Suitability level",
+      tipHoverBar: "Tip: Hover over bars to see full details",
+      csvLabelProvince: "Province:",
+      csvLabelLayer: "Layer:",
+      csvLabelExportDate: "Export Date:",
+      csvSummaryTitle: "Summary Statistics:",
+      csvSummaryTotalRegencies: "Total Regencies",
+      csvSummaryAvgGreen: "Average Green Score",
+      csvSummaryAvgBlue: "Average Blue Score",
+      csvSummaryHigh: "High Suitability",
+      csvSummaryMedium: "Medium Suitability",
+      csvSummaryLow: "Low Suitability",
+    },
+    id: {
+      loadingTitle: "Memuat Data Statistik...",
+      loadingSubtitle: "Menganalisis",
+      errLoadStatistics: "Gagal memuat data statistik",
+      reload: "Muat Ulang Halaman",
+      noDataTitle: "Tidak Ada Data",
+      noDataSubtitle: "Data untuk provinsi {province} belum tersedia",
+      totalRegenciesLabel: "Total Kabupaten",
+      avgScoreLabel: "Rata-rata Skor",
+      highSuitability: "Kesesuaian Tinggi",
+      mediumSuitability: "Kesesuaian Sedang",
+      lowSuitability: "Kesesuaian Rendah",
+      exportHeaderKabupaten: "Kabupaten",
+      exportHeaderGreen: "Green Score",
+      exportHeaderBlue: "Blue Score",
+      exportHeaderCarbon: "Carbon Stock (Ton/Ha)",
+      noDataShort: "Tidak Ada Data",
+      pieTitle: "Distribusi Kesesuaian Lahan",
+      topRegenciesTitle: "Top 10 Kabupaten",
+      pieTooltipRegencyWord: "kabupaten",
+      tooltipSuitabilityLabel: "Tingkat Kesesuaian",
+      tipHoverBar: "Tip: Arahkan kursor pada bar untuk melihat detail lengkap",
+      csvLabelProvince: "Provinsi:",
+      csvLabelLayer: "Layer:",
+      csvLabelExportDate: "Tanggal Ekspor:",
+      csvSummaryTitle: "Ringkasan Statistik:",
+      csvSummaryTotalRegencies: "Total Kabupaten",
+      csvSummaryAvgGreen: "Rata-rata Green Score",
+      csvSummaryAvgBlue: "Rata-rata Blue Score",
+      csvSummaryHigh: "Kesesuaian Tinggi",
+      csvSummaryMedium: "Kesesuaian Sedang",
+      csvSummaryLow: "Kesesuaian Rendah",
+    },
+  };
+
+  const getPreferredLanguage = (): Language => {
+    try {
+      const saved = localStorage.getItem("language") as Language | null;
+      if (saved === "en" || saved === "id") return saved;
+    } catch (e) {
+      // ignore
+    }
+    if (typeof navigator !== "undefined") {
+      const nav = navigator.language || "en";
+      return nav.toLowerCase().startsWith("id") ? "id" : "en";
+    }
+    return "en";
+  };
+
+  const [language, setLanguage] = useState<Language>(() =>
+    getPreferredLanguage()
+  );
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "language") {
+        const newLang = (e.newValue as Language) || getPreferredLanguage();
+        if (newLang === "en" || newLang === "id") setLanguage(newLang);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   const [regencyData, setRegencyData] = useState<RegencyData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +151,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
     // Fetch and process regencies data
     fetch("/data/indonesia_regencies_enriched.geojson")
       .then((res) => {
-        if (!res.ok) throw new Error("Gagal memuat data statistik");
+        if (!res.ok) throw new Error(translations[language].errLoadStatistics);
         return res.json();
       })
       .then((data) => {
@@ -155,24 +255,24 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
       })
       .catch((err) => {
         console.error("Error loading regency data:", err);
-        setError("Gagal memuat data statistik");
+        setError(translations[language].errLoadStatistics);
         setLoading(false);
       });
   }, [provinceName, activeLayer]);
 
   const pieData = [
     {
-      name: "Kesesuaian Tinggi",
+      name: translations[language].highSuitability,
       value: stats.highSuitability,
       color: activeLayer === "green" ? "#10b981" : "#3b82f6",
     },
     {
-      name: "Kesesuaian Sedang",
+      name: translations[language].mediumSuitability,
       value: stats.mediumSuitability,
       color: activeLayer === "green" ? "#84cc16" : "#60a5fa",
     },
     {
-      name: "Kesesuaian Rendah",
+      name: translations[language].lowSuitability,
       value: stats.lowSuitability,
       color: activeLayer === "green" ? "#fbbf24" : "#93c5fd",
     },
@@ -206,10 +306,10 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
 
   const exportToCSV = () => {
     const headers = [
-      "Kabupaten",
-      "Green Score",
-      "Blue Score",
-      "Carbon Stock (Ton/Ha)",
+      translations[language].exportHeaderKabupaten,
+      translations[language].exportHeaderGreen,
+      translations[language].exportHeaderBlue,
+      translations[language].exportHeaderCarbon,
     ];
     const rows = regencyData.map((r) => [
       r.name,
@@ -219,20 +319,26 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
     ]);
 
     const csvContent = [
-      `Province: ${provinceName}`,
-      `Layer: ${activeLayer}`,
-      `Export Date: ${new Date().toLocaleString()}`,
+      `${translations[language].csvLabelProvince} ${provinceName}`,
+      `${translations[language].csvLabelLayer} ${activeLayer}`,
+      `${
+        translations[language].csvLabelExportDate
+      } ${new Date().toLocaleString()}`,
       "",
       headers.join(","),
       ...rows.map((row) => row.join(",")),
       "",
-      "Summary Statistics:",
-      `Total Regencies,${stats.totalRegencies}`,
-      `Average Green Score,${stats.avgGreenScore.toFixed(3)}`,
-      `Average Blue Score,${stats.avgBlueScore.toFixed(3)}`,
-      `High Suitability,${stats.highSuitability}`,
-      `Medium Suitability,${stats.mediumSuitability}`,
-      `Low Suitability,${stats.lowSuitability}`,
+      translations[language].csvSummaryTitle,
+      `${translations[language].csvSummaryTotalRegencies},${stats.totalRegencies}`,
+      `${
+        translations[language].csvSummaryAvgGreen
+      },${stats.avgGreenScore.toFixed(3)}`,
+      `${translations[language].csvSummaryAvgBlue},${stats.avgBlueScore.toFixed(
+        3
+      )}`,
+      `${translations[language].csvSummaryHigh},${stats.highSuitability}`,
+      `${translations[language].csvSummaryMedium},${stats.mediumSuitability}`,
+      `${translations[language].csvSummaryLow},${stats.lowSuitability}`,
     ].join("\n");
 
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -266,10 +372,10 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
         </div>
         <div className="text-center">
           <p className="text-sm font-semibold text-gray-700">
-            Memuat Data Statistik...
+            {translations[language].loadingTitle}
           </p>
           <p className="text-xs text-gray-500 mt-1">
-            Menganalisis {provinceName}
+            {translations[language].loadingSubtitle} {provinceName}
           </p>
         </div>
       </div>
@@ -300,7 +406,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
             onClick={() => window.location.reload()}
             className="text-xs text-red-600 hover:text-red-800 underline"
           >
-            Muat Ulang Halaman
+            {translations[language].reload}
           </button>
         </div>
       </div>
@@ -326,9 +432,14 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
           </svg>
         </div>
         <div className="text-center">
-          <p className="text-sm font-semibold text-gray-700">Tidak Ada Data</p>
+          <p className="text-sm font-semibold text-gray-700">
+            {translations[language].noDataTitle}
+          </p>
           <p className="text-xs text-gray-500 mt-1">
-            Data untuk provinsi {provinceName} belum tersedia
+            {translations[language].noDataSubtitle.replace(
+              "{province}",
+              provinceName
+            )}
           </p>
         </div>
       </div>
@@ -349,7 +460,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
               <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
             </svg>
             <div className="text-xs text-blue-600 font-semibold uppercase tracking-wide">
-              Total Kabupaten
+              {translations[language].totalRegenciesLabel}
             </div>
           </div>
           <div className="text-3xl font-bold text-blue-900">
@@ -382,7 +493,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
                 activeLayer === "green" ? "text-green-600" : "text-blue-600"
               }`}
             >
-              Rata-rata Skor
+              {translations[language].avgScoreLabel}
             </div>
           </div>
           <div
@@ -412,7 +523,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
           >
             <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
           </svg>
-          Distribusi Kesesuaian Lahan
+          {translations[language].pieTitle}
         </h4>
         <ResponsiveContainer width="100%" height={220}>
           <PieChart>
@@ -447,7 +558,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
                 fontSize: "12px",
               }}
               formatter={(value: any) => [
-                `${value} kabupaten (${(
+                `${value} ${translations[language].pieTooltipRegencyWord} (${(
                   (value / stats.totalRegencies) *
                   100
                 ).toFixed(1)}%)`,
@@ -485,7 +596,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
               clipRule="evenodd"
             />
           </svg>
-          Top 10 Kabupaten Terbaik
+          {translations[language].topRegenciesTitle}
         </h4>
         <ResponsiveContainer width="100%" height={380}>
           <BarChart
@@ -551,7 +662,7 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
               }}
               formatter={(value: any) => [
                 `${(value * 100).toFixed(1)}%`,
-                "Tingkat Kesesuaian",
+                translations[language].tooltipSuitabilityLabel,
               ]}
             />
             <Bar
@@ -604,8 +715,8 @@ const StatisticsPanel: React.FC<StatisticsPanelProps> = ({
               />
             </svg>
             <p className="text-xs text-gray-500 text-center">
-              <span className="font-medium">Tip:</span> Hover pada bar untuk
-              melihat detail lengkap
+              <span className="font-medium">Tip:</span>{" "}
+              {translations[language].tipHoverBar}
             </p>
           </div>
         </div>
