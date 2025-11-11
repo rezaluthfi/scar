@@ -4,8 +4,22 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen, Calendar, Clock, Tag } from "lucide-react";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 type Language = "en" | "id";
+
+interface DatabaseArticle {
+  id: string;
+  slug: string;
+  title: string;
+  content: string;
+  author: string;
+  featured_image?: string;
+  category?: string;
+  published_date?: string;
+  read_time?: number;
+  created_at: string;
+}
 
 const content = {
   en: {
@@ -188,6 +202,8 @@ export default function ArticlePage() {
   const router = useRouter();
   const [language, setLanguage] = useState<Language>("en");
   const [article, setArticle] = useState<any>(null);
+  const [dbArticle, setDbArticle] = useState<DatabaseArticle | null>(null);
+  const [isFromDatabase, setIsFromDatabase] = useState(false);
   // Track initial load so we don't flash 'not found' before lookup completes
   const [isInitializing, setIsInitializing] = useState(true);
 
@@ -213,24 +229,86 @@ export default function ArticlePage() {
     const currentLang = getPreferredLanguage();
     setLanguage(currentLang);
 
-    // Find article by ID
-    const articleId = parseInt(params.id as string);
-    const currentContent = content[currentLang];
-    const foundArticle = currentContent.articles.items.find(
-      (item) => item.id === articleId
-    );
-    setArticle(foundArticle);
-    setIsInitializing(false); // finished initial lookup
+    // Fetch database article function (supports both UUID and slug)
+    const fetchDatabaseArticle = async (idOrSlug: string) => {
+      try {
+        // Check if it's a UUID (contains hyphens and specific format)
+        const isUUID =
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+            idOrSlug
+          );
+
+        let response;
+        if (isUUID) {
+          // Query by ID
+          response = await fetch(`/api/articles/${idOrSlug}`);
+        } else {
+          // Query by slug - fetch all articles and find by slug
+          const allArticlesResponse = await fetch("/api/articles");
+          if (allArticlesResponse.ok) {
+            const allArticles = await allArticlesResponse.json();
+            const articleBySlug = allArticles.find(
+              (a: DatabaseArticle) => a.slug === idOrSlug
+            );
+            if (articleBySlug) {
+              setDbArticle(articleBySlug);
+              setIsFromDatabase(true);
+              setIsInitializing(false);
+              return;
+            }
+          }
+          // If not found by slug, set to null
+          setDbArticle(null);
+          setIsFromDatabase(true);
+          setIsInitializing(false);
+          return;
+        }
+
+        if (response.ok) {
+          const data = await response.json();
+          setDbArticle(data);
+          setIsFromDatabase(true);
+        } else {
+          setDbArticle(null);
+          setIsFromDatabase(true);
+        }
+      } catch (error) {
+        console.error("Error fetching article:", error);
+        setDbArticle(null);
+        setIsFromDatabase(true);
+      } finally {
+        setIsInitializing(false);
+      }
+    };
+
+    // Check if ID is numeric (dummy article) or UUID (database article)
+    const articleId = params.id as string;
+    const isNumeric = /^\d+$/.test(articleId);
+
+    if (isNumeric) {
+      // Handle dummy article
+      const numericId = parseInt(articleId);
+      const currentContent = content[currentLang];
+      const foundArticle = currentContent.articles.items.find(
+        (item) => item.id === numericId
+      );
+      setArticle(foundArticle);
+      setIsFromDatabase(false);
+      setIsInitializing(false);
+    } else {
+      // Handle database article
+      fetchDatabaseArticle(articleId);
+    }
 
     // Handler to update language when storage changes (from other tabs)
     const onStorage = (e: StorageEvent) => {
-      if (e.key === "language") {
+      if (e.key === "language" && isNumeric) {
         const newLang = (e.newValue as Language) || getPreferredLanguage();
         if (newLang === "en" || newLang === "id") {
           setLanguage(newLang);
           const updatedContent = content[newLang];
           const updatedArticle = updatedContent.articles.items.find(
-            (item) => item.id === articleId
+            (item) => item.id === parseInt(articleId)
           );
           setArticle(updatedArticle);
         }
@@ -239,14 +317,16 @@ export default function ArticlePage() {
 
     // Also listen for navigation/popstate in case language was set just before a navigation
     const onPopState = () => {
-      const newLang = getPreferredLanguage();
-      if (newLang !== language) {
-        setLanguage(newLang);
-        const updatedContent = content[newLang];
-        const updatedArticle = updatedContent.articles.items.find(
-          (item) => item.id === articleId
-        );
-        setArticle(updatedArticle);
+      if (isNumeric) {
+        const newLang = getPreferredLanguage();
+        if (newLang !== language) {
+          setLanguage(newLang);
+          const updatedContent = content[newLang];
+          const updatedArticle = updatedContent.articles.items.find(
+            (item) => item.id === parseInt(articleId)
+          );
+          setArticle(updatedArticle);
+        }
       }
     };
 
@@ -261,9 +341,141 @@ export default function ArticlePage() {
 
   // While we're initializing, don't render NotFound or the full page
   if (isInitializing) {
-    return null;
+    return (
+      <div className="min-h-screen bg-slate-900">
+        <LoadingSpinner text="Loading article..." />
+      </div>
+    );
   }
 
+  // Check if article not found (both database and dummy)
+  if (!article && !dbArticle) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-white mb-4">
+            {content[language].notFound}
+          </h1>
+          <p className="text-white/60 mb-8">{content[language].notFoundDesc}</p>
+          <button
+            onClick={() => router.push("/articles")}
+            className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors"
+          >
+            {language === "en" ? "Back to Articles" : "Kembali ke Artikel"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Render database article
+  if (isFromDatabase && dbArticle) {
+    return (
+      <div className="h-screen bg-slate-900 flex flex-col overflow-hidden">
+        {/* Header - Fixed */}
+        <div className="bg-slate-800 border-b border-slate-700 shrink-0">
+          <div className="max-w-4xl mx-auto px-6 py-4">
+            <button
+              onClick={() => router.push("/articles")}
+              className="group flex items-center gap-3 text-white bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+            >
+              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+              <span className="font-medium">
+                {language === "en" ? "Back to Articles" : "Kembali ke Artikel"}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Content - Scrollable */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar">
+          <div className="max-w-4xl mx-auto px-6 py-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              {/* Article Header Image */}
+              {dbArticle.featured_image && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="mb-8"
+                >
+                  <img
+                    src={dbArticle.featured_image}
+                    alt={dbArticle.title}
+                    className="w-full max-w-4xl mx-auto rounded-lg shadow-2xl object-cover"
+                  />
+                </motion.div>
+              )}
+
+              {/* Header Section */}
+              <div className="mb-12">
+                <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                  {dbArticle.title}
+                </h1>
+
+                {/* Article Meta */}
+                <div className="flex flex-wrap items-center gap-4 text-white/60 text-sm">
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4" />
+                    <span>{dbArticle.author}</span>
+                  </div>
+                  {dbArticle.category && (
+                    <div className="flex items-center gap-2">
+                      <Tag className="w-4 h-4" />
+                      <span className="bg-emerald-600/20 text-emerald-400 px-2 py-1 rounded-full text-xs font-medium">
+                        {dbArticle.category}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    <span>
+                      {dbArticle.published_date
+                        ? new Date(dbArticle.published_date).toLocaleDateString(
+                            "en-US",
+                            {
+                              year: "numeric",
+                              month: "long",
+                              day: "numeric",
+                            }
+                          )
+                        : new Date(dbArticle.created_at).toLocaleDateString(
+                            "en-US",
+                            {
+                              year: "numeric",
+                              month: "long",
+                              day: "numeric",
+                            }
+                          )}
+                    </span>
+                  </div>
+                  {dbArticle.read_time && (
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-4 h-4" />
+                      <span>{dbArticle.read_time} min read</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Article Content */}
+              <div className="prose prose-lg prose-invert max-w-none mb-12">
+                <div className="text-white/80 leading-relaxed text-lg whitespace-pre-wrap">
+                  {dbArticle.content}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Render dummy article (existing code)
   if (!article) {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center">
