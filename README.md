@@ -10,13 +10,13 @@
 
 </div>
 
-**"AI-Powered Geospatial Analysis for Carbon Restoration Potential"**
+**"AI-Powered Geospatial Analysis Platform for Sumatra Carbon Assessment & Restoration"**
 
-SCAR is a comprehensive web platform for analyzing carbon restoration potential in Sumatra, Indonesia. Built with cutting-edge AI and geospatial technologies, it provides interactive visualization of Green Carbon (terrestrial forests) and Blue Carbon (coastal ecosystems) restoration opportunities, educational content, and data-driven insights for climate action.
+SCAR is a comprehensive web platform for analyzing carbon stocks and restoration potential in Sumatra Island, Indonesia. Built with cutting-edge AI and geospatial technologies, this platform provides interactive visualization of green carbon (terrestrial forests) and blue carbon (coastal ecosystems) data, educational content, article management system, and data-driven insights for climate action.
 
 ## ✨ Key Features
 
-### 🏠 **Landing Page with Enhanced Animations**
+### 🏠 **Landing Page with Stunning Animations**
 
 - **Floating Particles**: Dynamic animated particles in hero section
 - **Geometric Shapes**: Rotating geometric shapes with smooth animations
@@ -24,70 +24,123 @@ SCAR is a comprehensive web platform for analyzing carbon restoration potential 
 - **Responsive Design**: Optimized animations for all screen sizes
 - **Performance Optimized**: GPU-accelerated animations with Framer Motion
 
-### 📚 **Educational Content Platform**
-
-- **Articles Section**: 3 comprehensive articles on carbon conditions, deforestation, and climate change
-- **Materials Section**: Interactive educational resources and learning materials
-- **Bilingual Support**: Full English and Indonesian language support
-- **Rich Content**: Images, references, and detailed analysis
-- **SEO Optimized**: Dynamic meta tags and structured content
-
 ### 🗺️ **Advanced Interactive Map**
 
-- **GeoTIFF Processing**: Real-time processing of geospatial TIFF data
-- **Multi-layer Visualization**: Green Carbon and Blue Carbon restoration layers
-- **Province & Regency Data**: Detailed analysis at administrative levels
-- **Heatmap Visualization**: Color-coded suitability scores and restoration potential
-- **Tree Species Recommendations**: Location-specific planting suggestions
+- **Multi-layer Visualization**:
+  - **Carbon Stock Layer**: Provincial average carbon stock display (26-56 TonC/Ha)
+  - **Green Carbon Layer**: Terrestrial carbon heatmap visualization (forests)
+  - **Blue Carbon Layer**: Coastal carbon heatmap visualization (mangroves, seagrass)
+- **Province & Regency Data**: Detailed analysis for 10 provinces and 154 regencies/cities
+- **Agam Regency (Case Study)**:
+  - Restoration suitability raster overlay
+  - GeoTIFF-based tree species prediction
+  - Click-to-query for location-specific tree recommendations
+- **Province Selection**: Automatic zoom and highlight for selected provinces
+- **Regency Search**: Regency search with auto-complete
+- **Fullscreen Mode**: Full-screen mode for in-depth analysis
 
-### 🤖 **AI-Powered Features**
+### 📊 **Statistics & Analytics Panel**
 
-- **Intelligent Chatbot**: Google Gemini-powered assistant for carbon restoration queries
-- **Smart Recommendations**: AI-driven tree species selection based on environmental data
-- **Data Analysis**: Automated insights from geospatial datasets
+- **Land Cover Analysis**:
+  - Interactive pie chart with 9 land cover categories (ESA 2021)
+  - Detailed percentages per category (forest, cropland, mangrove, etc.)
+- **Province Ranking**: Province ranking based on average carbon stock
+- **Deforestation Trends**: Sumatra deforestation trend chart 2020-2024
+- **Top 10 Regencies**: Regencies with highest suitability scores
 
-### 📊 **Comprehensive Analytics Dashboard**
+### 🤖 **AI Chatbot Powered by Google Gemini**
 
-- **Statistics Panel**: Interactive charts and restoration metrics
-- **Suitability Analysis**: Score distributions and regional rankings
-- **Restoration Insights**: 2025 restoration projects by ecosystem type
-- **Export Capabilities**: PNG maps, GeoJSON data, and CSV reports
+- **Intelligent Assistant**: Chatbot powered by Google Gemini 2.5 Flash
+- **Context-Aware**: Understands platform context and carbon data
+- **Bilingual Support**: Supports Indonesian and English
+- **Real-time Responses**: Fast responses to user queries
+- **Feature Explanation**: Explains platform features and carbon data
 
-### 🎓 **Interactive Learning Experience**
+### 📚 **Content Management System (CMS)**
 
-- **Onboarding Tutorial**: 7-step guided tour for new users
-- **Smart Detection**: Auto-advancing tutorial based on user actions
-- **Spotlight System**: Highlighted UI elements with adaptive overlays
-- **Persistence**: One-time tutorial with manual access option
+- **Admin Dashboard**: Complete dashboard for article management
+- **CRUD Operations**: Create, Read, Update, Delete articles
+- **Rich Text Editor**: Content editor with markdown support
+- **Category Management**: Article organization by category
+- **Analytics Dashboard**: Article statistics (total, per category, per author)
+- **Authentication**: Login system with Supabase Authentication
+- **Protected Routes**: Middleware for admin route protection
 
-### 🎯 **Data Export & Integration**
+### 📰 **Articles & Educational Materials**
 
-- **High-Quality Exports**: PNG map images and GeoJSON data downloads
-- **Real-time Processing**: Live export status with toast notifications
-- **GIS Compatible**: Standard formats for geographic information systems
-- **API Ready**: RESTful endpoints for data integration
+- **Dynamic Articles**: Dynamic article system stored in database
+- **Rich Content**: Articles with images, categories, and estimated read time
+- **Filtering**: Filter articles by category
+- **SEO Friendly**: Dynamic meta tags for each article
+- **Responsive Layout**: Optimal display on all devices
+- **Educational Materials**: Educational content pages about carbon and restoration
 
-### 🌍 **SDGs Integration**
+### 🎓 **Interactive Onboarding Tutorial**
 
-- **SDG Icons**: Visual representation of relevant Sustainable Development Goals
-- **Climate Action**: SDG 13 (Climate Action) focus
-- **Ocean Conservation**: SDG 14 (Life Below Water) integration
-- **Biodiversity**: SDG 15 (Life on Land) ecosystem preservation
+- **8-Step Guided Tour**: Step-by-step guidance for new users
+- **Smart Auto-Advance**: Tutorial automatically advances when user performs action
+- **Bilingual Tutorial**: Available in Indonesian and English
+- **Spotlight System**: Highlight UI elements with adaptive overlay
+- **Skip & Resume**: Options to skip or repeat tutorial
+- **Persistent Settings**: Tutorial appears only once per user
+
+### 🌐 **Internationalization (i18n)**
+
+- **Dual Language**: Full support for Indonesian and English
+- **Dynamic Switching**: Change language without page reload
+- **Consistent Translation**: All UI components fully translated
+- **localStorage Persistence**: Language preference saved automatically
+
+### 🔐 **Authentication & Authorization**
+
+- **Supabase Auth**: Authentication system with Supabase
+- **Login System**: Login page with error validation
+- **Protected Routes**: Middleware for admin route protection
+- **Session Management**: Automatic session refresh
+- **Logout Confirmation**: Logout confirmation dialog with animations
+
+### 📤 **Data Export**
+
+- **PNG Export**: Export map view as high-quality PNG image
+- **Share Functionality**: Share button with copy link to clipboard
+- **Download Status**: Download status notifications with toast messages
+
+### 🎨 **Design System & UX**
+
+- **Framer Motion**: Smooth animations throughout the app
+- **Tailwind CSS v4**: Utility-first CSS with PostCSS
+- **Lucide Icons**: Consistent and modern icon library
+- **Loading States**: Skeleton screens and loading spinners
+- **Toast Notifications**: Visual feedback for user actions
+- **Responsive Design**: Mobile-first approach for all devices
+
+### 🌍 **SDGs Integration (Sustainable Development Goals)**
+
+- **SDG 13 (Climate Action)**: Carbon stock monitoring and analysis
+- **SDG 14 (Life Below Water)**: Blue carbon ecosystem conservation
+- **SDG 15 (Life on Land)**: Terrestrial ecosystem restoration
+- **Visual Representation**: SDG icons and descriptions on landing page
 
 ## 🏗️ Application Architecture
 
-This project follows modern **Next.js App Router** architecture with a component-based structure, ensuring maintainable, scalable, and performant code.
+This project uses modern **Next.js App Router** architecture with component-based structure, ensuring maintainable, scalable, and high-performance code.
 
 ```
 scar/
 ├── public/                     # Static assets and data files
-│   ├── data/                   # Geospatial data and GeoJSON files
-│   │   ├── agam_prediction.tif # GeoTIFF prediction data
+│   ├── data/                   # Geospatial data and GeoJSON
+│   │   ├── agam_boundary.geojson
+│   │   ├── agam_prediction.tif # Agam tree species prediction GeoTIFF
 │   │   ├── agam_prediction_metadata.json
+│   │   ├── agam_restoration.geojson
 │   │   ├── indonesia_provinces_enriched.geojson
 │   │   ├── indonesia_regencies_enriched.geojson
 │   │   ├── trees.json          # Tree species database
 │   │   ├── legend_classes.csv  # Map legend data
+│   │   ├── ESA_LandCover_Sumatra_Provinsi_2021.csv
+│   │   ├── original_kmz/       # Source KMZ files (TCS Blue/Green per province)
+│   │   ├── provinces/          # GeoJSON data per province
+│   │   ├── regencies/          # GeoJSON data per regency
 │   │   └── tiffs/              # Additional TIFF files
 │   │
 │   └── images/                 # Static images and icons
@@ -96,59 +149,98 @@ scar/
 │       └── sdgs/               # SDG icons (13, 14, 15)
 │
 ├── scripts/                    # Data processing utilities
-│   ├── processAgamTiffPrediction.js
-│   ├── updateAgamMetadataFromCSV.js
-│   └── enrichData.js          # GeoJSON enrichment script
+│   ├── processAgamTiffPrediction.js    # Process Agam TIFF
+│   ├── updateAgamMetadataFromCSV.js    # Update metadata from CSV
+│   ├── convertAgamKmzToGeoJSON.js      # Convert KMZ to GeoJSON
+│   ├── extractAgamBoundary.js          # Extract Agam boundary
+│   ├── processAllProvinces.js          # Process all provinces
+│   ├── updateSumateraCarbonData.js     # Update carbon data
+│   ├── updateProvinceGreenBlueCarbon.js
+│   ├── updateRegencyRealData.js
+│   └── enrichData.js                   # GeoJSON enrichment
 │
 ├── src/
-│   ├── app/                   # Next.js App Router
-│   │   ├── globals.css       # Global styles and Tailwind directives
-│   │   ├── layout.tsx        # Root layout component
-│   │   ├── page.tsx          # Landing page with animations
-│   │   ├── not-found.tsx     # Custom 404 page with particles
-│   │   ├── icon.tsx          # Dynamic favicon generation
-│   │   ├── apple-icon.tsx    # Apple touch icon generation
-│   │   ├── api/              # API routes
-│   │   │   └── chat.ts       # Chatbot API endpoint
-│   │   ├── articles/         # Articles section
-│   │   │   └── [id]/         # Dynamic article pages
-│   │   │       └── page.tsx
-│   │   ├── materials/        # Educational materials
-│   │   │   └── [id]/         # Dynamic material pages
-│   │   │       └── page.tsx
-│   │   └── map/              # Interactive map page
-│   │       └── page.tsx
+│   ├── app/                    # Next.js App Router
+│   │   ├── globals.css        # Global styles & Tailwind
+│   │   ├── layout.tsx         # Root layout with Chatbot
+│   │   ├── page.tsx           # Landing page
+│   │   ├── loading.tsx        # Global loading component
+│   │   ├── not-found.tsx      # Custom 404 page
+│   │   ├── icon.tsx           # Dynamic favicon
+│   │   ├── apple-icon.tsx     # Apple touch icon
+│   │   │
+│   │   ├── api/               # API Routes
+│   │   │   ├── chat/
+│   │   │   │   └── route.ts   # Gemini chatbot API
+│   │   │   └── articles/
+│   │   │       ├── route.ts   # CRUD articles (GET, POST)
+│   │   │       ├── [id]/route.ts  # Single article (GET, PUT, DELETE)
+│   │   │       └── stats/route.ts # Article statistics
+│   │   │
+│   │   ├── map/
+│   │   │   └── page.tsx       # Interactive map page
+│   │   │
+│   │   ├── articles/
+│   │   │   ├── page.tsx       # Articles list
+│   │   │   └── [id]/page.tsx  # Dynamic article detail
+│   │   │
+│   │   ├── materials/
+│   │   │   └── [id]/page.tsx  # Dynamic educational materials
+│   │   │
+│   │   ├── login/
+│   │   │   └── page.tsx       # Admin login page
+│   │   │
+│   │   ├── admin/
+│   │   │   └── page.tsx       # Admin dashboard (full-featured)
+│   │   │
+│   │   └── scar-admin/
+│   │       └── page.tsx       # Alternative admin dashboard
 │   │
-│   ├── components/            # React components
-│   │   ├── LandingPage.tsx    # 🏠 Main landing page with animations
-│   │   ├── MapComponent.tsx   # 🗺️ Interactive map component
-│   │   ├── StatisticsPanel.tsx # 📊 Analytics dashboard
-│   │   ├── Chatbot.tsx        # 🤖 AI-powered assistant
-│   │   ├── OnboardingTutorial.tsx # 🎓 Tutorial system
-│   │   └── MapLoader.tsx      # ⏳ Loading component
+│   ├── components/             # React Components
+│   │   ├── LandingPage.tsx    # 🏠 Landing page with animations
+│   │   ├── MapComponent.tsx   # 🗺️ Main interactive map component
+│   │   ├── MapLoader.tsx      # ⏳ Loading state for map
+│   │   ├── StatisticsPanel.tsx # 📊 Analytics & statistics panel
+│   │   ├── Chatbot.tsx        # 🤖 AI chatbot interface
+│   │   ├── ChatbotWrapper.tsx # Wrapper with conditional render
+│   │   ├── OnboardingTutorial.tsx # 🎓 Interactive tutorial system
+│   │   ├── ArticleDetail.tsx  # 📰 Article detail component
+│   │   └── LoadingSpinner.tsx # Reusable loading spinner
 │   │
-│   ├── config/                # Configuration files
-│   ├── types/                 # TypeScript type definitions
-│   └── utils/                 # Utility functions
-│       └── tiffReader.ts      # GeoTIFF processing utility
+│   ├── utils/                  # Utility functions
+│   │   ├── tiffReader.ts      # 📊 GeoTIFF reader class
+│   │   ├── supabase.ts        # Supabase client (browser)
+│   │   └── server-supabase.ts # Supabase client (server)
+│   │
+│   ├── config/                 # Configuration files
+│   └── types/                  # TypeScript type definitions
 │
+├── middleware.ts               # Next.js middleware (auth protection)
 ├── eslint.config.mjs          # ESLint configuration
 ├── next.config.ts             # Next.js configuration
-├── next-env.d.ts              # Next.js TypeScript declarations
 ├── postcss.config.mjs         # PostCSS configuration
-├── tailwind.config.ts         # Tailwind CSS configuration
+├── tailwind.config.ts         # Tailwind CSS configuration (v4)
 ├── tsconfig.json              # TypeScript configuration
-└── package.json               # Dependencies and scripts
+└── package.json               # Dependencies & scripts
 ```
 
-### 📱 Component Breakdown
+### 📱 Main Components Breakdown
 
-- **🏠 LandingPage**: Hero section with floating particles, geometric shapes, and glowing orbs animations
+- **🏠 LandingPage**: Hero section with floating particles, geometric shapes, and glowing orbs
 - **🗺️ MapComponent**: Core interactive map with GeoTIFF processing, layer switching, and data visualization
-- **📊 StatisticsPanel**: Comprehensive analytics dashboard with charts and export functionality
-- **🤖 Chatbot**: Google Gemini-powered AI assistant for carbon restoration queries
-- **🎓 OnboardingTutorial**: Intelligent tutorial system with step-by-step user guidance
-- **⏳ MapLoader**: Loading states and skeleton screens for better UX
+- **📊 StatisticsPanel**: Analytics dashboard with charts and export functionality
+- **🤖 Chatbot**: AI assistant with Google Gemini for carbon queries
+- **🎓 OnboardingTutorial**: Tutorial system with step-by-step guidance
+- **📰 ArticleDetail**: Article display with markdown rendering
+- **⏳ MapLoader**: Loading states and skeleton screens
+
+### 🔄 Data Flow
+
+1. **Static Data**: GeoJSON and TIFF files in `/public/data`
+2. **Database**: Supabase for articles and authentication
+3. **API Routes**: Next.js API routes for CRUD operations
+4. **Client State**: React hooks for state management
+5. **External API**: Google Gemini for AI chatbot
 
 ## 🛠️ Technologies & Libraries
 
@@ -157,49 +249,66 @@ scar/
 - **Framework**: Next.js 16.0 (App Router)
 - **Language**: TypeScript 5.x
 - **UI Library**: React 19.2
-- **Styling**: Tailwind CSS 4.x
+- **Styling**: Tailwind CSS 4.x (PostCSS)
 - **Animations**: Framer Motion 12.23.24
 
 ### Mapping & Geospatial
 
-- **Map Rendering**: `react-map-gl` (MapLibre GL wrapper)
+- **Map Rendering**: `react-map-gl` 8.x (MapLibre GL wrapper)
 - **Map Engine**: `maplibre-gl` 5.9.0
-- **Geospatial Utils**: `geolib` 3.x
+- **Geospatial Utils**: `geolib` 3.x (coordinate calculations)
 - **GeoTIFF Processing**: `geotiff` 2.1.4-beta.0
-- **Data Format**: GeoJSON, TIFF, CSV
+- **Data Formats**: GeoJSON, TIFF, KMZ, CSV
+
+### Database & Backend
+
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: `@supabase/ssr` 0.7.0
+- **Auth Client**: `@supabase/supabase-js` 2.81.0
+- **Middleware**: Next.js middleware for route protection
 
 ### Data Visualization
 
-- **Charts**: `recharts` 3.x
-- **Interactive Elements**: Custom chart components
-- **Data Export**: Canvas API for PNG generation
+- **Charts Library**: `recharts` 3.4.1
+- **Chart Types**: Pie Chart, Bar Chart, Line Chart
+- **Interactive Elements**: Tooltips, legends, custom styling
 
 ### AI Integration
 
-- **AI Engine**: `@google/generative-ai` (Google Gemini)
-- **Markdown Rendering**: `react-markdown` 10.x
-- **Conversational UI**: Custom chatbot interface
+- **AI Engine**: `@google/generative-ai` 0.24.1 (Google Gemini 2.5 Flash)
+- **Markdown Rendering**: `react-markdown` 10.1.0
+- **Conversational UI**: Custom chatbot interface with streaming
 
-### UI/UX Enhancements
+### UI/UX Components
 
-- **Icons**: `lucide-react` 0.5.x
-- **Internationalization**: `next-intl` 4.x
-- **Utilities**: `clsx` for conditional styling
-- **Storage**: Browser localStorage API
+- **Icons**: `lucide-react` 0.552.0
+- **Internationalization**: `next-intl` 4.4.0
+- **Notifications**: Custom toast system
+- **Loading States**: Skeleton screens and spinners
 
 ### Development Tools
 
 - **Linting**: ESLint 9.x
-- **Type Checking**: TypeScript 5.x
-- **CSS Processing**: PostCSS
-- **Build Optimization**: Next.js built-in optimization
+- **Type Checking**: TypeScript 5.x strict mode
+- **CSS Processing**: PostCSS + Tailwind v4
+- **Build**: Next.js built-in optimization
+
+### Data Processing Scripts (DevDependencies)
+
+- **KMZ Processing**: `adm-zip` 0.5.16
+- **XML Parsing**: `@xmldom/xmldom` 0.8.11
+- **GeoJSON Conversion**: `@tmcw/togeojson` 7.1.2
+- **TIFF Processing**: `geotiff` (server-side)
 
 ## 📋 Prerequisites
 
 - **Node.js**: Version 18.x or newer
 - **Package Manager**: npm, yarn, or pnpm
 - **Web Browser**: Modern browser (Chrome, Firefox, Safari, Edge)
-- **API Keys**: MapTiler API key for base map tiles
+- **API Keys**:
+  - MapTiler API key (for base map tiles)
+  - Google Gemini API key (for AI chatbot)
+  - Supabase Project credentials (for database & auth)
 
 ## 🔧 Setup & Installation
 
@@ -222,20 +331,91 @@ pnpm install
 
 ### 3. Configure Environment Variables
 
-Create a `.env.local` file in the root directory:
+Create a `.env.local` file in the root directory with the following content:
 
 ```env
+# MapTiler API Key (for base map tiles)
 NEXT_PUBLIC_MAPTILER_KEY=your_maptiler_api_key_here
+
+# Google Gemini API Key (for AI chatbot)
+GEMINI_API_KEY=your_gemini_api_key_here
+
+# Supabase Credentials (for database & authentication)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-**To get a MapTiler API key:**
+**How to get API Keys:**
+
+#### MapTiler API Key:
 
 1. Visit [MapTiler Cloud](https://cloud.maptiler.com/)
 2. Sign up for a free account
-3. Create a new API key in your dashboard
-4. Copy the key to your `.env.local` file
+3. Create a new API key in dashboard
+4. Copy the key to `.env.local`
 
-### 4. Run Development Server
+#### Google Gemini API Key:
+
+1. Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+2. Login with your Google account
+3. Click "Create API Key"
+4. Copy the key to `.env.local`
+
+#### Supabase Project:
+
+1. Visit [Supabase](https://supabase.com/)
+2. Create a new project
+3. In Project Settings > API, copy:
+   - Project URL
+   - anon/public key
+4. Paste into `.env.local`
+
+### 4. Setup Supabase Database
+
+Create the `articles` table in Supabase with the following schema:
+
+```sql
+create table articles (
+  id uuid default gen_random_uuid() primary key,
+  title text not null,
+  slug text unique not null,
+  content text not null,
+  author text default 'Admin',
+  featured_image text,
+  category text,
+  published_date date,
+  read_time integer,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  updated_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+-- Enable Row Level Security (RLS)
+alter table articles enable row level security;
+
+-- Policy for read (public access)
+create policy "Allow public read access"
+on articles for select
+to public
+using (true);
+
+-- Policy for insert/update/delete (authenticated users only)
+create policy "Allow authenticated users to insert"
+on articles for insert
+to authenticated
+with check (true);
+
+create policy "Allow authenticated users to update"
+on articles for update
+to authenticated
+using (true);
+
+create policy "Allow authenticated users to delete"
+on articles for delete
+to authenticated
+using (true);
+```
+
+### 5. Run Development Server
 
 ```bash
 npm run dev
@@ -247,7 +427,7 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
-### 5. Build for Production
+### 6. Build for Production
 
 ```bash
 npm run build
@@ -260,176 +440,157 @@ pnpm build
 pnpm start
 ```
 
-## 🎯 Application Flow
+## 🎯 User Journey & Application Flow
 
 ### User Journey:
 
-1. **🏠 Landing Page** → Experience animated hero section with floating particles
-2. **📚 Explore Content** → Browse articles and educational materials
-3. **🗺️ Interactive Map** → Navigate provinces on geospatial visualization
-4. **📊 View Analytics** → Analyze restoration potential and statistics
-5. **🤖 Ask AI** → Get insights from the intelligent chatbot
-6. **📤 Export Data** → Download maps, data, and reports
-7. **🔄 Reset & Explore** → Return to overview and continue exploration
+1. **🏠 Landing Page** → Explore hero section with particle animations
+2. **📚 Browse Content** → View articles and educational materials
+3. **🗺️ Interactive Map** → Navigate Sumatra province map
+   - Select carbon layer (Carbon Stock / Green / Blue)
+   - Click province for details
+   - View regency statistics
+4. **📊 Analyze Data** → Open statistics panel for in-depth analysis
+5. **🤖 Ask AI** → Ask about carbon and platform features
+6. **🎓 Tutorial** → Follow onboarding tutorial (first-time users)
+7. **🔐 Admin Access** → Login for article management (admin only)
 
 ### Content Sections:
 
-#### 📝 **Articles**
+#### 📰 **Articles (Dynamic)**
 
-- **Carbon Conditions**: In-depth analysis of Sumatra's carbon crisis
-- **Deforestation**: Current challenges and impacts in Sumatra
-- **Climate Change**: Regional and global implications
+- Articles stored in Supabase database
+- Can be created, edited, and deleted via admin dashboard
+- Filter by category
+- SEO-friendly with dynamic meta tags
 
 #### 📚 **Educational Materials**
 
-- Interactive learning resources
-- Carbon restoration methodologies
-- Geospatial analysis techniques
+- Educational content about carbon and restoration
+- Rich content with images and markdown
 
-#### 🗺️ **Map Features**
+#### 🗺️ **Interactive Map Features**
 
-- Province and regency-level data
-- Green/Blue carbon layer switching
-- Heatmap visualization
-- Tree species recommendations
+- **3 Carbon Layers**:
+  - Average Carbon Stock (26-56 TonC/Ha)
+  - Green Carbon (terrestrial heatmap)
+  - Blue Carbon (coastal heatmap)
+- **Province Selection**: Click province to zoom & highlight
+- **Statistics Panel**: Land cover analysis per province
+- **Agam Regency Case Study**:
+  - Restoration suitability overlay
+  - Click-to-query tree species prediction
+  - Real geospatial data
 
-### Tutorial Steps:
+### Tutorial Steps (8 Steps):
 
-1. **🌍 Welcome**: Introduction to SCAR platform
-2. **🏠 Landing Page**: Explore animated interface
-3. **📚 Content**: Navigate articles and materials
-4. **🗺️ Interactive Map**: Learn map navigation
-5. **🌱 Carbon Layers**: Understand restoration types
-6. **📊 Analytics**: Access detailed statistics
-7. **💾 Export**: Download data and maps
+1. **🌍 Welcome**: Intro to SCAR platform
+2. **🗺️ Map Navigation**: How to navigate the map
+3. **🌱 Layer Selection**: Choose carbon data type
+4. **📍 Province Selection**: Click province for details
+5. **📊 Statistics Panel**: Open analytics panel
+6. **📈 Data Analysis**: Explore charts and metrics
+7. **🔄 Reset View**: Return to Sumatra map
+8. **🛠️ Toolbar Features**: Search, language, fullscreen, settings
 
-## 📊 Data Structure
+## 📊 Data Structure & Processing
 
-### GeoTIFF Processing:
-
-```javascript
-// TIFF file structure for prediction data
-{
-  width: 1024,
-  height: 768,
-  bands: 1,              // Single band for suitability scores
-  dataType: 'float32',   // 32-bit floating point
-  projection: 'EPSG:4326' // WGS84 coordinate system
-}
-```
-
-### GeoJSON Properties:
+### GeoJSON Properties (Province):
 
 ```javascript
 {
-  "WADMPR": "Province Name",
-  "WADMKC": "Regency Name",
-  "carbon_stock": 12500,
-  "green_carbon_suitability": 85,
-  "blue_carbon_suitability": 72,
-  "recommended_species": ["species_id_1", "species_id_2"],
-  "restoration_potential": "high"
+  "type": "Feature",
+  "properties": {
+    "PROVINSI": "Aceh",
+    "carbon_stock": 56.41,      // TonC/Ha (provincial average)
+    "green_carbon": 45.2,       // Green carbon value
+    "blue_carbon": 11.21,       // Blue carbon value
+    "population": 5371532,
+    "area_km2": 57956.0
+  },
+  "geometry": { ... }
 }
 ```
 
-### Suitability Classification:
+### GeoJSON Properties (Regency):
 
-- **Very Low**: 0-20 (Yellow tones)
-- **Low**: 20-40 (Light Green)
-- **Medium**: 40-60 (Green)
-- **High**: 60-80 (Dark Green)
-- **Very High**: 80-100 (Deep Green/Blue)
-
-## 🎨 Design Features
-
-### Animation System:
-
-- **Floating Particles**: 30+ small particles with varied trajectories
-- **Geometric Shapes**: 8 rotating shapes (triangles, hexagons, diamonds, octagons)
-- **Glowing Orbs**: 5 gradient orbs with pulsing animations
-- **Hero Section Focus**: Animations contained within 100vh for performance
-
-### Color Schemes:
-
-- **Primary**: Emerald (#10b981) to Blue (#3b82f6) gradients
-- **Carbon Layers**:
-  - Green Carbon: Yellow → Green spectrum
-  - Blue Carbon: Light Blue → Deep Blue spectrum
-- **UI Accents**: Consistent emerald/blue theme throughout
-
-### Interactive Elements:
-
-- **Hover Effects**: Province highlighting and button animations
-- **Click Feedback**: Smooth transitions and scale effects
-- **Loading States**: Skeleton screens and shimmer effects
-- **Toast Notifications**: Real-time feedback for user actions
-
-### Accessibility:
-
-- **High Contrast**: Clear color combinations for readability
-- **Keyboard Navigation**: Full keyboard support
-- **Screen Reader**: Descriptive labels and ARIA attributes
-- **Responsive Design**: Mobile-first approach
-
-## 🤝 Contributing
-
-We welcome contributions from everyone!
-
-### Development Workflow:
-
-1. **Fork** this repository
-2. **Create** a feature branch (`git checkout -b feat/amazing-feature`)
-3. **Make** your changes and commit (`git commit -m 'feat: add amazing feature'`)
-4. **Push** to your branch (`git push origin feat/amazing-feature`)
-5. **Open** a Pull Request
-
-### Code Standards:
-
-- **TypeScript**: Strict type checking enabled
-- **ESLint**: Code quality and consistency
-- **Prettier**: Automatic code formatting
-- **Conventional Commits**: Standardized commit messages
-
-## 📝 Commit Messages
-
-Use **conventional commits** format for clean and standardized commit messages:
-
-```
-feat: add interactive onboarding tutorial
-fix: resolve province zoom issue for MultiPolygon geometries
-docs: update README with tutorial documentation
-refactor: improve map performance with optimized rendering
-style: format code with Tailwind CSS conventions
-perf: optimize data loading with client-side caching
+```javascript
+{
+  "type": "Feature",
+  "properties": {
+    "WADMPR": "Aceh",
+    "WADMKC": "Kabupaten Aceh Besar",
+    "green_score": 0.85,        // Green carbon suitability score (0-1)
+    "blue_score": 0.72,         // Blue carbon suitability score (0-1)
+    "carbon_stock": 48.5,       // TonC/Ha
+    "land_cover": {             // Land cover distribution
+      "tree_cover": 45.2,
+      "shrubland": 12.3,
+      "grassland": 8.5,
+      // ... 9 categories total
+    }
+  },
+  "geometry": { ... }
+}
 ```
 
-### Commit Types:
+### GeoTIFF Structure (Agam Prediction):
 
-- `feat`: New feature or enhancement
-- `fix`: Bug fix
-- `docs`: Documentation changes
-- `style`: Code style changes (formatting, etc.)
-- `refactor`: Code refactoring
-- `perf`: Performance improvements
-- `test`: Adding or updating tests
-- `chore`: Build process or auxiliary tool changes
-
-## 🧪 Testing
-
-```bash
-# Run linter
-npm run lint
-
-# Build the project (checks for TypeScript errors)
-npm run build
-
-# Type checking
-npm run type-check
+```javascript
+{
+  "filename": "agam_prediction.tif",
+  "width": 1024,               // Pixel width
+  "height": 768,               // Pixel height
+  "bands": 1,                  // Single band (class values)
+  "dataType": "uint8",         // 8-bit unsigned integer
+  "projection": "EPSG:4326",   // WGS84 coordinate system
+  "bbox": {                    // Bounding box
+    "west": 100.123,
+    "south": -0.456,
+    "east": 100.789,
+    "north": -0.012
+  },
+  "classes": {                 // Class mapping
+    "1": {
+      "name": "Mahoni",
+      "scientificName": "Swietenia macrophylla",
+      "description": "Suitable for lowland areas",
+      "color": "#2E7D32"
+    },
+    // ... other classes
+  }
+}
 ```
+
+### Land Cover Classification (9 Categories - ESA 2021):
+
+1. **Tree Cover**: Tree cover (forests)
+2. **Shrubland**: Shrubland
+3. **Grassland**: Grassland
+4. **Cropland**: Agricultural land
+5. **Built-up**: Built-up areas
+6. **Bare/Sparse Vegetation**: Open land
+7. **Snow and Ice**: Snow and ice (not present in Sumatra)
+8. **Permanent Water Bodies**: Permanent water bodies
+9. **Herbaceous Wetland**: Wetlands (including mangroves)
+
+### Carbon Stock Classification:
+
+- **Very Low**: 20-30 TonC/Ha (Red - #DC2626)
+- **Low**: 30-38 TonC/Ha (Orange - #F59E0B)
+- **Medium**: 38-45 TonC/Ha (Yellow - #EAB308)
+- **Good**: 45-50 TonC/Ha (Light Green - #84CC16)
+- **High**: 50+ TonC/Ha (Green - #22C55E)
+
+### Suitability Score Classification (Green/Blue Carbon):
+
+- **Low**: 0-0.4 (Light yellow)
+- **Medium**: 0.4-0.7 (Light green)
+- **High**: 0.7-1.0 (Dark green/Dark blue)
 
 ## 🚀 Deployment
 
-This application can be deployed to various platforms:
+This platform can be deployed to various hosting platforms:
 
 ### Vercel (Recommended)
 
@@ -441,16 +602,139 @@ npm i -g vercel
 vercel
 ```
 
-### Other Platforms
+**Environment Variables on Vercel:**
 
-- **Netlify**: Connect your GitHub repository
-- **AWS Amplify**: Deploy via AWS Console
-- **Railway**: Modern app deployment platform
-- **Docker**: Containerized deployment
+- `NEXT_PUBLIC_MAPTILER_KEY`
+- `GEMINI_API_KEY`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-**Required Environment Variables:**
+### Netlify
 
-- `NEXT_PUBLIC_MAPTILER_KEY`: MapTiler API key for base maps
+1. Connect repository to Netlify
+2. Set build command: `npm run build`
+3. Set publish directory: `.next`
+4. Add environment variables
+
+### Railway / AWS Amplify / Other Platforms
+
+Follow each platform's documentation for Next.js deployment.
+
+## 🧪 Testing & Development
+
+```bash
+# Run linter
+npm run lint
+
+# Build project (checks TypeScript errors)
+npm run build
+
+# Run development server
+npm run dev
+```
+
+## 🔒 Authentication & Admin Access
+
+### Default Admin Setup:
+
+1. Create user in Supabase Authentication dashboard
+2. Login using the created email and password
+3. Access admin dashboard at `/admin` or `/scar-admin`
+
+### Protected Routes:
+
+- `/admin` - Main admin dashboard (full-featured)
+- `/scar-admin` - Alternative admin dashboard
+- `/login` - Login page
+
+### Middleware Protection:
+
+```typescript
+// middleware.ts protects the following routes:
+- /admin/*
+- /scar-admin/*
+- POST /api/articles
+- PUT /api/articles/:id
+- DELETE /api/articles/:id
+```
+
+## 📚 Utility Scripts
+
+### Data Processing Scripts:
+
+```bash
+# Process Agam TIFF prediction
+node scripts/processAgamTiffPrediction.js
+
+# Update Agam metadata from CSV
+node scripts/updateAgamMetadataFromCSV.js
+
+# Convert KMZ to GeoJSON
+node scripts/convertAgamKmzToGeoJSON.js
+
+# Process all provinces
+node scripts/processAllProvinces.js
+
+# Update carbon data
+node scripts/updateSumateraCarbonData.js
+
+# Update regency data
+node scripts/updateRegencyRealData.js
+```
+
+### Data Sources:
+
+- **Province GeoJSON**: `public/data/indonesia_provinces_enriched.geojson`
+- **Regency GeoJSON**: `public/data/indonesia_regencies_enriched.geojson`
+- **Agam TIFF**: `public/data/agam_prediction.tif`
+- **Land Cover CSV**: `public/data/ESA_LandCover_Sumatra_Provinsi_2021.csv`
+- **Tree Database**: `public/data/trees.json`
+
+## 🤝 Contributing
+
+Contributions from everyone are welcome!
+
+### Development Workflow:
+
+1. **Fork** this repository
+2. **Create** feature branch (`git checkout -b feat/amazing-feature`)
+3. **Commit** changes (`git commit -m 'feat: add amazing feature'`)
+4. **Push** to branch (`git push origin feat/amazing-feature`)
+5. **Open** Pull Request
+
+### Code Standards:
+
+- **TypeScript**: Strict type checking enabled
+- **ESLint**: Code quality and consistency
+- **Conventional Commits**: Standard commit message format
+- **Component Structure**: Functional components with hooks
+- **File Naming**: PascalCase for components, camelCase for utils
+
+## 📝 Commit Message Convention
+
+Use **conventional commits** format for clean commit messages:
+
+```
+feat: add tree species prediction feature
+fix: fix province zoom for MultiPolygon
+docs: update README with complete documentation
+refactor: improve map rendering performance
+style: format code with Tailwind conventions
+perf: optimize data loading with caching
+test: add tests for API routes
+chore: update dependencies
+```
+
+### Commit Types:
+
+- `feat`: New feature or enhancement
+- `fix`: Bug fix
+- `docs`: Documentation changes
+- `style`: Code style changes (formatting, etc.)
+- `refactor`: Code refactoring
+- `perf`: Performance improvements
+- `test`: Adding or updating tests
+- `chore`: Build process or tool changes
 
 ## 📄 License
 
@@ -468,19 +752,53 @@ Distributed under the MIT License. See `LICENSE` file for more information.
 
 - **Google AI** for Gemini API and AI capabilities
 - **MapTiler** for providing high-quality base map tiles
-- **MapLibre GL** for the excellent open-source mapping library
-- **Next.js Team** for the amazing React framework
-- **Tailwind CSS** for the utility-first CSS framework
-- **Framer Motion** for smooth animations and interactions
+- **MapLibre GL** for open-source mapping library
+- **Next.js Team** for amazing React framework
+- **Tailwind CSS** for utility-first CSS framework
+- **Framer Motion** for smooth animations
+- **Supabase** for database and authentication platform
+- **Recharts** for data visualization library
 - **Indonesian Government** for open geospatial data
-- **ASEAN Geospatial Challenge 2026** for the inspiration
+- **ESA (European Space Agency)** for land cover data 2021
+- **ASEAN Geospatial Challenge 2026** for project inspiration
+
+## 🌟 Features Summary
+
+| Feature                   | Status      | Technology         |
+| ------------------------- | ----------- | ------------------ |
+| Interactive Map           | ✅ Complete | MapLibre GL        |
+| Multi-layer Visualization | ✅ Complete | GeoJSON + Heatmap  |
+| GeoTIFF Processing        | ✅ Complete | geotiff.js         |
+| AI Chatbot                | ✅ Complete | Google Gemini      |
+| Admin Dashboard           | ✅ Complete | Next.js + Supabase |
+| Authentication            | ✅ Complete | Supabase Auth      |
+| Statistics Panel          | ✅ Complete | Recharts           |
+| Onboarding Tutorial       | ✅ Complete | Framer Motion      |
+| PNG Export                | ✅ Complete | Canvas API         |
+| Internationalization      | ✅ Complete | next-intl          |
+| Responsive Design         | ✅ Complete | Tailwind CSS       |
+
+## 📈 Project Stats
+
+- **Total Lines of Code**: ~15,000+
+- **Components**: 10+ React components
+- **API Routes**: 5 API endpoints
+- **Data Files**: 200+ GeoJSON files
+- **Provinces Covered**: 10 Sumatra provinces
+- **Regencies Covered**: 154 regencies/cities
+- **Languages**: Indonesian & English
+- **Dependencies**: 20+ production packages
 
 ---
 
-**SCAR — Sumatra Carbon Assessment & Restoration** - "AI-Powered Geospatial Analysis for Carbon Restoration Potential" 🌍🌱💚
+<div align="center">
 
-## Deploy on Vercel
+**SCAR — Sumatra Carbon Assessment & Restoration**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+_"AI-Powered Geospatial Analysis Platform for Carbon Assessment & Restoration"_ 🌍🌱💚
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made with ❤️ by Gamascar Team
+
+[Website](https://scar.vercel.app) • [Documentation](https://github.com/rezaluthfi/scar) • [Report Bug](https://github.com/rezaluthfi/scar/issues) • [Request Feature](https://github.com/rezaluthfi/scar/issues)
+
+</div>
