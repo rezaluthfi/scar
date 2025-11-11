@@ -192,9 +192,6 @@ scar/
 │   │   │
 │   │   ├── admin/
 │   │   │   └── page.tsx       # Admin dashboard (full-featured)
-│   │   │
-│   │   └── scar-admin/
-│   │       └── page.tsx       # Alternative admin dashboard
 │   │
 │   ├── components/             # React Components
 │   │   ├── LandingPage.tsx    # 🏠 Landing page with animations
@@ -639,12 +636,11 @@ npm run dev
 
 1. Create user in Supabase Authentication dashboard
 2. Login using the created email and password
-3. Access admin dashboard at `/admin` or `/scar-admin`
+3. Access admin dashboard at `/admin`
 
 ### Protected Routes:
 
 - `/admin` - Main admin dashboard (full-featured)
-- `/scar-admin` - Alternative admin dashboard
 - `/login` - Login page
 
 ### Middleware Protection:
@@ -652,7 +648,6 @@ npm run dev
 ```typescript
 // middleware.ts protects the following routes:
 - /admin/*
-- /scar-admin/*
 - POST /api/articles
 - PUT /api/articles/:id
 - DELETE /api/articles/:id
