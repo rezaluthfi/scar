@@ -742,10 +742,10 @@ Distributed under the MIT License. See `LICENSE` file for more information.
 
 ## 📞 Contact
 
-- **Developer**: Reza Luthfi Akbar
+- **Developer**: Reza Luthfi Akbar and Gamascar Team
 - **Email**: hello.rezaluthfi@gmail.com
 - **GitHub**: [@rezaluthfi](https://github.com/rezaluthfi)
-- **LinkedIn**: [Reza Luthfi Akbar](https://linkedin.com/in/reza-luthfi-akbar)
+- **LinkedIn**: [Reza Luthfi Akbar](https://linkedin.com/in/rezaluthfi)
 - **Issues**: [GitHub Issues](https://github.com/rezaluthfi/scar/issues)
 
 ## 🙏 Acknowledgments
