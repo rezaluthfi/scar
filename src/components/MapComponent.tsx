@@ -1,4 +1,4 @@
-// components/MapComponent.tsx
+﻿// components/MapComponent.tsx
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -335,11 +335,9 @@ const MapComponent = () => {
       dataRealBadge: "REAL DATA",
       districtsLabel: "Districts",
       avgCarbonLabel: "Ton C/Ha (Avg)",
-      recommendTitle: "🌳 Tree Recommendations Available!",
+      recommendTitle: "🌳 Tree Recommendations",
       recommendInstruction:
-        "Click on the map area to see tree species recommendations suitable for restoration at that location.",
-      recommendTip:
-        "💡Tip: Enable Green/Blue layer for more detailed visualization",
+        "Tree species predictions are only available for Kabupaten Agam. Please select Agam to access detailed tree recommendations based on real geospatial data.",
       backToProvince: "Back to",
       exporting: "Downloading...",
       exportButtonLabel: "Download Map",
@@ -388,8 +386,10 @@ const MapComponent = () => {
       restorationLegendTitle: "Restoration Potential 2025",
       greenCarbonLabel: "Green Carbon",
       greenCarbonDesc: "Forest restoration",
+      greenCarbonProvinceLabel: "Green Carbon Province",
       blueCarbonLabel: "Blue Carbon",
       blueCarbonDesc: "Coastal ecosystems",
+      blueCarbonProvinceLabel: "Blue Carbon Province",
       activeCarbonTitle: "Active Carbon Stock",
       activeCarbonDesc:
         "Shows distribution of carbon stock across Sumatera provinces (10 provinces). Brown indicates carbon per hectare levels.",
@@ -497,11 +497,9 @@ const MapComponent = () => {
       dataRealBadge: "DATA RIIL",
       districtsLabel: "Kecamatan",
       avgCarbonLabel: "Ton C/Ha (Rata-rata)",
-      recommendTitle: "🌳 Rekomendasi Pohon Tersedia!",
+      recommendTitle: "🌳 Rekomendasi Pohon",
       recommendInstruction:
-        "Klik di area peta untuk melihat rekomendasi jenis pohon yang cocok untuk restorasi di lokasi tersebut.",
-      recommendTip:
-        "💡 Tip: Aktifkan layer Green/Blue untuk visualisasi lebih detail",
+        "Prediksi spesies pohon hanya tersedia untuk Kabupaten Agam. Silakan pilih Agam untuk mengakses rekomendasi pohon detail berdasarkan data geospasial riil.",
       backToProvince: "Kembali ke",
       exporting: "Mengunduh...",
       exportButtonLabel: "Unduh Peta",
@@ -555,8 +553,10 @@ const MapComponent = () => {
       restorationLegendTitle: "Potensi Restorasi 2025",
       greenCarbonLabel: "Karbon Hijau",
       greenCarbonDesc: "Restorasi Hutan",
+      greenCarbonProvinceLabel: "Karbon Hijau Provinsi",
       blueCarbonLabel: "Karbon Biru",
       blueCarbonDesc: "Ekosistem Pesisir",
+      blueCarbonProvinceLabel: "Karbon Biru Provinsi",
       activeCarbonTitle: "Stok Karbon Aktif",
       activeCarbonDesc:
         "Menampilkan distribusi stok karbon di provinsi-provinsi Pulau Sumatera (10 provinsi). Warna coklat menunjukkan tingkat stok karbon per hektar.",
@@ -1003,11 +1003,28 @@ const MapComponent = () => {
 
         if (prediction) {
           console.log("🌳 Tree prediction at clicked location:", prediction);
+
+          // Handle unknown class translation
+          let processedPrediction = prediction;
+          if (prediction.name.startsWith("Unknown Class")) {
+            processedPrediction = {
+              ...prediction,
+              name:
+                language === "id"
+                  ? `Kelas Tidak Dikenal ${prediction.value}`
+                  : `Unknown Class ${prediction.value}`,
+              description:
+                language === "id"
+                  ? `Nilai prediksi: ${prediction.value}`
+                  : `Prediction value: ${prediction.value}`,
+            };
+          }
+
           setTreePredictionPopup({
             show: true,
             longitude: lng,
             latitude: lat,
-            prediction: prediction,
+            prediction: processedPrediction,
           });
           return;
         } else {
@@ -1018,12 +1035,27 @@ const MapComponent = () => {
 
     if (!features || features.length === 0) return;
 
-    // Priority 1: Check if clicked on heatmap for tree recommendations (highest priority)
+    // Priority 1: Check if clicked on heatmap for tree recommendations (only for Agam)
+    // Tree recommendations are now only available for Agam through TIFF data
+    // Heatmap layers (green/blue) are disabled for all regencies except Agam
     const heatmapFeature = features.find(
       (f) => f.layer.id === "green-heatmap" || f.layer.id === "blue-heatmap"
     );
 
-    if (heatmapFeature && selectedRegency) {
+    if (heatmapFeature) {
+      console.log("🗺️ Heatmap clicked:", {
+        selectedRegency,
+        layerId: heatmapFeature.layer.id,
+        isAgam: selectedRegency === "Agam",
+      });
+
+      if (selectedRegency !== "Agam") {
+        console.warn("⚠️ Heatmap click ignored - not Agam regency");
+        return;
+      }
+    }
+
+    if (heatmapFeature && selectedRegency === "Agam") {
       if (isLoadingTrees) return;
 
       try {
@@ -1031,6 +1063,9 @@ const MapComponent = () => {
         const recommendedTrees = findMatchingTrees(treeIds);
 
         if (recommendedTrees.length > 0) {
+          console.log(
+            `✅ Showing ${recommendedTrees.length} tree recommendations for Agam`
+          );
           setPopupInfo({
             longitude: event.lngLat.lng,
             latitude: event.lngLat.lat,
@@ -1078,9 +1113,11 @@ const MapComponent = () => {
 
           // Special handling for Agam - show restoration overlay
           if (regencyName === "Agam") {
+            console.log("🔵 Agam selected - enabling restoration mode");
             setShowAgamRestoration(true);
-            setActiveLayer("none"); // Don't show heatmap for Agam
+            setActiveLayer("none"); // Start with no heatmap layer for Agam
           } else {
+            console.log(`🔵 ${regencyName} selected - standard mode`);
             setShowAgamRestoration(false);
             // Let user manually select which layer to view
             // setActiveLayer("green"); // Removed auto-activation
@@ -1090,7 +1127,8 @@ const MapComponent = () => {
         }
 
         // If clicking the SAME regency (already selected), try to show tree recommendations
-        if (!isLoadingTrees) {
+        // Tree recommendations only available for Agam
+        if (!isLoadingTrees && regencyName === "Agam") {
           console.log(`🎯 Checking for tree recommendations in ${regencyName}`);
 
           try {
@@ -1756,6 +1794,29 @@ const MapComponent = () => {
 
   const handleMapError = (evt: any) => {
     console.error("Map error:", evt);
+    console.error("Error details:", {
+      error: evt.error,
+      message: evt.error?.message,
+      stack: evt.error?.stack,
+      type: evt.type,
+      target: evt.target,
+      sourceId: evt.sourceId,
+      isSourceLoaded: evt.isSourceLoaded,
+    });
+
+    // Don't show error to user for minor/expected issues
+    const errorMessage = evt.error?.message || "";
+    if (
+      errorMessage.includes("remove") ||
+      errorMessage.includes("source") ||
+      errorMessage.includes("layer") ||
+      errorMessage.includes("Style is not done loading") ||
+      errorMessage.includes("does not exist")
+    ) {
+      console.warn("Non-critical map error, continuing...");
+      return;
+    }
+
     setError(translations[language].errLoadMap);
     setIsLoadingMap(false);
   };
@@ -2569,27 +2630,78 @@ const MapComponent = () => {
 
             {/* Restoration Potential - Only for Agam, placed right after title */}
             {selectedRegency === "Agam" && showAgamRestoration && (
-              <div className="bg-linear-to-br from-green-50 to-green-100 p-4 rounded-xl border border-green-200">
-                <h4 className="font-semibold text-sm text-gray-800 mb-2 flex items-center gap-2">
-                  <svg
-                    className="w-4 h-4 text-green-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                    />
-                  </svg>
-                  {translations[language].restorationTitle}
-                </h4>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {translations[language].restorationDesc}
-                </p>
-              </div>
+              <>
+                <div className="bg-linear-to-br from-green-50 to-green-100 p-4 rounded-xl border border-green-200">
+                  <h4 className="font-semibold text-sm text-gray-800 mb-2 flex items-center gap-2">
+                    <svg
+                      className="w-4 h-4 text-green-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                      />
+                    </svg>
+                    {translations[language].restorationTitle}
+                  </h4>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    {translations[language].restorationDesc}
+                  </p>
+                </div>
+
+                {/* Tree Prediction Available Notice - Only for Agam */}
+                <div className="bg-linear-to-r from-emerald-50 via-green-50 to-teal-50 p-4 rounded-xl border-2 border-green-300">
+                  <div className="flex items-start gap-3">
+                    <div className="shrink-0 w-10 h-10 bg-linear-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-5 h-5 text-white"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-sm text-green-800 mb-1.5 flex items-center gap-1">
+                        {language === "id"
+                          ? "🌳 Prediksi Spesies Pohon Tersedia!"
+                          : "🌳 Tree Species Prediction Available!"}
+                      </h4>
+                      <p className="text-xs text-gray-700 leading-relaxed mb-2">
+                        {language === "id"
+                          ? "Klik di mana saja pada peta Agam untuk melihat prediksi spesies pohon yang cocok untuk lokasi tersebut berdasarkan data geospasial riil."
+                          : "Click anywhere on Agam map to see tree species predictions suitable for that location based on real geospatial data."}
+                      </p>
+                      <div className="flex items-center gap-1.5 text-xs text-green-700 font-medium">
+                        <svg
+                          className="w-3.5 h-3.5"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                        {language === "id"
+                          ? "Data dari analisis TIFF geospasial"
+                          : "Data from geospatial TIFF analysis"}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </>
             )}
 
             {/* Statistics Summary */}
@@ -2726,14 +2838,9 @@ const MapComponent = () => {
                     <h4 className="font-bold text-sm text-gray-800 mb-1.5">
                       {translations[language].recommendTitle}
                     </h4>
-                    <p className="text-xs text-gray-700 leading-relaxed mb-2">
+                    <p className="text-xs text-gray-700 leading-relaxed">
                       {translations[language].recommendInstruction}
                     </p>
-                    {activeLayer === "none" && (
-                      <div className="text-[11px] text-gray-600 bg-white/70 px-2 py-1 rounded border border-green-300">
-                        {translations[language].recommendTip}
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -2864,7 +2971,7 @@ const MapComponent = () => {
                     />
                   </svg>
                   <h4 className="font-semibold text-xs text-green-800">
-                    Green Carbon
+                    {translations[language].greenCarbonLabel}
                   </h4>
                 </div>
                 <div className="text-2xl font-bold text-green-700">
@@ -2890,7 +2997,7 @@ const MapComponent = () => {
                     />
                   </svg>
                   <h4 className="font-semibold text-xs text-blue-800">
-                    Blue Carbon
+                    {translations[language].blueCarbonLabel}
                   </h4>
                 </div>
                 <div className="text-2xl font-bold text-blue-700">
@@ -2952,34 +3059,6 @@ const MapComponent = () => {
                   {translations[language].visualRealDataDesc}
                 </p>
                 <div className="space-y-2">
-                  {/* Blue Carbon Toggle */}
-                  <button
-                    onClick={() => {
-                      if (!provinceOverlayAvailable) return;
-                      setShowProvinceOverlay((prev) => ({
-                        ...prev,
-                        blue: !prev.blue,
-                        green: false,
-                        total: false,
-                      }));
-                    }}
-                    disabled={!provinceOverlayAvailable}
-                    className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
-                      showProvinceOverlay.blue
-                        ? "bg-blue-600 text-white shadow-md"
-                        : "bg-white text-blue-700 hover:bg-blue-50 border border-blue-200"
-                    } ${
-                      !provinceOverlayAvailable
-                        ? "opacity-60 cursor-not-allowed"
-                        : ""
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span>🌊 {translations[language].blueCarbonLabel}</span>
-                      {showProvinceOverlay.blue && <span>✓</span>}
-                    </div>
-                  </button>
-
                   {/* Green Carbon Toggle */}
                   <button
                     onClick={() => {
@@ -3003,8 +3082,36 @@ const MapComponent = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span>🌳 {translations[language].greenCarbonLabel}</span>
+                      <span>🌳 {translations[language].greenCarbonLabel}</span>{" "}
                       {showProvinceOverlay.green && <span>✓</span>}
+                    </div>
+                  </button>
+
+                  {/* Blue Carbon Toggle */}
+                  <button
+                    onClick={() => {
+                      if (!provinceOverlayAvailable) return;
+                      setShowProvinceOverlay((prev) => ({
+                        ...prev,
+                        blue: !prev.blue,
+                        green: false,
+                        total: false,
+                      }));
+                    }}
+                    disabled={!provinceOverlayAvailable}
+                    className={`w-full px-3 py-2 rounded-lg font-medium text-xs transition-all ${
+                      showProvinceOverlay.blue
+                        ? "bg-blue-600 text-white shadow-md"
+                        : "bg-white text-blue-700 hover:bg-blue-50 border border-blue-200"
+                    } ${
+                      !provinceOverlayAvailable
+                        ? "opacity-60 cursor-not-allowed"
+                        : ""
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>🌊 {translations[language].blueCarbonLabel}</span>{" "}
+                      {showProvinceOverlay.blue && <span>✓</span>}
                     </div>
                   </button>
 
@@ -4007,28 +4114,10 @@ const MapComponent = () => {
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#DC2626" }}
+                  style={{ backgroundColor: "#22C55E" }}
                 ></div>
                 <span className="text-gray-600">
-                  {translations[language].veryLow}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#F59E0B" }}
-                ></div>
-                <span className="text-gray-600">
-                  {translations[language].low}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#EAB308" }}
-                ></div>
-                <span className="text-gray-600">
-                  {translations[language].medium}
+                  &gt; 50 ({translations[language].veryHigh})
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -4037,16 +4126,34 @@ const MapComponent = () => {
                   style={{ backgroundColor: "#84CC16" }}
                 ></div>
                 <span className="text-gray-600">
-                  {translations[language].high}
+                  46 - 50 ({translations[language].high})
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   className="w-8 h-4 rounded"
-                  style={{ backgroundColor: "#22C55E" }}
+                  style={{ backgroundColor: "#EAB308" }}
                 ></div>
                 <span className="text-gray-600">
-                  {translations[language].veryHigh}
+                  41 - 45 ({translations[language].medium})
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-4 rounded"
+                  style={{ backgroundColor: "#F59E0B" }}
+                ></div>
+                <span className="text-gray-600">
+                  36 - 40 ({translations[language].low})
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-4 rounded"
+                  style={{ backgroundColor: "#DC2626" }}
+                ></div>
+                <span className="text-gray-600">
+                  &lt; 36 ({translations[language].veryLow})
                 </span>
               </div>
             </div>
@@ -4136,53 +4243,52 @@ const MapComponent = () => {
                 clipRule="evenodd"
               />
             </svg>
-            {translations[language].greenCarbonLabel}{" "}
-            {translations[language].provinceLabel}
+            {translations[language].greenCarbonLabel} (TonC/Ha)
           </h4>
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#22C55E" }}
+                style={{ backgroundColor: "#2e7d32" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].veryHigh}
+                &gt; 50 ({translations[language].veryHigh})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#84CC16" }}
+                style={{ backgroundColor: "#4caf50" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].high}
+                46 - 50 ({translations[language].high})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#EAB308" }}
+                style={{ backgroundColor: "#7bc96f" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].medium}
+                41 - 45 ({translations[language].medium})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#F59E0B" }}
+                style={{ backgroundColor: "#a8d5ba" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].low}
+                36 - 40 ({translations[language].low})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#DC2626" }}
+                style={{ backgroundColor: "#d4edda" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].veryLow}
+                &lt; 36 ({translations[language].veryLow})
               </span>
             </div>
           </div>
@@ -4209,53 +4315,52 @@ const MapComponent = () => {
                 clipRule="evenodd"
               />
             </svg>
-            {translations[language].blueCarbonLabel}{" "}
-            {translations[language].provinceLabel}
+            {translations[language].blueCarbonLabel} (TonC/Ha)
           </h4>
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#3B82F6" }}
+                style={{ backgroundColor: "#01579b" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].veryHigh}
+                &gt; 50 ({translations[language].veryHigh})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#60A5FA" }}
+                style={{ backgroundColor: "#0d47a1" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].high}
+                46 - 50 ({translations[language].high})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#93C5FD" }}
+                style={{ backgroundColor: "#1565c0" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].medium}
+                41 - 45 ({translations[language].medium})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#BFDBFE" }}
+                style={{ backgroundColor: "#1976d2" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].low}
+                36 - 40 ({translations[language].low})
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-4 rounded"
-                style={{ backgroundColor: "#DBEAFE" }}
+                style={{ backgroundColor: "#2196f3" }}
               ></div>
               <span className="text-gray-600">
-                {translations[language].veryLow}
+                &lt; 36 ({translations[language].veryLow})
               </span>
             </div>
           </div>
@@ -4285,7 +4390,7 @@ const MapComponent = () => {
                   clipRule="evenodd"
                 />
               </svg>
-              Green Carbon Provinsi
+              {translations[language].greenCarbonProvinceLabel}
             </h4>
             <div className="space-y-3">
               {/* Gradient Bar */}
@@ -4332,7 +4437,7 @@ const MapComponent = () => {
                   clipRule="evenodd"
                 />
               </svg>
-              Blue Carbon Provinsi
+              {translations[language].blueCarbonProvinceLabel}
             </h4>
             <div className="space-y-3">
               {/* Gradient Bar */}
@@ -4949,20 +5054,28 @@ const MapComponent = () => {
                 filter={["==", "WADMPR", selectedProvince]}
               />
 
-              <Layer
-                {...greenHeatmapLayerStyle}
-                layout={{
-                  visibility: activeLayer === "green" ? "visible" : "none",
-                }}
-                filter={["==", "WADMPR", selectedProvince]}
-              />
-              <Layer
-                {...blueHeatmapLayerStyle}
-                layout={{
-                  visibility: activeLayer === "blue" ? "visible" : "none",
-                }}
-                filter={["==", "WADMPR", selectedProvince]}
-              />
+              {/* Heatmap layers are disabled - tree recommendations only available through Agam TIFF data */}
+              {selectedRegency === "Agam" &&
+                mapReady &&
+                activeLayer !== "none" && (
+                  <>
+                    <Layer
+                      {...greenHeatmapLayerStyle}
+                      layout={{
+                        visibility:
+                          activeLayer === "green" ? "visible" : "none",
+                      }}
+                      filter={["==", "WADMKK", "Agam"]}
+                    />
+                    <Layer
+                      {...blueHeatmapLayerStyle}
+                      layout={{
+                        visibility: activeLayer === "blue" ? "visible" : "none",
+                      }}
+                      filter={["==", "WADMKK", "Agam"]}
+                    />
+                  </>
+                )}
             </Source>
           )}
 
