@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 // Shimmer Loading Component for Materials
 const MaterialShimmer = () => (
@@ -230,9 +231,13 @@ export default function MaterialPage() {
     };
   }, [params.id]);
 
-  // While initializing, render nothing (prevents transient Not Found UI)
+  // While initializing, render loading spinner
   if (isInitializing) {
-    return null;
+    return (
+      <div className="min-h-screen bg-slate-900">
+        <LoadingSpinner text="Loading material..." />
+      </div>
+    );
   }
 
   if (!material) {

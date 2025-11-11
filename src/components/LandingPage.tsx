@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Bot } from "lucide-react";
 
@@ -224,6 +225,7 @@ const content = {
       disclaimer:
         "This platform is provided for research and planning purposes. Data accuracy is continuously validated against official sources.",
     },
+    viewAllArticles: "View All Articles",
   },
   id: {
     title: "SCAR (Sumatra Carbon Assessment & Restoration)",
@@ -399,6 +401,7 @@ const content = {
         },
       ],
     },
+    viewAllArticles: "Lihat Semua Artikel",
     cta: "Jelajahi Peta",
     ctaSecondary: "Coba Demo",
     tryMap: "Coba Peta Interaktif",
@@ -537,6 +540,15 @@ const icons = {
 
 const LandingPage: React.FC = () => {
   const [isFirefox, setIsFirefox] = useState(false);
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
 
   useEffect(() => {
     // Detect Firefox browser
@@ -1786,7 +1798,7 @@ const LandingPage: React.FC = () => {
                     {/* Article Content */}
                     <div className="p-6">
                       <div className="flex items-center gap-2 text-white/50 text-xs mb-3">
-                        <span>{article.date}</span>
+                        <span>{formatDate(article.date)}</span>
                         <span>•</span>
                         <span>{article.readTime}</span>
                       </div>
@@ -1820,6 +1832,42 @@ const LandingPage: React.FC = () => {
                     </div>
                   </motion.div>
                 ))}
+              </div>
+
+              {/* View All Articles Button */}
+              <div className="text-center mt-12">
+                <Link
+                  href="/articles"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-linear-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-semibold hover:shadow-2xl hover:shadow-emerald-500/20 transition-all group"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+                    />
+                  </svg>
+                  <span>{content[language].viewAllArticles}</span>
+                  <svg
+                    className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </Link>
               </div>
             </div>
           </ScrollReveal>
