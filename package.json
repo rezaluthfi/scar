@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "^2.81.0",
     "framer-motion": "^12.23.24",
     "geolib": "^3.3.4",
     "geotiff": "^2.1.4-beta.0",
@@ -22,7 +24,7 @@
     "react-dom": "19.2.0",
     "react-map-gl": "^8.1.0",
     "react-markdown": "^10.1.0",
-    "recharts": "^3.3.0"
+    "recharts": "^3.4.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
