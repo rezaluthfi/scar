@@ -99,7 +99,7 @@ SCAR is a comprehensive web platform for analyzing carbon stocks and restoration
 - **Session Management**: Automatic session refresh
 - **Logout Confirmation**: Logout confirmation dialog with animations
 
-### 📤 **Data Export**
+### 📤 **Map Export**
 
 - **PNG Export**: Export map view as high-quality PNG image
 - **Share Functionality**: Share button with copy link to clipboard
@@ -794,6 +794,6 @@ _"AI-Powered Geospatial Analysis Platform for Carbon Assessment & Restoration"_ 
 
 Made with ❤️ by Gamascar Team
 
-[Website](https://scar.vercel.app) • [Documentation](https://github.com/rezaluthfi/scar) • [Report Bug](https://github.com/rezaluthfi/scar/issues) • [Request Feature](https://github.com/rezaluthfi/scar/issues)
+[Website](https://scar-carbon.vercel.app) • [Documentation](https://github.com/rezaluthfi/scar) • [Report Bug](https://github.com/rezaluthfi/scar/issues) • [Request Feature](https://github.com/rezaluthfi/scar/issues)
 
 </div>
