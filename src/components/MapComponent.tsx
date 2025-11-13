@@ -56,11 +56,11 @@ interface PopupInfo {
 // Data Deforestasi Sumatera - updated with real figures (hektar)
 // Note: source values provided in 'kha' (thousand hectares). Converted to hectares below.
 const deforestationData = [
-  { year: 2020, area: 8294 },
-  { year: 2021, area: 6946 },
-  { year: 2022, area: 7765 },
-  { year: 2023, area: 8262 },
-  { year: 2024, area: 9508 },
+  { year: 2020, area: 82940 },
+  { year: 2021, area: 69460 },
+  { year: 2022, area: 77650 },
+  { year: 2023, area: 82620 },
+  { year: 2024, area: 95080 },
 ];
 
 // Ranking Provinsi berdasarkan Stok Karbon Rerata (dari data riil TonC/Ha)
@@ -3981,7 +3981,7 @@ const MapComponent = () => {
                     }}
                     labelStyle={{ color: "#1f2937", fontWeight: "bold" }}
                     formatter={(value: number) => [
-                      `${(value / 1000).toFixed(3)} kha`,
+                      `${value.toLocaleString()} ha`,
                       translations[language].deforestationTrendTitle,
                     ]}
                   />
